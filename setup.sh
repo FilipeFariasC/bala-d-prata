@@ -67,14 +67,14 @@ case "$tool" in
   cursor)
     pairs='
 .cursor/skills/ama/SKILL.md|skills/ama/SKILL.md
-.cursor/commands/ama.md|integrations/cursor/commands/ama.md
+.cursor/commands/ama.md|commands/ama/COMMAND.md
 .cursorrules|integrations/cursor/.cursorrules
 '
     ;;
   opencode)
     pairs='
 .opencode/skills/ama/SKILL.md|skills/ama/SKILL.md
-.opencode/commands/ama.md|integrations/opencode/commands/ama.md
+.opencode/commands/ama.md|commands/ama/COMMAND.md
 AGENTS.md|integrations/opencode/AGENTS.md
 '
     ;;
@@ -93,7 +93,7 @@ AGENTS.md|integrations/codex/AGENTS.md
   windsurf)
     pairs='
 .windsurf/skills/ama/SKILL.md|skills/ama/SKILL.md
-.windsurf/workflows/ama.md|integrations/windsurf/workflows/ama.md
+.windsurf/workflows/ama.md|commands/ama/COMMAND.md
 .windsurfrules|integrations/windsurf/.windsurfrules
 '
     ;;

@@ -28,6 +28,7 @@ platform, or user.
 ```text
 .
 ├── agents/         # one subfolder per agent        -> agents/<name>/
+├── commands/       # one subfolder per command      -> commands/<name>/
 ├── plugins/        # one subfolder per plugin       -> plugins/<name>/
 ├── policies/       # one subfolder per policy       -> policies/<name>/
 ├── skills/         # one subfolder per skill        -> skills/<name>/
@@ -46,6 +47,7 @@ holds a single definition file:
 | Category   | Folder        | Definition file |
 |------------|---------------|-----------------|
 | Agents     | `agents/`     | `AGENT.md`      |
+| Commands   | `commands/`   | `COMMAND.md`    |
 | Plugins    | `plugins/`    | `PLUGIN.md`     |
 | Policies   | `policies/`   | `POLICY.md`     |
 | Skills     | `skills/`     | `SKILL.md`      |
@@ -86,6 +88,19 @@ never suggest or attempt to modify files or run shell commands.
 
 Every tool points to this one file. Nothing is copied.
 
+The `/ama` command is a separate canonical artifact at
+[`commands/ama/COMMAND.md`](commands/ama/COMMAND.md), tool-agnostic and also
+symlinked:
+
+```markdown
+---
+name: ama
+description: "Read-only Q&A agent — explores code without making changes"
+---
+
+Follow the `ama` skill and answer: $ARGUMENTS
+```
+
 ## Setup
 
 `setup.sh` configures the project for **one** tool by creating relative symlinks
@@ -118,8 +133,7 @@ Entry points created per tool (all symlinks):
 | `antigravity` | `.antigravity/skills/ama/SKILL.md`<br>`.antigravity/rules.md` |
 
 The skill entry points link to `skills/ama/SKILL.md`. Command entry points link to
-the minimal adapter under `integrations/<tool>/`, which only references the skill
-by name.
+the canonical `commands/ama/COMMAND.md`.
 
 ### Behavior
 
