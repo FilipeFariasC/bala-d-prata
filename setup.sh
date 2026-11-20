@@ -2,7 +2,8 @@
 # Bala D. Prata - tool setup script (POSIX sh).
 #
 # Configures the project for a single agentic tool by symlinking the tool's
-# expected entry point to its adapter under integrations/<tool>/.
+# expected entry points to the canonical artifacts (skills, agents, commands).
+# Nothing is copied: the canonical files stay the single source of truth.
 #
 # Usage: ./setup.sh <tool>
 
@@ -61,34 +62,82 @@ if [ ! -d "$integration_dir" ]; then
   exit 1
 fi
 
-# Map each tool to its entry point and the adapter it should point to.
+# Pairs of "destination|source", one per line, for the selected tool.
 case "$tool" in
   cursor)
-    dest=".cursorrules"
-    src="integrations/cursor/.cursorrules" ;;
+    pairs='
+.cursor/skills/ama/SKILL.md|skills/ama/SKILL.md
+.cursor/commands/ama.md|integrations/cursor/commands/ama.md
+.cursorrules|integrations/cursor/.cursorrules
+'
+    ;;
   opencode)
-    dest="AGENTS.md"
-    src="integrations/opencode/AGENTS.md" ;;
+    pairs='
+.opencode/skills/ama/SKILL.md|skills/ama/SKILL.md
+.opencode/commands/ama.md|integrations/opencode/commands/ama.md
+AGENTS.md|integrations/opencode/AGENTS.md
+'
+    ;;
   claude-code)
-    dest="CLAUDE.md"
-    src="integrations/claude-code/CLAUDE.md" ;;
+    pairs='
+.claude/skills/ama/SKILL.md|skills/ama/SKILL.md
+CLAUDE.md|integrations/claude-code/CLAUDE.md
+'
+    ;;
   codex)
-    dest="AGENTS.md"
-    src="integrations/codex/AGENTS.md" ;;
+    pairs='
+.codex/skills/ama/SKILL.md|skills/ama/SKILL.md
+AGENTS.md|integrations/codex/AGENTS.md
+'
+    ;;
   windsurf)
-    dest=".windsurfrules"
-    src="integrations/windsurf/.windsurfrules" ;;
+    pairs='
+.windsurf/skills/ama/SKILL.md|skills/ama/SKILL.md
+.windsurf/workflows/ama.md|integrations/windsurf/workflows/ama.md
+.windsurfrules|integrations/windsurf/.windsurfrules
+'
+    ;;
   antigravity)
-    dest=".antigravity/rules.md"
-    src="integrations/antigravity/rules.md" ;;
+    pairs='
+.antigravity/skills/ama/SKILL.md|skills/ama/SKILL.md
+.antigravity/rules.md|integrations/antigravity/rules.md
+'
+    ;;
 esac
 
-# Single confirmation for the whole operation when a target already exists.
-if [ -e "$dest" ] || [ -L "$dest" ]; then
-  echo "Existing setup detected: '$dest' already exists."
+# Compute the source path relative to the destination's directory, so the
+# symlink stays valid wherever the repository is checked out.
+relative_source() {
+  dest=$1
+  src=$2
+  prefix=''
+  dir=$(dirname -- "$dest")
+  while [ "$dir" != '.' ] && [ "$dir" != '/' ]; do
+    prefix="../$prefix"
+    dir=$(dirname -- "$dir")
+  done
+  printf '%s%s' "$prefix" "$src"
+}
+
+# Single confirmation for the whole operation when any target already exists.
+existing=''
+old_ifs=$IFS
+IFS='
+'
+for pair in $pairs; do
+  [ -z "$pair" ] && continue
+  dest=${pair%%|*}
+  if [ -e "$dest" ] || [ -L "$dest" ]; then
+    existing="$existing $dest"
+  fi
+done
+IFS=$old_ifs
+
+if [ -n "$existing" ]; then
+  echo "Existing setup detected for the following target(s):$existing"
   printf "Continue and replace all? [y/N] "
-  answer=""
-  read -r answer || answer=""
+  answer=''
+  read -r answer || answer=''
   case "$answer" in
     y|Y|yes|YES) ;;
     *)
@@ -97,14 +146,31 @@ if [ -e "$dest" ] || [ -L "$dest" ]; then
   esac
 fi
 
-# Create the entry point as a relative symlink so it stays in sync.
-dest_dir=$(dirname -- "$dest")
-if [ "$dest_dir" != "." ]; then
-  mkdir -p "$dest_dir"
-fi
+# Create the entry points as relative symlinks.
+old_ifs=$IFS
+IFS='
+'
+for pair in $pairs; do
+  [ -z "$pair" ] && continue
+  dest=${pair%%|*}
+  src=${pair#*|}
 
-rm -f "$dest"
-ln -s "$src" "$dest"
+  if [ ! -e "$src" ]; then
+    echo "Error: source '$src' does not exist." >&2
+    exit 1
+  fi
 
-echo "Configured '$tool': $dest -> $src"
+  dest_dir=$(dirname -- "$dest")
+  if [ "$dest_dir" != '.' ]; then
+    mkdir -p "$dest_dir"
+  fi
+
+  rel=$(relative_source "$dest" "$src")
+  rm -f "$dest"
+  ln -s "$rel" "$dest"
+  echo "Linked $dest -> $rel"
+done
+IFS=$old_ifs
+
+echo "Configured '$tool' via symlinks from $integration_dir"
 exit 0

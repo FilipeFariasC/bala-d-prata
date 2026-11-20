@@ -10,15 +10,16 @@ platform, or user.
 
 ## Design principles
 
-- **Tool-agnostic source of truth.** All artifacts live under the canonical
-  folders and use a portable format (Markdown with YAML frontmatter).
+- **Tool-agnostic source of truth.** Artifacts live under the canonical folders
+  and use portable formats, with skills following the open
+  [Agent Skills](https://agentskills.io) standard.
 - **No vendor lock-in.** Each supported tool is opt-in via `setup.sh`; no tool is
   the default.
 - **User-agnostic.** The project contains no assumptions about usernames,
   emails, hosts, or personal environment configuration.
-- **Always in sync.** Tool entry points are symlinks into `integrations/<tool>/`,
-  so edits to the canonical content are reflected immediately — no copies to
-  maintain.
+- **Symlink, never copy.** Every tool entry point is a relative symlink to the
+  canonical artifact, so edits are reflected immediately and nothing is
+  duplicated.
 - **Whole-operation safety.** When re-applying, `setup.sh` asks once for the
   entire operation, preventing partial or conflicting changes.
 
@@ -40,28 +41,7 @@ platform, or user.
 ### Artifact convention
 
 Every new artifact gets its **own subfolder** inside its category. Each subfolder
-holds a single definition file with portable YAML frontmatter, for example:
-
-```text
-skills/
-└── example-skill/
-    └── SKILL.md
-```
-
-```markdown
----
-name: example-skill
-description: One-line summary of what this artifact does.
-version: 0.1.0
-applies_to: [cursor, opencode, claude-code, codex, windsurf, antigravity]
----
-
-# Example skill
-
-Instructions, steps, and references go here.
-```
-
-Use the matching definition filename per category:
+holds a single definition file:
 
 | Category   | Folder        | Definition file |
 |------------|---------------|-----------------|
@@ -71,10 +51,45 @@ Use the matching definition filename per category:
 | Skills     | `skills/`     | `SKILL.md`      |
 | Tasks      | `tasks/`      | `TASK.md`       |
 
+Skills use the standard `SKILL.md` format with `name` and `description`
+frontmatter:
+
+```markdown
+---
+name: example-skill
+description: What this skill does and when to use it.
+---
+
+Instructions, steps, and references go here.
+```
+
+## The `ama` skill
+
+`ama` is a read-only Q&A agent that explores the codebase without making changes.
+Its single source of truth is [`skills/ama/SKILL.md`](skills/ama/SKILL.md), written
+in the Agent Skills standard:
+
+```markdown
+---
+name: ama
+description: "Read-only Q&A agent for exploring code. Use when the user asks questions about the codebase, wants explanations of how things work, or needs help debugging by reading files without making changes."
+license: BSD-3-Clause
+allowed-tools: Read Grep Glob
+metadata:
+  version: "1.0"
+---
+
+You are a read-only assistant. Your job is to answer questions about the
+codebase, explain how things work, and help debug by reading files. You must
+never suggest or attempt to modify files or run shell commands.
+```
+
+Every tool points to this one file. Nothing is copied.
+
 ## Setup
 
-`setup.sh` configures the project for **one** tool by creating symlinks from the
-tool's expected entry point to the matching adapter in `integrations/<tool>/`.
+`setup.sh` configures the project for **one** tool by creating relative symlinks
+from the tool's expected entry points to the canonical artifacts.
 
 ```sh
 ./setup.sh <tool>
@@ -91,16 +106,20 @@ Supported tools and aliases:
 | `windsurf`    | `windsurf`, `wind`                                   |
 | `antigravity` | `antigravity`, `anti`, `ag`                          |
 
-Entry points created per tool:
+Entry points created per tool (all symlinks):
 
-| Tool          | Entry point (symlink)      |
-|---------------|----------------------------|
-| `cursor`      | `.cursorrules`             |
-| `opencode`    | `AGENTS.md`                |
-| `claude-code` | `CLAUDE.md`                |
-| `codex`       | `AGENTS.md`                |
-| `windsurf`    | `.windsurfrules`           |
-| `antigravity` | `.antigravity/rules.md`    |
+| Tool          | Entry points |
+|---------------|--------------|
+| `cursor`      | `.cursor/skills/ama/SKILL.md`<br>`.cursor/commands/ama.md`<br>`.cursorrules` |
+| `opencode`    | `.opencode/skills/ama/SKILL.md`<br>`.opencode/commands/ama.md`<br>`AGENTS.md` |
+| `claude-code` | `.claude/skills/ama/SKILL.md`<br>`CLAUDE.md` |
+| `codex`       | `.codex/skills/ama/SKILL.md`<br>`AGENTS.md` |
+| `windsurf`    | `.windsurf/skills/ama/SKILL.md`<br>`.windsurf/workflows/ama.md`<br>`.windsurfrules` |
+| `antigravity` | `.antigravity/skills/ama/SKILL.md`<br>`.antigravity/rules.md` |
+
+The skill entry points link to `skills/ama/SKILL.md`. Command entry points link to
+the minimal adapter under `integrations/<tool>/`, which only references the skill
+by name.
 
 ### Behavior
 
@@ -109,8 +128,8 @@ Entry points created per tool:
 - **Existing entry point detected** → asks once, for the whole operation:
   `Continue and replace all? [y/N]`. Anything other than `y`/`Y` aborts without
   making changes.
-- On success, entry points are symlinked to `integrations/<tool>/` and remain
-  automatically up to date.
+- On success, entry points are relative symlinks to the canonical content and
+  remain automatically up to date.
 
 ## License
 
