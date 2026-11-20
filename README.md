@@ -130,10 +130,14 @@ Entry points created per tool (all symlinks):
 | `claude-code` | `.claude/skills/ama/SKILL.md`<br>`CLAUDE.md` |
 | `codex`       | `.codex/skills/ama/SKILL.md`<br>`AGENTS.md` |
 | `windsurf`    | `.windsurf/skills/ama/SKILL.md`<br>`.windsurf/workflows/ama.md`<br>`.windsurfrules` |
-| `antigravity` | `.antigravity/skills/ama/SKILL.md`<br>`.antigravity/rules.md` |
+| `antigravity` | `.agents/skills/ama/SKILL.md`<br>`.agents/rules/ama.md` |
 
 The skill entry points link to `skills/ama/SKILL.md`. Command entry points link to
 the canonical `commands/ama/COMMAND.md`.
+
+`.agents/skills/` is the Agent Skills location shared by Antigravity and OpenCode,
+so a single `ama` skill serves both. Antigravity only loads rule files under
+`.agents/rules/` that declare a `trigger` in their frontmatter.
 
 ### Behavior
 

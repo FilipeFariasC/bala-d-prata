@@ -99,8 +99,8 @@ AGENTS.md|integrations/codex/AGENTS.md
     ;;
   antigravity)
     pairs='
-.antigravity/skills/ama/SKILL.md|skills/ama/SKILL.md
-.antigravity/rules.md|integrations/antigravity/rules.md
+.agents/skills/ama/SKILL.md|skills/ama/SKILL.md
+.agents/rules/ama.md|integrations/antigravity/rules.md
 '
     ;;
 esac
