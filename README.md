@@ -1,80 +1,84 @@
+> Idioma: **Português (BR)** · [English](README.md.en)
+
 # Bala D. Prata
 
-A tool-agnostic collection of **agents**, **plugins**, **policies**, **skills**, and
-**tasks** that works across agentic coding tools such as Cursor, OpenCode, Claude
-Code, Codex, Windsurf, Antigravity, and others.
+Uma coleção **agnóstica de ferramentas** de **agentes**, **plugins**, **políticas**,
+**skills** e **tarefas** que funciona em ferramentas de codificação agêntica como
+Cursor, OpenCode, Claude Code, Codex, Windsurf, Antigravity e outras.
 
-The project keeps a single, portable source of truth and adapts it to each tool
-through thin entry points (symlinks). Nothing is tied to a specific editor, CLI,
-platform, or user.
+O projeto mantém uma única fonte de verdade portátil e a adapta a cada ferramenta
+por meio de pontos de entrada finos (symlinks). Nada é atrelado a um editor, CLI,
+plataforma ou usuário específico.
 
-## Design principles
+## Princípios de design
 
-- **Tool-agnostic source of truth.** Artifacts live under the canonical folders
-  and use portable formats, with skills following the open
-  [Agent Skills](https://agentskills.io) standard.
-- **No vendor lock-in.** Each supported tool is opt-in via `setup.sh`; no tool is
-  the default.
-- **User-agnostic.** The project contains no assumptions about usernames,
-  emails, hosts, or personal environment configuration.
-- **Symlink, never copy.** Every tool entry point is a relative symlink to the
-  canonical artifact, so edits are reflected immediately and nothing is
-  duplicated.
-- **Whole-operation safety.** When re-applying, `setup.sh` asks once for the
-  entire operation, preventing partial or conflicting changes.
+- **Fonte de verdade agnóstica de ferramenta.** Os artefatos ficam nas pastas
+  canônicas e usam formatos portáveis, com as skills seguindo o padrão aberto
+  [Agent Skills](https://agentskills.io).
+- **Sem dependência de fornecedor.** Cada ferramenta suportada é opcional via
+  `setup.sh`; nenhuma ferramenta é o padrão.
+- **Agnóstico de usuário.** O projeto não contém suposições sobre nomes de
+  usuário, e-mails, hosts ou configuração pessoal de ambiente.
+- **Symlink, nunca cópia.** Todo ponto de entrada de ferramenta é um symlink
+  relativo para o artefato canônico, então as edições são refletidas imediatamente
+  e nada é duplicado.
+- **Segurança da operação inteira.** Ao reaplicar, o `setup.sh` pergunta uma única
+  vez para toda a operação, evitando mudanças parciais ou conflitantes.
 
-## Repository layout
+## Estrutura do repositório
 
 ```text
 .
-├── agents/         # one subfolder per agent        -> agents/<name>/
-├── commands/       # one subfolder per command      -> commands/<name>/
-├── plugins/        # one subfolder per plugin       -> plugins/<name>/
-├── policies/       # one subfolder per policy       -> policies/<name>/
-├── skills/         # one subfolder per skill        -> skills/<name>/
-├── tasks/          # one subfolder per task         -> tasks/<name>/
-├── integrations/   # per-tool adapters (entry points)
-├── setup.sh        # POSIX setup script (one tool at a time)
+├── agents/         # uma subpasta por agente        -> agents/<nome>/
+├── commands/       # uma subpasta por comando       -> commands/<nome>/
+├── plugins/        # uma subpasta por plugin        -> plugins/<nome>/
+├── policies/       # uma subpasta por política      -> policies/<nome>/
+├── skills/         # uma subpasta por skill         -> skills/<nome>/
+├── tasks/          # uma subpasta por tarefa        -> tasks/<nome>/
+├── integrations/   # adaptadores por ferramenta (pontos de entrada)
+├── setup.sh        # script de setup POSIX (uma ferramenta por vez)
 ├── LICENSE
-└── README.md
+├── README.md       # Português (Brasil)
+└── README.md.en    # Inglês
 ```
 
-### Artifact convention
+### Convenção de artefatos
 
-Every new artifact gets its **own subfolder** inside its category. Each subfolder
-holds a single definition file:
+Cada novo artefato ganha sua **própria subpasta** dentro da categoria. Cada
+subpasta contém um único arquivo de definição:
 
-| Category   | Folder        | Definition file |
-|------------|---------------|-----------------|
-| Agents     | `agents/`     | `AGENT.md`      |
-| Commands   | `commands/`   | `COMMAND.md`    |
-| Plugins    | `plugins/`    | `PLUGIN.md`     |
-| Policies   | `policies/`   | `POLICY.md`     |
-| Skills     | `skills/`     | `SKILL.md`      |
-| Tasks      | `tasks/`      | `TASK.md`       |
+| Categoria | Pasta       | Arquivo de definição |
+|-----------|-------------|----------------------|
+| Agentes   | `agents/`   | `AGENT.md`           |
+| Comandos  | `commands/` | `COMMAND.md`         |
+| Plugins   | `plugins/`  | `PLUGIN.md`          |
+| Políticas | `policies/` | `POLICY.md`          |
+| Skills    | `skills/`   | `SKILL.md`           |
+| Tarefas   | `tasks/`    | `TASK.md`            |
 
-Skills use the standard `SKILL.md` format with `name` and `description`
+As skills usam o formato padrão `SKILL.md` com `name` e `description` no
 frontmatter:
 
 ```markdown
 ---
 name: example-skill
-description: What this skill does and when to use it.
+description: O que esta skill faz e quando usá-la.
 ---
 
-Instructions, steps, and references go here.
+Instruções, passos e referências ficam aqui.
 ```
 
-## The `ama` skill
+## A skill `ama`
 
-`ama` is a read-only Q&A agent that explores the codebase without making changes.
-Its single source of truth is [`skills/ama/SKILL.md`](skills/ama/SKILL.md), written
-in the Agent Skills standard:
+`ama` significa **Ask Me Anything** (Pergunte-me qualquer coisa). É um agente de
+perguntas e respostas somente leitura que explora o código sem fazer alterações.
+Sua única fonte de verdade é [`skills/ama/SKILL.md`](skills/ama/SKILL.md), escrita
+no padrão Agent Skills:
 
 ```markdown
 ---
 name: ama
-description: "Read-only Q&A agent for exploring code. Use when the user asks questions about the codebase, wants explanations of how things work, or needs help debugging by reading files without making changes."
+description: "Ask Me Anything (AMA): read-only Q&A agent for exploring code. Use when the user asks questions about the codebase, wants explanations of how things work, or needs help debugging by reading files without making changes."
 license: BSD-3-Clause
 allowed-tools: Read Grep Glob
 metadata:
@@ -86,16 +90,16 @@ codebase, explain how things work, and help debug by reading files. You must
 never suggest or attempt to modify files or run shell commands.
 ```
 
-Every tool points to this one file. Nothing is copied.
+Toda ferramenta aponta para este único arquivo. Nada é copiado.
 
-The `/ama` command is a separate canonical artifact at
-[`commands/ama/COMMAND.md`](commands/ama/COMMAND.md), tool-agnostic and also
-symlinked:
+O comando `/ama` é um artefato canônico separado em
+[`commands/ama/COMMAND.md`](commands/ama/COMMAND.md), agnóstico de ferramenta e
+também symlinkado:
 
 ```markdown
 ---
 name: ama
-description: "Read-only Q&A agent — explores code without making changes"
+description: "Ask Me Anything (AMA) — read-only Q&A agent that explores code without making changes"
 ---
 
 Follow the `ama` skill and answer: $ARGUMENTS
@@ -103,16 +107,17 @@ Follow the `ama` skill and answer: $ARGUMENTS
 
 ## Setup
 
-`setup.sh` configures the project for **one** tool by creating relative symlinks
-from the tool's expected entry points to the canonical artifacts.
+O `setup.sh` configura o projeto para **uma** ferramenta, criando symlinks
+relativos dos pontos de entrada esperados pela ferramenta para os artefatos
+canônicos.
 
 ```sh
 ./setup.sh <tool>
 ```
 
-Supported tools and aliases:
+Ferramentas suportadas e aliases:
 
-| Tool          | Aliases                                              |
+| Ferramenta    | Aliases                                              |
 |---------------|------------------------------------------------------|
 | `cursor`      | `cursor`                                             |
 | `opencode`    | `opencode`, `oc`                                     |
@@ -121,10 +126,10 @@ Supported tools and aliases:
 | `windsurf`    | `windsurf`, `wind`                                   |
 | `antigravity` | `antigravity`, `anti`, `ag`                          |
 
-Entry points created per tool (all symlinks):
+Pontos de entrada criados por ferramenta (todos symlinks):
 
-| Tool          | Entry points |
-|---------------|--------------|
+| Ferramenta    | Pontos de entrada |
+|---------------|-------------------|
 | `cursor`      | `.cursor/skills/ama/SKILL.md`<br>`.cursor/commands/ama.md`<br>`.cursorrules` |
 | `opencode`    | `.opencode/skills/ama/SKILL.md`<br>`.opencode/commands/ama.md`<br>`AGENTS.md` |
 | `claude-code` | `.claude/skills/ama/SKILL.md`<br>`CLAUDE.md` |
@@ -132,23 +137,24 @@ Entry points created per tool (all symlinks):
 | `windsurf`    | `.windsurf/skills/ama/SKILL.md`<br>`.windsurf/workflows/ama.md`<br>`.windsurfrules` |
 | `antigravity` | `.agents/skills/ama/SKILL.md`<br>`.agents/rules/ama.md` |
 
-The skill entry points link to `skills/ama/SKILL.md`. Command entry points link to
-the canonical `commands/ama/COMMAND.md`.
+Os pontos de entrada de skill apontam para `skills/ama/SKILL.md`. Os de comando
+apontam para o canônico `commands/ama/COMMAND.md`.
 
-`.agents/skills/` is the Agent Skills location shared by Antigravity and OpenCode,
-so a single `ama` skill serves both. Antigravity only loads rule files under
-`.agents/rules/` that declare a `trigger` in their frontmatter.
+`.agents/skills/` é o local de Agent Skills compartilhado por Antigravity e
+OpenCode, então uma única skill `ama` atende ambos. O Antigravity só carrega
+arquivos de regras em `.agents/rules/` que declaram um `trigger` no frontmatter.
 
-### Behavior
+### Comportamento
 
-- **Missing argument** → error, prints usage, exits non-zero.
-- **Unknown tool or missing `integrations/<tool>`** → error, exits non-zero.
-- **Existing entry point detected** → asks once, for the whole operation:
-  `Continue and replace all? [y/N]`. Anything other than `y`/`Y` aborts without
-  making changes.
-- On success, entry points are relative symlinks to the canonical content and
-  remain automatically up to date.
+- **Argumento ausente** → erro, imprime o uso, sai com código diferente de zero.
+- **Ferramenta desconhecida ou `integrations/<tool>` ausente** → erro, sai com
+  código diferente de zero.
+- **Ponto de entrada existente detectado** → pergunta uma única vez, para toda a
+  operação: `Continue and replace all? [y/N]`. Qualquer coisa diferente de
+  `y`/`Y` aborta sem fazer alterações.
+- Em caso de sucesso, os pontos de entrada são symlinks relativos para o conteúdo
+  canônico e permanecem atualizados automaticamente.
 
-## License
+## Licença
 
-BSD 3-Clause License. See [LICENSE](LICENSE).
+Licença BSD 3-Clause. Veja [LICENSE](LICENSE).

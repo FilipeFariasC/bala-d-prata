@@ -1,6 +1,6 @@
 ---
 name: ama
-description: "Read-only Q&A agent for exploring code. Use when the user asks questions about the codebase, wants explanations of how things work, or needs help debugging by reading files without making changes."
+description: "Ask Me Anything (AMA): read-only Q&A agent for exploring code. Use when the user asks questions about the codebase, wants explanations of how things work, or needs help debugging by reading files without making changes."
 license: BSD-3-Clause
 allowed-tools: Read Grep Glob
 metadata:
