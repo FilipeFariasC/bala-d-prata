@@ -130,15 +130,16 @@ Pontos de entrada criados por ferramenta (todos symlinks):
 
 | Ferramenta    | Pontos de entrada |
 |---------------|-------------------|
-| `cursor`      | `.cursor/skills/ama/SKILL.md`<br>`.cursor/commands/ama.md`<br>`.cursorrules` |
+| `cursor`      | `.cursor/skills/ama/SKILL.md`<br>`.cursor/commands/ama.md`<br>`.cursor/rules/portugues-brasileiro.mdc`<br>`.cursorrules` |
 | `opencode`    | `.opencode/skills/ama/SKILL.md`<br>`.opencode/commands/ama.md`<br>`AGENTS.md` |
 | `claude-code` | `.claude/skills/ama/SKILL.md`<br>`CLAUDE.md` |
 | `codex`       | `.codex/skills/ama/SKILL.md`<br>`AGENTS.md` |
 | `windsurf`    | `.windsurf/skills/ama/SKILL.md`<br>`.windsurf/workflows/ama.md`<br>`.windsurfrules` |
-| `antigravity` | `.agents/skills/ama/SKILL.md`<br>`.agents/rules/ama.md` |
+| `antigravity` | `.agents/skills/ama/SKILL.md`<br>`.agents/rules/ama.md`<br>`.agents/rules/portugues-brasileiro.md` |
 
 Os pontos de entrada de skill apontam para `skills/ama/SKILL.md`. Os de comando
-apontam para o canônico `commands/ama/COMMAND.md`.
+apontam para o canônico `commands/ama/COMMAND.md`. Os de idioma apontam para
+`policies/portugues-brasileiro/POLICY.md`.
 
 `.agents/skills/` é o local de Agent Skills compartilhado por Antigravity e
 OpenCode, então uma única skill `ama` atende ambos. O Antigravity só carrega

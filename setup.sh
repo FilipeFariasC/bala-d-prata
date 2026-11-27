@@ -68,6 +68,7 @@ case "$tool" in
     pairs='
 .cursor/skills/ama/SKILL.md|skills/ama/SKILL.md
 .cursor/commands/ama.md|commands/ama/COMMAND.md
+.cursor/rules/portugues-brasileiro.mdc|policies/portugues-brasileiro/POLICY.md
 .cursorrules|integrations/cursor/.cursorrules
 '
     ;;
@@ -101,6 +102,7 @@ AGENTS.md|integrations/codex/AGENTS.md
     pairs='
 .agents/skills/ama/SKILL.md|skills/ama/SKILL.md
 .agents/rules/ama.md|integrations/antigravity/rules.md
+.agents/rules/portugues-brasileiro.md|policies/portugues-brasileiro/POLICY.md
 '
     ;;
 esac
