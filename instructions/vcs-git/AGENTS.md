@@ -15,12 +15,17 @@ conventions.
 
 ## Pull order
 
-- Apply this order only when the local repository has both remotes configured.
+- Do not pull on every change: pull only when the user asks or when a push is
+  rejected because the remote has diverged.
+- When the trigger occurs, apply this order only if the local repository has
+  both remotes configured.
 - If they are not configured, configure them only when the user asks; do not
   assume or create remotes silently.
 - Pull from `gitlab` first; resolve any conflicts and verify the result.
-- Then pull from `github`; resolve any conflicts and verify again.
+- Then pull from `github`, even if only one remote rejected the push; resolve
+  any conflicts and verify again.
 - Treat GitLab as the priority when the two remotes disagree.
+- After resolving, push the result to both destinations.
 
 ## Commit messages
 

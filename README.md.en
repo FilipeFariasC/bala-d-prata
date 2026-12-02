@@ -26,10 +26,10 @@ canonical artifact updates the entry point immediately.
 
 ```text
 .
-├── agents/         # one subfolder per agent   -> agents/<name>/AGENT.md
-├── commands/       # one subfolder per command -> commands/<name>/COMMAND.md
+├── agents/         # one subfolder per agent   -> agents/<name>/<name>.md
+├── commands/       # one subfolder per command -> commands/<name>/<name>.md
 ├── config/         # OpenCode configuration    -> config/opencode.jsonc
-├── policies/       # persistent instructions   -> policies/<name>/POLICY.md
+├── instructions/   # persistent instructions   -> instructions/<name>/AGENTS.md
 ├── skills/         # one subfolder per skill   -> skills/<name>/SKILL.md
 ├── setup/          # setup/opencode.sh
 ├── LICENSE
@@ -42,21 +42,21 @@ canonical artifact updates the entry point immediately.
 Every artifact gets its **own subfolder** inside its category. Each subfolder
 holds a single definition file in the corresponding native OpenCode format:
 
-| Category     | Folder      | Definition file | OpenCode format                                               |
-|--------------|-------------|-----------------|---------------------------------------------------------------|
-| Agents       | `agents/`   | `AGENT.md`      | agent frontmatter (`description`, `mode`, `permissions`)      |
-| Commands     | `commands/` | `COMMAND.md`    | command frontmatter + `$ARGUMENTS`                            |
-| Instructions | `policies/` | `POLICY.md`     | plain Markdown; loaded as `AGENTS.md` or via `instructions`   |
-| Skills       | `skills/`   | `SKILL.md`      | skill frontmatter (`name`, `description`)                     |
+| Category     | Folder          | Definition file | OpenCode format                                                 |
+|--------------|-----------------|-----------------|-----------------------------------------------------------------|
+| Agents       | `agents/`       | `<name>.md`     | agent frontmatter (`description`, `mode`, `permissions`)        |
+| Commands     | `commands/`     | `<name>.md`     | command frontmatter + `$ARGUMENTS`                              |
+| Instructions | `instructions/` | `AGENTS.md`     | plain Markdown; discovered as `AGENTS.md` or via `instructions` |
+| Skills       | `skills/`       | `SKILL.md`      | skill frontmatter (`name`, `description`)                       |
 
 ### Development rules
 
-- [`policies/core-design-values/POLICY.md`](policies/core-design-values/POLICY.md)
+- [`instructions/core-design-values/AGENTS.md`](instructions/core-design-values/AGENTS.md)
   — design values for new or changed code.
-- [`policies/project-discipline/POLICY.md`](policies/project-discipline/POLICY.md)
+- [`instructions/project-discipline/AGENTS.md`](instructions/project-discipline/AGENTS.md)
   — default change discipline, applied when the repository does not require
   stricter standards.
-- [`policies/vcs-git/POLICY.md`](policies/vcs-git/POLICY.md)
+- [`instructions/vcs-git/AGENTS.md`](instructions/vcs-git/AGENTS.md)
   — Git conventions, GitLab Flow, and dual remotes.
 
 All three are loaded by OpenCode via the `instructions` entry in
@@ -65,7 +65,7 @@ All three are loaded by OpenCode via the `instructions` entry in
 ### The `ama` agent
 
 `ama` stands for **Ask Me Anything**. It is a read-only subagent defined in
-[`agents/ama/AGENT.md`](agents/ama/AGENT.md):
+[`agents/ama/ama.md`](agents/ama/ama.md):
 
 ```markdown
 ---
@@ -112,7 +112,7 @@ codebase, explain how things work, and help debug by reading files. You must
 **never** suggest or attempt to modify files or run shell commands.
 ```
 
-The `/ama` command lives in [`commands/ama/COMMAND.md`](commands/ama/COMMAND.md)
+The `/ama` command lives in [`commands/ama/ama.md`](commands/ama/ama.md)
 and selects the `ama` agent:
 
 ```markdown
@@ -135,16 +135,16 @@ Requires OpenCode V2.
 The script creates relative symlinks from the entry points OpenCode expects to
 the canonical artifacts:
 
-| Entry point                       | Source                                |
-|-----------------------------------|---------------------------------------|
-| `.opencode/agents/ama.md`         | `agents/ama/AGENT.md`                 |
-| `.opencode/skills/ama/SKILL.md`   | `skills/ama/SKILL.md`                 |
-| `.opencode/commands/ama.md`       | `commands/ama/COMMAND.md`             |
-| `AGENTS.md`                       | `policies/portugues-brasileiro/POLICY.md` |
-| `opencode.jsonc`                  | `config/opencode.jsonc`               |
+| Entry point                     | Source                                        |
+|---------------------------------|-----------------------------------------------|
+| `.opencode/agents/ama.md`       | `agents/ama/ama.md`                           |
+| `.opencode/skills/ama/SKILL.md` | `skills/ama/SKILL.md`                         |
+| `.opencode/commands/ama.md`     | `commands/ama/ama.md`                         |
+| `AGENTS.md`                     | `instructions/portugues-brasileiro/AGENTS.md` |
+| `opencode.jsonc`                | `config/opencode.jsonc`                       |
 
 The canonical `opencode.jsonc` declares `instructions` for the design, project
-discipline, and VCS policies; `AGENTS.md` points to the language policy.
+discipline, and VCS instructions; `AGENTS.md` points to the language instruction.
 
 ### Behavior
 
@@ -160,10 +160,10 @@ discipline, and VCS policies; `AGENTS.md` points to the language policy.
 
 - `/ama <question>` runs the command and answers with the read-only subagent.
 - `@ama` loads the skill explicitly in any session.
-- The policy in `policies/portugues-brasileiro/POLICY.md` is loaded as `AGENTS.md`
-  and keeps responses in Brazilian Portuguese.
-- The rules in `policies/core-design-values/`, `policies/project-discipline/`,
-  and `policies/vcs-git/` are loaded via `instructions`.
+- The instruction in `instructions/portugues-brasileiro/AGENTS.md` keeps
+  responses in Brazilian Portuguese.
+- The rules in `instructions/core-design-values/`, `instructions/project-discipline/`,
+  and `instructions/vcs-git/` are loaded via `instructions`.
 
 ## License
 

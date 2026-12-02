@@ -27,10 +27,10 @@ canônico atualiza o entry point imediatamente.
 
 ```text
 .
-├── agents/         # uma subpasta por agente   -> agents/<nome>/AGENT.md
-├── commands/       # uma subpasta por comando  -> commands/<nome>/COMMAND.md
+├── agents/         # uma subpasta por agente   -> agents/<nome>/<nome>.md
+├── commands/       # uma subpasta por comando  -> commands/<nome>/<nome>.md
 ├── config/         # configuração do OpenCode  -> config/opencode.jsonc
-├── policies/       # instruções persistentes   -> policies/<nome>/POLICY.md
+├── instructions/   # instruções persistentes   -> instructions/<nome>/AGENTS.md
 ├── skills/         # uma subpasta por skill    -> skills/<nome>/SKILL.md
 ├── setup/          # setup/opencode.sh
 ├── LICENSE
@@ -44,21 +44,21 @@ Cada artefato ganha sua própria subpasta dentro da categoria. Cada subpasta
 contém um único arquivo de definição, no formato nativo correspondente do
 OpenCode:
 
-| Categoria  | Pasta       | Arquivo de definição | Formato OpenCode                                              |
-|------------|-------------|----------------------|---------------------------------------------------------------|
-| Agentes    | `agents/`   | `AGENT.md`           | frontmatter de agente (`description`, `mode`, `permissions`)  |
-| Comandos   | `commands/` | `COMMAND.md`         | frontmatter de comando + `$ARGUMENTS`                         |
-| Instruções | `policies/` | `POLICY.md`          | Markdown puro; carregado como `AGENTS.md` ou via `instructions` |
-| Skills     | `skills/`   | `SKILL.md`           | frontmatter de skill (`name`, `description`)                  |
+| Categoria  | Pasta           | Definição   | Formato OpenCode                                                 |
+|------------|-----------------|-------------|------------------------------------------------------------------|
+| Agentes    | `agents/`       | `<nome>.md` | frontmatter de agente (`description`, `mode`, `permissions`)     |
+| Comandos   | `commands/`     | `<nome>.md` | frontmatter de comando + `$ARGUMENTS`                            |
+| Instruções | `instructions/` | `AGENTS.md` | Markdown puro; descoberto como `AGENTS.md` ou via `instructions` |
+| Skills     | `skills/`       | `SKILL.md`  | frontmatter de skill (`name`, `description`)                     |
 
 ### Regras de desenvolvimento
 
-- [`policies/core-design-values/POLICY.md`](policies/core-design-values/POLICY.md)
+- [`instructions/core-design-values/AGENTS.md`](instructions/core-design-values/AGENTS.md)
   — valores de design para código novo ou alterado.
-- [`policies/project-discipline/POLICY.md`](policies/project-discipline/POLICY.md)
+- [`instructions/project-discipline/AGENTS.md`](instructions/project-discipline/AGENTS.md)
   — disciplina padrão de mudanças, aplicada quando o repositório não exige
   padrões mais rígidos.
-- [`policies/vcs-git/POLICY.md`](policies/vcs-git/POLICY.md)
+- [`instructions/vcs-git/AGENTS.md`](instructions/vcs-git/AGENTS.md)
   — convenções de Git, GitLab Flow e remotos duplos.
 
 As três são carregadas pelo OpenCode via `instructions` declarado em
@@ -67,7 +67,7 @@ As três são carregadas pelo OpenCode via `instructions` declarado em
 ### O agente `ama`
 
 `ama` significa **Ask Me Anything** (Pergunte-me qualquer coisa). É um subagente
-somente leitura, definido em [`agents/ama/AGENT.md`](agents/ama/AGENT.md):
+somente leitura, definido em [`agents/ama/ama.md`](agents/ama/ama.md):
 
 ```markdown
 ---
@@ -114,7 +114,7 @@ codebase, explain how things work, and help debug by reading files. You must
 **never** suggest or attempt to modify files or run shell commands.
 ```
 
-O comando `/ama` fica em [`commands/ama/COMMAND.md`](commands/ama/COMMAND.md) e
+O comando `/ama` fica em [`commands/ama/ama.md`](commands/ama/ama.md) e
 seleciona o agente `ama`:
 
 ```markdown
@@ -137,16 +137,16 @@ Requer OpenCode V2.
 O script cria symlinks relativos dos pontos de entrada esperados pelo OpenCode
 para os artefatos canônicos:
 
-| Ponto de entrada                  | Origem                                |
-|-----------------------------------|---------------------------------------|
-| `.opencode/agents/ama.md`         | `agents/ama/AGENT.md`                 |
-| `.opencode/skills/ama/SKILL.md`   | `skills/ama/SKILL.md`                 |
-| `.opencode/commands/ama.md`       | `commands/ama/COMMAND.md`             |
-| `AGENTS.md`                       | `policies/portugues-brasileiro/POLICY.md` |
-| `opencode.jsonc`                  | `config/opencode.jsonc`               |
+| Ponto de entrada                | Origem                                        |
+|---------------------------------|-----------------------------------------------|
+| `.opencode/agents/ama.md`       | `agents/ama/ama.md`                           |
+| `.opencode/skills/ama/SKILL.md` | `skills/ama/SKILL.md`                         |
+| `.opencode/commands/ama.md`     | `commands/ama/ama.md`                         |
+| `AGENTS.md`                     | `instructions/portugues-brasileiro/AGENTS.md` |
+| `opencode.jsonc`                | `config/opencode.jsonc`                       |
 
-O `opencode.jsonc` canônico declara `instructions` para as políticas de design,
-disciplina de projeto e VCS; o `AGENTS.md` aponta para a política de idioma.
+O `opencode.jsonc` canônico declara `instructions` para as instruções de design,
+disciplina de projeto e VCS; o `AGENTS.md` aponta para a instrução de idioma.
 
 ### Comportamento
 
@@ -162,10 +162,10 @@ disciplina de projeto e VCS; o `AGENTS.md` aponta para a política de idioma.
 
 - `/ama <pergunta>` executa o comando e responde com o subagente somente leitura.
 - `@ama` carrega a skill explicitamente em qualquer sessão.
-- A política em `policies/portugues-brasileiro/POLICY.md` é carregada como
-  `AGENTS.md` e mantém as respostas em português brasileiro.
-- As regras em `policies/core-design-values/`, `policies/project-discipline/` e
-  `policies/vcs-git/` são carregadas via `instructions`.
+- A instrução em `instructions/portugues-brasileiro/AGENTS.md` mantém as
+  respostas em português brasileiro.
+- As regras em `instructions/core-design-values/`, `instructions/project-discipline/` e
+  `instructions/vcs-git/` são carregadas via `instructions`.
 
 ## Licença
 

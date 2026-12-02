@@ -16,10 +16,10 @@ cd "$repo_dir"
 
 # Pairs of "destination|source", one per line.
 pairs='
-.opencode/agents/ama.md|agents/ama/AGENT.md
+.opencode/agents/ama.md|agents/ama/ama.md
 .opencode/skills/ama/SKILL.md|skills/ama/SKILL.md
-.opencode/commands/ama.md|commands/ama/COMMAND.md
-AGENTS.md|policies/portugues-brasileiro/POLICY.md
+.opencode/commands/ama.md|commands/ama/ama.md
+AGENTS.md|instructions/portugues-brasileiro/AGENTS.md
 opencode.jsonc|config/opencode.jsonc
 '
 
