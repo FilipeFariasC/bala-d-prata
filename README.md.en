@@ -56,10 +56,13 @@ holds a single definition file in the corresponding native OpenCode format:
 - [`instructions/project-discipline/AGENTS.md`](instructions/project-discipline/AGENTS.md)
   — default change discipline, applied when the repository does not require
   stricter standards.
+- [`instructions/docs/AGENTS.md`](instructions/docs/AGENTS.md)
+  — mandatory documentation; per-case patterns (new feature, change, bug fix,
+  refactoring, testing, performance, rollback, CI/CD).
 - [`instructions/vcs-git/AGENTS.md`](instructions/vcs-git/AGENTS.md)
   — Git conventions, GitLab Flow, and dual remotes.
 
-All three are loaded by OpenCode via the `instructions` entry in
+All four are loaded by OpenCode via the `instructions` entry in
 `config/opencode.jsonc`.
 
 ### The `ama` agent
@@ -140,11 +143,10 @@ the canonical artifacts:
 | `.opencode/agents/ama.md`       | `agents/ama/ama.md`                           |
 | `.opencode/skills/ama/SKILL.md` | `skills/ama/SKILL.md`                         |
 | `.opencode/commands/ama.md`     | `commands/ama/ama.md`                         |
-| `AGENTS.md`                     | `instructions/portugues-brasileiro/AGENTS.md` |
 | `opencode.jsonc`                | `config/opencode.jsonc`                       |
 
-The canonical `opencode.jsonc` declares `instructions` for the design, project
-discipline, and VCS instructions; `AGENTS.md` points to the language instruction.
+The canonical `opencode.jsonc` declares `instructions` with the design, project
+discipline, documentation, and VCS rules.
 
 ### Behavior
 
@@ -160,10 +162,8 @@ discipline, and VCS instructions; `AGENTS.md` points to the language instruction
 
 - `/ama <question>` runs the command and answers with the read-only subagent.
 - `@ama` loads the skill explicitly in any session.
-- The instruction in `instructions/portugues-brasileiro/AGENTS.md` keeps
-  responses in Brazilian Portuguese.
 - The rules in `instructions/core-design-values/`, `instructions/project-discipline/`,
-  and `instructions/vcs-git/` are loaded via `instructions`.
+  `instructions/docs/`, and `instructions/vcs-git/` are loaded via `instructions`.
 
 ## License
 

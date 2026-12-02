@@ -19,7 +19,6 @@ pairs='
 .opencode/agents/ama.md|agents/ama/ama.md
 .opencode/skills/ama/SKILL.md|skills/ama/SKILL.md
 .opencode/commands/ama.md|commands/ama/ama.md
-AGENTS.md|instructions/portugues-brasileiro/AGENTS.md
 opencode.jsonc|config/opencode.jsonc
 '
 

@@ -58,10 +58,13 @@ OpenCode:
 - [`instructions/project-discipline/AGENTS.md`](instructions/project-discipline/AGENTS.md)
   — disciplina padrão de mudanças, aplicada quando o repositório não exige
   padrões mais rígidos.
+- [`instructions/docs/AGENTS.md`](instructions/docs/AGENTS.md)
+  — documentação obrigatória; padrão por caso (nova funcionalidade, mudança,
+  correção, refatoração, teste, performance, rollback, CI/CD).
 - [`instructions/vcs-git/AGENTS.md`](instructions/vcs-git/AGENTS.md)
   — convenções de Git, GitLab Flow e remotos duplos.
 
-As três são carregadas pelo OpenCode via `instructions` declarado em
+As quatro são carregadas pelo OpenCode via `instructions` declarado em
 `config/opencode.jsonc`.
 
 ### O agente `ama`
@@ -142,11 +145,10 @@ para os artefatos canônicos:
 | `.opencode/agents/ama.md`       | `agents/ama/ama.md`                           |
 | `.opencode/skills/ama/SKILL.md` | `skills/ama/SKILL.md`                         |
 | `.opencode/commands/ama.md`     | `commands/ama/ama.md`                         |
-| `AGENTS.md`                     | `instructions/portugues-brasileiro/AGENTS.md` |
 | `opencode.jsonc`                | `config/opencode.jsonc`                       |
 
-O `opencode.jsonc` canônico declara `instructions` para as instruções de design,
-disciplina de projeto e VCS; o `AGENTS.md` aponta para a instrução de idioma.
+O `opencode.jsonc` canônico declara `instructions` com as regras de design,
+disciplina de projeto, documentação e VCS.
 
 ### Comportamento
 
@@ -162,10 +164,8 @@ disciplina de projeto e VCS; o `AGENTS.md` aponta para a instrução de idioma.
 
 - `/ama <pergunta>` executa o comando e responde com o subagente somente leitura.
 - `@ama` carrega a skill explicitamente em qualquer sessão.
-- A instrução em `instructions/portugues-brasileiro/AGENTS.md` mantém as
-  respostas em português brasileiro.
-- As regras em `instructions/core-design-values/`, `instructions/project-discipline/` e
-  `instructions/vcs-git/` são carregadas via `instructions`.
+- As regras em `instructions/core-design-values/`, `instructions/project-discipline/`,
+  `instructions/docs/` e `instructions/vcs-git/` são carregadas via `instructions`.
 
 ## Licença
 

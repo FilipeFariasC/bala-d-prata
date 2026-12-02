@@ -3,6 +3,7 @@
   "instructions": [
     "instructions/core-design-values/AGENTS.md",
     "instructions/project-discipline/AGENTS.md",
+    "instructions/docs/AGENTS.md",
     "instructions/vcs-git/AGENTS.md"
   ]
 }
