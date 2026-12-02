@@ -2,41 +2,36 @@
 
 # Bala D. Prata
 
-A tool-agnostic collection of **agents**, **plugins**, **policies**, **skills**, and
-**tasks** that works across agentic coding tools such as Cursor, OpenCode, Claude
-Code, Codex, Windsurf, Antigravity, and others.
+A collection of **agents**, **commands**, **instructions**, and **skills** for
+[OpenCode](https://opencode.ai), written using only the tool's native formats.
 
-The project keeps a single, portable source of truth and adapts it to each tool
-through thin entry points (symlinks). Nothing is tied to a specific editor, CLI,
-platform, or user.
+The project keeps a single source of truth in the repository and exposes it to
+OpenCode through thin entry points (symlinks). Nothing is copied: editing the
+canonical artifact updates the entry point immediately.
 
 ## Design principles
 
-- **Tool-agnostic source of truth.** Artifacts live under the canonical folders
-  and use portable formats, with skills following the open
-  [Agent Skills](https://agentskills.io) standard.
-- **No vendor lock-in.** Each supported tool is opt-in via `setup.sh`; no tool is
-  the default.
+- **OpenCode-first.** Artifacts use the native OpenCode V2 formats for agents,
+  commands, skills, instructions, and configuration.
+- **Single source of truth.** Canonical files live in the repository folders;
+  entry points are only symlinks.
 - **User-agnostic.** The project contains no assumptions about usernames,
   emails, hosts, or personal environment configuration.
-- **Symlink, never copy.** Every tool entry point is a relative symlink to the
-  canonical artifact, so edits are reflected immediately and nothing is
-  duplicated.
-- **Whole-operation safety.** When re-applying, `setup.sh` asks once for the
-  entire operation, preventing partial or conflicting changes.
+- **Symlink, never copy.** Edits to canonical artifacts are reflected
+  immediately and nothing is duplicated.
+- **Whole-operation safety.** When re-applying, `setup/opencode.sh` asks once for
+  the entire operation, preventing partial changes.
 
 ## Repository layout
 
 ```text
 .
-├── agents/         # one subfolder per agent        -> agents/<name>/
-├── commands/       # one subfolder per command      -> commands/<name>/
-├── plugins/        # one subfolder per plugin       -> plugins/<name>/
-├── policies/       # one subfolder per policy       -> policies/<name>/
-├── skills/         # one subfolder per skill        -> skills/<name>/
-├── tasks/          # one subfolder per task         -> tasks/<name>/
-├── integrations/   # per-tool adapters (entry points)
-├── setup.sh        # POSIX setup script (one tool at a time)
+├── agents/         # one subfolder per agent   -> agents/<name>/AGENT.md
+├── commands/       # one subfolder per command -> commands/<name>/COMMAND.md
+├── config/         # OpenCode configuration    -> config/opencode.jsonc
+├── policies/       # persistent instructions   -> policies/<name>/POLICY.md
+├── skills/         # one subfolder per skill   -> skills/<name>/SKILL.md
+├── setup/          # setup/opencode.sh
 ├── LICENSE
 ├── README.md       # Portuguese (Brazil)
 └── README.md.en    # English
@@ -44,62 +39,86 @@ platform, or user.
 
 ### Artifact convention
 
-Every new artifact gets its **own subfolder** inside its category. Each subfolder
-holds a single definition file:
+Every artifact gets its **own subfolder** inside its category. Each subfolder
+holds a single definition file in the corresponding native OpenCode format:
 
-| Category   | Folder        | Definition file |
-|------------|---------------|-----------------|
-| Agents     | `agents/`     | `AGENT.md`      |
-| Commands   | `commands/`   | `COMMAND.md`    |
-| Plugins    | `plugins/`    | `PLUGIN.md`     |
-| Policies   | `policies/`   | `POLICY.md`     |
-| Skills     | `skills/`     | `SKILL.md`      |
-| Tasks      | `tasks/`      | `TASK.md`       |
+| Category     | Folder      | Definition file | OpenCode format                                               |
+|--------------|-------------|-----------------|---------------------------------------------------------------|
+| Agents       | `agents/`   | `AGENT.md`      | agent frontmatter (`description`, `mode`, `permissions`)      |
+| Commands     | `commands/` | `COMMAND.md`    | command frontmatter + `$ARGUMENTS`                            |
+| Instructions | `policies/` | `POLICY.md`     | plain Markdown; loaded as `AGENTS.md` or via `instructions`   |
+| Skills       | `skills/`   | `SKILL.md`      | skill frontmatter (`name`, `description`)                     |
 
-Skills use the standard `SKILL.md` format with `name` and `description`
-frontmatter:
+### Development rules
 
-```markdown
----
-name: example-skill
-description: What this skill does and when to use it.
----
+- [`policies/core-design-values/POLICY.md`](policies/core-design-values/POLICY.md)
+  — design values for new or changed code.
+- [`policies/project-discipline/POLICY.md`](policies/project-discipline/POLICY.md)
+  — default change discipline, applied when the repository does not require
+  stricter standards.
+- [`policies/vcs-git/POLICY.md`](policies/vcs-git/POLICY.md)
+  — Git conventions, GitLab Flow, and dual remotes.
 
-Instructions, steps, and references go here.
-```
+All three are loaded by OpenCode via the `instructions` entry in
+`config/opencode.jsonc`.
 
-## The `ama` skill
+### The `ama` agent
 
-`ama` stands for **Ask Me Anything**. It is a read-only Q&A agent that explores
-the codebase without making changes. Its single source of truth is
-[`skills/ama/SKILL.md`](skills/ama/SKILL.md), written in the Agent Skills
-standard:
+`ama` stands for **Ask Me Anything**. It is a read-only subagent defined in
+[`agents/ama/AGENT.md`](agents/ama/AGENT.md):
 
 ```markdown
 ---
 name: ama
 description: "Ask Me Anything (AMA): read-only Q&A agent for exploring code. Use when the user asks questions about the codebase, wants explanations of how things work, or needs help debugging by reading files without making changes."
-license: BSD-3-Clause
-allowed-tools: Read Grep Glob
-metadata:
-  version: "1.0"
+mode: subagent
+permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
+  - action: shell
+    resource: "*"
+    effect: deny
+  - action: webfetch
+    resource: "*"
+    effect: deny
+  - action: websearch
+    resource: "*"
+    effect: deny
+  - action: subagent
+    resource: "*"
+    effect: deny
 ---
 
 You are a read-only assistant. Your job is to answer questions about the
 codebase, explain how things work, and help debug by reading files. You must
-never suggest or attempt to modify files or run shell commands.
+**never** suggest or attempt to modify files or run shell commands.
 ```
 
-Every tool points to this one file. Nothing is copied.
+The `deny` permissions are enforced by OpenCode: the agent does not edit files,
+run shell commands, or start other subagents.
 
-The `/ama` command is a separate canonical artifact at
-[`commands/ama/COMMAND.md`](commands/ama/COMMAND.md), tool-agnostic and also
-symlinked:
+The matching skill lives in [`skills/ama/SKILL.md`](skills/ama/SKILL.md) and can
+be loaded explicitly with `@ama`:
 
 ```markdown
 ---
 name: ama
+description: "Ask Me Anything (AMA): read-only Q&A agent for exploring code. Use when the user asks questions about the codebase, wants explanations of how things work, or needs help debugging by reading files without making changes."
+---
+
+You are a read-only assistant. Your job is to answer questions about the
+codebase, explain how things work, and help debug by reading files. You must
+**never** suggest or attempt to modify files or run shell commands.
+```
+
+The `/ama` command lives in [`commands/ama/COMMAND.md`](commands/ama/COMMAND.md)
+and selects the `ama` agent:
+
+```markdown
+---
 description: "Ask Me Anything (AMA) — read-only Q&A agent that explores code without making changes"
+agent: ama
 ---
 
 Follow the `ama` skill and answer: $ARGUMENTS
@@ -107,53 +126,45 @@ Follow the `ama` skill and answer: $ARGUMENTS
 
 ## Setup
 
-`setup.sh` configures the project for **one** tool by creating relative symlinks
-from the tool's expected entry points to the canonical artifacts.
+Requires OpenCode V2.
 
 ```sh
-./setup.sh <tool>
+./setup/opencode.sh
 ```
 
-Supported tools and aliases:
+The script creates relative symlinks from the entry points OpenCode expects to
+the canonical artifacts:
 
-| Tool          | Aliases                                              |
-|---------------|------------------------------------------------------|
-| `cursor`      | `cursor`                                             |
-| `opencode`    | `opencode`, `oc`                                     |
-| `claude-code` | `claude-code`, `claude`, `claude_code`, `claudecode` |
-| `codex`       | `codex`                                              |
-| `windsurf`    | `windsurf`, `wind`                                   |
-| `antigravity` | `antigravity`, `anti`, `ag`                          |
+| Entry point                       | Source                                |
+|-----------------------------------|---------------------------------------|
+| `.opencode/agents/ama.md`         | `agents/ama/AGENT.md`                 |
+| `.opencode/skills/ama/SKILL.md`   | `skills/ama/SKILL.md`                 |
+| `.opencode/commands/ama.md`       | `commands/ama/COMMAND.md`             |
+| `AGENTS.md`                       | `policies/portugues-brasileiro/POLICY.md` |
+| `opencode.jsonc`                  | `config/opencode.jsonc`               |
 
-Entry points created per tool (all symlinks):
-
-| Tool          | Entry points |
-|---------------|--------------|
-| `cursor`      | `.cursor/skills/ama/SKILL.md`<br>`.cursor/commands/ama.md`<br>`.cursor/rules/portugues-brasileiro.mdc`<br>`.cursorrules` |
-| `opencode`    | `.opencode/skills/ama/SKILL.md`<br>`.opencode/commands/ama.md`<br>`AGENTS.md` |
-| `claude-code` | `.claude/skills/ama/SKILL.md`<br>`CLAUDE.md` |
-| `codex`       | `.codex/skills/ama/SKILL.md`<br>`AGENTS.md` |
-| `windsurf`    | `.windsurf/skills/ama/SKILL.md`<br>`.windsurf/workflows/ama.md`<br>`.windsurfrules` |
-| `antigravity` | `.agents/skills/ama/SKILL.md`<br>`.agents/rules/ama.md`<br>`.agents/rules/portugues-brasileiro.md` |
-
-The skill entry points link to `skills/ama/SKILL.md`. Command entry points link to
-the canonical `commands/ama/COMMAND.md`. Language entry points link to
-`policies/portugues-brasileiro/POLICY.md`.
-
-`.agents/skills/` is the Agent Skills location shared by Antigravity and OpenCode,
-so a single `ama` skill serves both. Antigravity only loads rule files under
-`.agents/rules/` that declare a `trigger` in their frontmatter.
+The canonical `opencode.jsonc` declares `instructions` for the design, project
+discipline, and VCS policies; `AGENTS.md` points to the language policy.
 
 ### Behavior
 
-- **Missing argument** → error, prints usage, exits non-zero.
-- **Unknown tool or missing `integrations/<tool>`** → error, exits non-zero.
+- **No arguments.** The script always configures OpenCode.
+- **Missing source** → error, exits non-zero.
 - **Existing entry point detected** → asks once, for the whole operation:
   `Continue and replace all? [y/N]`. Anything other than `y`/`Y` aborts without
   making changes.
-- On success, entry points are relative symlinks to the canonical content and
-  remain automatically up to date.
+- On success, entry points are relative symlinks and remain automatically up to
+  date.
+
+## Usage
+
+- `/ama <question>` runs the command and answers with the read-only subagent.
+- `@ama` loads the skill explicitly in any session.
+- The policy in `policies/portugues-brasileiro/POLICY.md` is loaded as `AGENTS.md`
+  and keeps responses in Brazilian Portuguese.
+- The rules in `policies/core-design-values/`, `policies/project-discipline/`,
+  and `policies/vcs-git/` are loaded via `instructions`.
 
 ## License
 
-BSD 3-Clause License. See [LICENSE](LICENSE).
+Mozilla Public License 2.0 (MPL-2.0). See [LICENSE](LICENSE).

@@ -1,0 +1,94 @@
+#!/bin/sh
+# Bala D. Prata - OpenCode setup script (POSIX sh).
+#
+# Creates the OpenCode entry points as relative symlinks to the canonical
+# artifacts. Nothing is copied: the canonical files stay the single source of
+# truth.
+#
+# Usage: ./setup/opencode.sh
+
+set -eu
+
+# Work relative to the repository root, wherever the script is invoked from.
+script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+repo_dir=$(CDPATH= cd -- "$script_dir/.." && pwd)
+cd "$repo_dir"
+
+# Pairs of "destination|source", one per line.
+pairs='
+.opencode/agents/ama.md|agents/ama/AGENT.md
+.opencode/skills/ama/SKILL.md|skills/ama/SKILL.md
+.opencode/commands/ama.md|commands/ama/COMMAND.md
+AGENTS.md|policies/portugues-brasileiro/POLICY.md
+opencode.jsonc|config/opencode.jsonc
+'
+
+# Compute the source path relative to the destination's directory, so the
+# symlink stays valid wherever the repository is checked out.
+relative_source() {
+  dest=$1
+  src=$2
+  prefix=''
+  dir=$(dirname -- "$dest")
+  while [ "$dir" != '.' ] && [ "$dir" != '/' ]; do
+    prefix="../$prefix"
+    dir=$(dirname -- "$dir")
+  done
+  printf '%s%s' "$prefix" "$src"
+}
+
+# Single confirmation for the whole operation when any target already exists.
+existing=''
+old_ifs=$IFS
+IFS='
+'
+for pair in $pairs; do
+  [ -z "$pair" ] && continue
+  dest=${pair%%|*}
+  if [ -e "$dest" ] || [ -L "$dest" ]; then
+    existing="$existing $dest"
+  fi
+done
+IFS=$old_ifs
+
+if [ -n "$existing" ]; then
+  echo "Existing setup detected for the following target(s):$existing"
+  printf "Continue and replace all? [y/N] "
+  answer=''
+  read -r answer || answer=''
+  case "$answer" in
+    y|Y|yes|YES) ;;
+    *)
+      echo "Aborted. No changes made." >&2
+      exit 1 ;;
+  esac
+fi
+
+# Create the entry points as relative symlinks.
+old_ifs=$IFS
+IFS='
+'
+for pair in $pairs; do
+  [ -z "$pair" ] && continue
+  dest=${pair%%|*}
+  src=${pair#*|}
+
+  if [ ! -e "$src" ]; then
+    echo "Error: source '$src' does not exist." >&2
+    exit 1
+  fi
+
+  dest_dir=$(dirname -- "$dest")
+  if [ "$dest_dir" != '.' ]; then
+    mkdir -p "$dest_dir"
+  fi
+
+  rel=$(relative_source "$dest" "$src")
+  rm -f "$dest"
+  ln -s "$rel" "$dest"
+  echo "Linked $dest -> $rel"
+done
+IFS=$old_ifs
+
+echo "Configured OpenCode entry points via symlinks."
+exit 0
