@@ -52,18 +52,28 @@ holds a single definition file in the corresponding native OpenCode format:
 ### Development rules
 
 - [`instructions/core-design-values/AGENTS.md`](instructions/core-design-values/AGENTS.md)
-  — design values for new or changed code.
+  — software development good practices: clean code, architecture, SOLID, DRY,
+  API fluency, decoupling, and design patterns.
+- [`instructions/engineering-practices/AGENTS.md`](instructions/engineering-practices/AGENTS.md)
+  — engineering good practices: security (DevSecOps), troubleshooting,
+  debugging, scalability, TDD, and CS fundamentals.
 - [`instructions/project-discipline/AGENTS.md`](instructions/project-discipline/AGENTS.md)
-  — default change discipline, applied when the repository does not require
-  stricter standards.
+  — agile and process standards: scope, change control, delivery,
+  collaboration, and workflow.
 - [`instructions/docs/AGENTS.md`](instructions/docs/AGENTS.md)
   — mandatory documentation; per-case patterns (new feature, change, bug fix,
   refactoring, testing, performance, rollback, CI/CD).
-- [`instructions/vcs-git/AGENTS.md`](instructions/vcs-git/AGENTS.md)
-  — Git conventions, GitLab Flow, and dual remotes.
+- [`instructions/local-first/AGENTS.md`](instructions/local-first/AGENTS.md)
+  — the application and its tests run locally and offline, without external
+  dependencies (infrastructure, network topology, authentication, external APIs,
+  async workers).
+- [`instructions/quality-assurance/AGENTS.md`](instructions/quality-assurance/AGENTS.md)
+  — quality assurance per change: testing, self review, design review, risk
+  management, and observability.
 
-All four are loaded by OpenCode via the `instructions` entry in
-`config/opencode.jsonc`.
+These six are loaded via `instructions` in `config/opencode.jsonc`. The
+Git/GitLab workflow lives in the [`skills/vcs-git/SKILL.md`](skills/vcs-git/SKILL.md)
+skill, loaded on demand.
 
 ### The `ama` agent
 
@@ -142,11 +152,13 @@ the canonical artifacts:
 |---------------------------------|-----------------------------------------------|
 | `.opencode/agents/ama.md`       | `agents/ama/ama.md`                           |
 | `.opencode/skills/ama/SKILL.md` | `skills/ama/SKILL.md`                         |
+| `.opencode/skills/vcs-git/SKILL.md` | `skills/vcs-git/SKILL.md`                 |
 | `.opencode/commands/ama.md`     | `commands/ama/ama.md`                         |
 | `opencode.jsonc`                | `config/opencode.jsonc`                       |
 
-The canonical `opencode.jsonc` declares `instructions` with the design, project
-discipline, documentation, and VCS rules.
+The canonical `opencode.jsonc` declares `instructions` with the design,
+engineering practices, project discipline, and documentation rules. The Git
+workflow is provided by the `vcs-git` skill.
 
 ### Behavior
 
@@ -162,8 +174,11 @@ discipline, documentation, and VCS rules.
 
 - `/ama <question>` runs the command and answers with the read-only subagent.
 - `@ama` loads the skill explicitly in any session.
-- The rules in `instructions/core-design-values/`, `instructions/project-discipline/`,
-  `instructions/docs/`, and `instructions/vcs-git/` are loaded via `instructions`.
+- The `vcs-git` skill provides the Git/GitLab workflow (dual remotes, GitLab
+  Flow, commit conventions) and POSIX scripts in `skills/vcs-git/scripts/`.
+- The rules in `instructions/core-design-values/`, `instructions/engineering-practices/`,
+  `instructions/project-discipline/`, and `instructions/docs/` are loaded via
+  `instructions`.
 
 ## License
 

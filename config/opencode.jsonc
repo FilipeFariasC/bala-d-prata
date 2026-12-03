@@ -2,8 +2,10 @@
   "$schema": "https://opencode.ai/config.json",
   "instructions": [
     "instructions/core-design-values/AGENTS.md",
+    "instructions/engineering-practices/AGENTS.md",
     "instructions/project-discipline/AGENTS.md",
     "instructions/docs/AGENTS.md",
-    "instructions/vcs-git/AGENTS.md"
+    "instructions/local-first/AGENTS.md",
+    "instructions/quality-assurance/AGENTS.md"
   ]
 }
