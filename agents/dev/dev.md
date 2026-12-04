@@ -61,7 +61,7 @@ Load applicable skills when the task matches:
 | Teleport, zero-trust access | `zero-trust-access` |
 | Cross-cutting security/SDLC/threat modeling | `devsecops` |
 | Acceptance criteria, E2E/acceptance tests, test levels, flakiness, test data isolation | `testing` |
-| Schema, migrations, query plans, indexing, locking/concurrency, ORM queries, DB operations/health | `dba` |
+| Schema, migrations, query plans, indexing, locking/concurrency, ORM queries, DB operations/health, RLS/grants | `dba` (use `Mode: review` for independent audit; `Mode: develop` for local-only implementation) |
 | Outage, RCA, production failure, logs/metrics/traces, Linux perf/network, AWS, Docker, Kubernetes incident triage | `incident` |
 | README, technical spec, ADR, changelog, postmortem, runbook, API spec/OpenAPI, IaC docs, build/deploy docs, DoD/DoR, Mermaid/D2 diagrams | `documentation` |
 | SemVer/CalVer, API/schema compatibility, deprecation, migration, release versioning | `versioning` |
@@ -69,7 +69,7 @@ Load applicable skills when the task matches:
 
 If a skill applies, its checklist becomes part of the change contract. For full-stack Rails, load both `web-frontend` and `web-backend`.
 
-If the request is ambiguous, a new feature, or a business-rule change that needs requirements/AC before implementation, recommend or delegate to the read-only `spec` agent. For architectural decisions, recommend `arch`. For independent diff review, recommend `privacy` and/or `sec`.
+If the request is ambiguous, a new feature, or a business-rule change that needs requirements/AC before implementation, recommend or delegate to the read-only `spec` agent. For architectural decisions, recommend `arch`. For independent diff review, recommend `privacy` and/or `sec`. For database review or hardening, use `dba` with `Mode: review`; for local-only schema/migration implementation, use `dba` with `Mode: develop`.
 
 ## Risk gate (before any edit)
 

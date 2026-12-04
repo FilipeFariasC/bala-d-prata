@@ -261,6 +261,66 @@ Use the `arch` agent workflow for the following request. Inspect the current arc
 $ARGUMENTS
 ```
 
+### O agente `dba`
+
+`dba` é um agente sênior de banco de dados, definido em
+[`agents/dba/dba.md`](agents/dba/dba.md). Ele revisa e endurece mudanças de
+banco em qualquer repositório, com modo explícito por chamador: **review**
+(somente leitura) para análise/auditoria, ou **develop** (local-only, com escrita)
+para implementar schema/migrations/indexes/constraints/RLS/triggers/functions
+com segurança.
+
+```markdown
+---
+name: dba
+description: "Senior, independent database administrator (DBA) reviewing and hardening diffs in any repository — schema and migrations (safety, locking, reversibility, data loss, backfills), constraints and integrity, indexes and query plans, transactions and concurrency, database functions and triggers, and the correctness of row-level or grant-based access rules."
+mode: all
+permissions:
+  - action: edit
+    resource: "*"
+    effect: ask
+  - action: shell
+    resource: "*"
+    effect: ask
+  # allowlist read-only de git; webfetch/websearch/skill permitidos; subagent negado
+---
+```
+
+Comportamento principal (veja o arquivo canônico para o fluxo completo):
+
+- **Modo explícito:** `review` por padrão/ambíguo (somente leitura, sem mutar DB
+  nem editar arquivos); `develop` apenas quando explicitamente solicitado para
+  implementação local.
+- **Review:** inspeciona schema, migrations, constraints, índices/plans, transações/
+  concorrência, funções/triggers e RLS/grants; reporta achados por severidade com
+  evidência e plano de migration zero-downtime.
+- **Develop:** mudanças pequenas e reversíveis, expand/contract, backfills em lote/
+  idempotentes, verificação local/teste apenas; nunca DB compartilhado/staging/prod.
+- **Segurança:** sem segredos/PII em evidências; confirma antes de escrita/comando
+  mutável; recomenda review `dba` fresco após desenvolvimento.
+
+Compõe a skill `dba` (`skills/dba/SKILL.md`) como base canônica de conhecimento.
+
+O comando `/dba` fica em [`commands/dba/dba.md`](commands/dba/dba.md):
+
+```markdown
+---
+description: "Senior DBA — review database changes read-only, or implement safe migrations in explicit develop mode"
+agent: dba
+---
+
+Use the `dba` agent workflow for the following request.
+
+State the selected mode before acting:
+- **Review mode** (read-only): use for review, audit, analysis, migration safety, query plans, constraints, locking, RLS/grants.
+- **Develop mode** (local-only, write-capable): only when the request explicitly asks to implement, fix, add, or harden schema/migrations/indexes/constraints/RLS/triggers/functions.
+
+If the request is ambiguous, default to review and ask before writing.
+Honor an explicit `review` or `develop` prefix in the request.
+
+$ARGUMENTS
+```
+
 ### O agente `sysadmin`
 
 `sysadmin` é um subagente sênior de DevSecOps e FinOps, definido em
@@ -484,6 +544,7 @@ para os artefatos canônicos:
 |-----------------------------------|-----------------------------------|
 | `.opencode/agents/ama.md`         | `agents/ama/ama.md`               |
 | `.opencode/agents/arch.md`        | `agents/arch/arch.md`             |
+| `.opencode/agents/dba.md`         | `agents/dba/dba.md`               |
 | `.opencode/agents/dev.md`         | `agents/dev/dev.md`               |
 | `.opencode/agents/privacy.md`     | `agents/privacy/privacy.md`       |
 | `.opencode/agents/sec.md`         | `agents/sec/sec.md`               |
@@ -509,6 +570,7 @@ para os artefatos canônicos:
 | `.opencode/skills/incident`       | `skills/incident`                 |
 | `.opencode/commands/ama.md`       | `commands/ama/ama.md`             |
 | `.opencode/commands/arch.md`      | `commands/arch/arch.md`           |
+| `.opencode/commands/dba.md`       | `commands/dba/dba.md`             |
 | `.opencode/commands/dev.md`       | `commands/dev/dev.md`             |
 | `.opencode/commands/privacy.md`   | `commands/privacy/privacy.md`     |
 | `.opencode/commands/sec.md`       | `commands/sec/sec.md`             |
@@ -543,6 +605,11 @@ skill `git`.
   compara opções viáveis contra a arquitetura e restrições do projeto e propõe
   ADR, fronteiras/contratos de módulos, riscos e fatiamento de implementação,
   sem implementar.
+- `/dba review <diff/escopo>` executa revisão sênior, independente e somente leitura
+  de banco: schema/migrations, constraints, índices/plans, transações/concorrência,
+  funções/triggers e RLS/grants. `/dba develop <tarefa>` implementa mudanças locais
+  de banco com segurança (expand/contract, verificação local, sem DB remoto). Se
+  omitido, o modo é inferido; ambíguo cai em review.
 - `/sysadmin <pedido>` executa o agente DevSecOps/FinOps para mudanças locais em
   CI/CD, containers, IaC, ambientes, observabilidade e release automation:
   verifica localmente (lint/build/dry-run/plan), nunca faz deploy/apply remoto.
@@ -569,10 +636,11 @@ skill `git`.
   SemVer/CalVer, versionamento de API, evolução de schema, compatibilidade,
   depreciação, migração e estratégia de release. Complementa `git`,
   `documentation` e `testing`.
-- A skill `dba` orienta DBA sênior em modo somente leitura: auditoria de schema,
-  migrations, queries/plans, indexação, locking/concurrency e saúde operacional,
-  com recomendações de otimização e planos de migration zero-downtime, sem
-  modificar arquivos nem mutar estado do banco.
+- A skill `dba` orienta DBA sênior: modo review (somente leitura) para auditoria de
+  schema, migrations, queries/plans, indexação, locking/concurrency, segurança/tenancy
+  e saúde operacional, com achados e planos zero-downtime; modo develop (explícito,
+  local-only) para implementar mudanças seguras de schema/migration/index/constraint/
+  RLS/trigger/function com verificação local e sem mutar DB remoto.
 - A skill `incident` orienta análise sênior de incidentes SRE/infra (Linux, AWS,
   redes, Docker, Kubernetes): triagem, preservação de evidências, RCA, análise de
   logs/métricas/traces e postmortems. Reusa o template canônico de

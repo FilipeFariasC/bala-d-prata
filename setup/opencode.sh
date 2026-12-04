@@ -19,6 +19,7 @@ cd "$repo_dir"
 pairs='
 .opencode/agents/ama.md|agents/ama/ama.md
 .opencode/agents/arch.md|agents/arch/arch.md
+.opencode/agents/dba.md|agents/dba/dba.md
 .opencode/agents/dev.md|agents/dev/dev.md
 .opencode/agents/privacy.md|agents/privacy/privacy.md
 .opencode/agents/sec.md|agents/sec/sec.md
@@ -44,6 +45,7 @@ pairs='
 .opencode/skills/incident|skills/incident
 .opencode/commands/ama.md|commands/ama/ama.md
 .opencode/commands/arch.md|commands/arch/arch.md
+.opencode/commands/dba.md|commands/dba/dba.md
 .opencode/commands/dev.md|commands/dev/dev.md
 .opencode/commands/privacy.md|commands/privacy/privacy.md
 .opencode/commands/sec.md|commands/sec/sec.md

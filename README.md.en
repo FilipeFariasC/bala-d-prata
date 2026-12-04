@@ -258,6 +258,64 @@ Use the `arch` agent workflow for the following request. Inspect the current arc
 $ARGUMENTS
 ```
 
+### The `dba` agent
+
+`dba` is a senior database agent defined in
+[`agents/dba/dba.md`](agents/dba/dba.md). It reviews and hardens database
+changes in any repository, with an explicit caller mode: **review** (read-only)
+for analysis/audit, or **develop** (local-only, write-capable) for safely
+implementing schema/migrations/indexes/constraints/RLS/triggers/functions.
+
+```markdown
+---
+name: dba
+description: "Senior, independent database administrator (DBA) reviewing and hardening diffs in any repository — schema and migrations (safety, locking, reversibility, data loss, backfills), constraints and integrity, indexes and query plans, transactions and concurrency, database functions and triggers, and the correctness of row-level or grant-based access rules."
+mode: all
+permissions:
+  - action: edit
+    resource: "*"
+    effect: ask
+  - action: shell
+    resource: "*"
+    effect: ask
+  # read-only git allowlist; webfetch/websearch/skill allowed; subagent denied
+---
+```
+
+Core behavior (see the canonical file for the full workflow):
+
+- **Explicit mode:** `review` by default/ambiguous (read-only, no DB mutation,
+  no file edits); `develop` only when explicitly requested for local implementation.
+- **Review:** inspects schema, migrations, constraints, indexes/plans, transactions/
+  concurrency, functions/triggers, and RLS/grants; reports severity-ranked findings
+  with evidence and a zero-downtime migration plan.
+- **Develop:** small, reversible changes, expand/contract, batched/idempotent
+  backfills, local/test-only verification; never shared/staging/production DB.
+- **Safety:** no secrets/PII in evidence; asks before writes/mutating commands;
+  recommends a fresh `dba` review after development.
+
+It composes the `dba` skill (`skills/dba/SKILL.md`) as the canonical knowledge base.
+
+The `/dba` command lives in [`commands/dba/dba.md`](commands/dba/dba.md):
+
+```markdown
+---
+description: "Senior DBA — review database changes read-only, or implement safe migrations in explicit develop mode"
+agent: dba
+---
+
+Use the `dba` agent workflow for the following request.
+
+State the selected mode before acting:
+- **Review mode** (read-only): use for review, audit, analysis, migration safety, query plans, constraints, locking, RLS/grants.
+- **Develop mode** (local-only, write-capable): only when the request explicitly asks to implement, fix, add, or harden schema/migrations/indexes/constraints/RLS/triggers/functions.
+
+If the request is ambiguous, default to review and ask before writing.
+Honor an explicit `review` or `develop` prefix in the request.
+
+$ARGUMENTS
+```
+
 ### The `sysadmin` agent
 
 `sysadmin` is a senior DevSecOps and FinOps subagent defined in
@@ -475,6 +533,7 @@ the canonical artifacts:
 |-----------------------------------|-----------------------------------|
 | `.opencode/agents/ama.md`         | `agents/ama/ama.md`               |
 | `.opencode/agents/arch.md`        | `agents/arch/arch.md`             |
+| `.opencode/agents/dba.md`         | `agents/dba/dba.md`               |
 | `.opencode/agents/dev.md`         | `agents/dev/dev.md`               |
 | `.opencode/agents/privacy.md`     | `agents/privacy/privacy.md`       |
 | `.opencode/agents/sec.md`         | `agents/sec/sec.md`               |
@@ -500,6 +559,7 @@ the canonical artifacts:
 | `.opencode/skills/incident`       | `skills/incident`                 |
 | `.opencode/commands/ama.md`       | `commands/ama/ama.md`             |
 | `.opencode/commands/arch.md`      | `commands/arch/arch.md`           |
+| `.opencode/commands/dba.md`       | `commands/dba/dba.md`             |
 | `.opencode/commands/dev.md`       | `commands/dev/dev.md`             |
 | `.opencode/commands/privacy.md`   | `commands/privacy/privacy.md`     |
 | `.opencode/commands/sec.md`       | `commands/sec/sec.md`             |
@@ -534,6 +594,11 @@ workflow is provided by the `git` skill.
   options against the project's current architecture and constraints and proposes
   an ADR, module boundaries and contracts, risks, and implementation slicing,
   without implementing.
+- `/dba review <diff/scope>` runs a senior, independent, read-only database review:
+  schema/migrations, constraints, indexes/plans, transactions/concurrency,
+  functions/triggers, and RLS/grants. `/dba develop <task>` implements local-only
+  database changes safely (expand/contract, local verification, no remote DB). If
+  omitted, mode is inferred; ambiguous defaults to review.
 - `/sysadmin <request>` runs the DevSecOps/FinOps agent for bounded local changes
   to CI/CD, containers, IaC, environments, observability, and release automation:
   local verification only (lint/build/dry-run/plan), never remote deploy/apply.
@@ -559,10 +624,11 @@ workflow is provided by the `git` skill.
 - The `versioning` skill provides senior software and API versioning guidance:
   SemVer/CalVer, API versioning, schema evolution, compatibility, deprecation,
   migration, and release strategy. It complements `git`, `documentation`, and `testing`.
-- The `dba` skill provides senior, read-only DBA guidance: schema, migrations,
-  query/plan analysis, indexing, locking/concurrency, ORM behavior, and
-  operational health, delivering optimization recommendations and zero-downtime
-  migration plans without modifying files or mutating database state.
+- The `dba` skill provides senior DBA guidance: review mode (read-only) for schema,
+  migrations, query/plan analysis, indexing, locking/concurrency, DB security/tenancy,
+  and operational health, with findings and zero-downtime migration plans; develop
+  mode (explicit, local-only) for safely implementing schema/migration/index/constraint/
+  RLS/trigger/function changes with local verification and no remote DB mutation.
 - The `incident` skill provides senior SRE/infrastructure incident analysis
   (Linux, AWS, networking, Docker, Kubernetes): triage, evidence preservation,
   RCA, logs/metrics/traces analysis, and postmortems. It reuses the canonical
