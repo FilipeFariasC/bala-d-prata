@@ -55,6 +55,7 @@ Load applicable skills when the task matches:
 | Express, NestJS, Rails server, HTTP API | `web-backend` |
 | Java, Spring Boot, Maven/Gradle | `java-spring` |
 | RxJS, Reactor, Spring WebFlux, reactive streams, backpressure, schedulers | `reactive` |
+| gRPC, Protobuf, RPC services, streaming RPC, deadlines/cancellation | `rpc` |
 | Docker, Podman, Compose, Swarm | `containers` |
 | Kubernetes, Helm, GitOps, admission | `kubernetes` |
 | OpenTofu/Terraform, IaC, drift, policy | `infrastructure-as-code` |

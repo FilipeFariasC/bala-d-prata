@@ -814,6 +814,11 @@ largest files):
   Reactor: streams, backpressure, concurrency operators, schedulers, resource
   safety, testing, and refactoring. It complements `java-spring`,
   `web-frontend`, `web-backend`, and `testing`.
+- The `rpc` skill provides guidance for designing, reviewing, and optimizing
+  RPC and gRPC services: Protocol Buffers contracts, streaming pipelines,
+  deadline propagation, resilience policies, and observability/security
+  standards. It complements `web-backend`, `reactive`, `testing`, and
+  `devsecops`.
 - The rules in `instructions/core-design-values/`, `instructions/engineering-practices/`,
   `instructions/project-discipline/`, and `instructions/docs/` are loaded via
   `instructions`.

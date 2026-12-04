@@ -827,6 +827,10 @@ skills e maiores arquivos):
   a eventos com RxJS e Spring WebFlux/Project Reactor: streams, backpressure,
   operadores de concorrência, schedulers, segurança de recursos, testes e
   refatoração. Complementa `java-spring`, `web-frontend`, `web-backend` e `testing`.
+- A skill `rpc` orienta design/revisão/otimização de serviços RPC e gRPC:
+  contratos Protocol Buffers, pipelines de streaming, propagação de deadlines,
+  políticas de resiliência e padrões de observabilidade/segurança. Complementa
+  `web-backend`, `reactive`, `testing` e `devsecops`.
 - As regras em `instructions/core-design-values/`, `instructions/engineering-practices/`,
   `instructions/project-discipline/` e `instructions/docs/` são carregadas via
   `instructions`.
