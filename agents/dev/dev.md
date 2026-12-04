@@ -60,6 +60,7 @@ Load applicable skills when the task matches:
 | Teleport, zero-trust access | `zero-trust-access` |
 | Cross-cutting security/SDLC/threat modeling | `devsecops` |
 | Acceptance criteria, E2E/acceptance tests, test levels, flakiness, test data isolation | `testing` |
+| Schema, migrations, query plans, indexing, locking/concurrency, ORM queries, DB operations/health | `dba` |
 | README, technical spec, ADR, changelog, postmortem, runbook, API spec/OpenAPI, IaC docs, build/deploy docs, DoD/DoR, Mermaid/D2 diagrams | `documentation` |
 | SemVer/CalVer, API/schema compatibility, deprecation, migration, release versioning | `versioning` |
 | Git workflow, commits, remotes | `git` |
