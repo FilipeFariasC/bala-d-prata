@@ -144,7 +144,6 @@ code that already works.
   when better alternatives exist.
 - Disfavor code smells; introduce one only when it is needed and you can state
   a good reason.
-- Do not make premature optimizations.
 - Expose purpose rather than implementation details at every boundary.
 
 ### Decoupling
@@ -217,15 +216,9 @@ code that already works.
 
 ### Duck debugging
 
-- **Explain before editing.** State the problem out loud or in writing before
-  changing code.
-- **Be precise.** Describe expected vs. actual behavior and reproduce it.
-- **State a hypothesis.** Say what you believe is happening and what evidence
-  would confirm or refute it.
-- **Narrow the search.** Bisect inputs, layers, and recent changes.
-- **Verify one assumption at a time.** Record what each check proves.
-- **Teach the code.** Walk through it line by line as if explaining to someone
-  else, including the parts you assume are correct.
+- Apply `engineering-practices` debugging: explain before editing, reproduce,
+  state a hypothesis, verify one assumption at a time, narrow the search, and
+  fix root cause.
 
 ### Knuth practices
 

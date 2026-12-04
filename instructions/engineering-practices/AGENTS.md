@@ -50,14 +50,13 @@ does not authorize rewriting unrelated code.
 
 ## Debugging
 
-- **Explain before editing.** State problem; expected vs actual; reproduce.
-- **Hypothesis-driven.** State hypothesis and confirming/refuting evidence; verify
-  one assumption at a time; record what each check proves.
+- **Hypothesis-driven.** Follow troubleshooting evidence first; state hypothesis
+  and confirming/refuting evidence; verify one assumption at a time.
 - **Narrow search.** Bisect; inspect logs/telemetry; no shotgun debugging/random
-  edits; check boundaries/invariants; rubber-duck line by line.
-- **Fix root cause.** Add failing regression test, then fix; verify; no masking.
-- **Right tooling.** Debugger/profiling/tracing; no speculative changes; safe
-  rollback.
+  edits; check boundaries/invariants.
+- **Fix root cause.** Add failing regression test, then fix; verify; no masking;
+  safe rollback.
+- **Right tooling.** Debugger/profiling/tracing; no speculative changes.
 - **Security-aware.** No secrets in logs; redact; never debug with production
   data; verify no sensitive output.
 
@@ -75,21 +74,20 @@ does not authorize rewriting unrelated code.
   break readers.
 - **Reliability.** Timeouts; retries with backoff; circuit breakers; health checks;
   no silent failure; safe rollback; observability (logs/metrics/traces).
-- **Cost at scale (FinOps).** Right-size; avoid waste/idle/orphans; monitor spend;
-  unit economics; budgets/alerts; cache; avoid over-fetching/over-provisioning.
+- **Cost at scale.** Follow `project-discipline` FinOps; avoid waste, idle
+  resources, and over-fetching/over-provisioning.
 
 ## Testing-driven development
 
 - **Test-first where practical.** Red-green-refactor; tests define behavior.
 - **Deterministic and independent.** No flaky/time/order/network dependence; no
   sleeps; isolation; clean up; repeatable; seeded randomness; given/when/then.
-- **Cover changed behavior.** Happy paths, edges, failures, boundaries; regression
-  tests for bugs; test behavior, not implementation.
-- **Right test level.** Unit/integration/contract/e2e; fast unit tests with
-  in-memory fakes; mock only at boundaries; keep tests readable.
+- **Cover changed behavior.** Happy paths, edges, failures, boundaries, and
+  regressions; test behavior, not implementation.
+- **Right test level.** Unit/integration/contract/e2e as appropriate; fast unit
+  tests with in-memory fakes; keep tests readable.
 - **Never weaken tests.** Do not edit tests to make code pass; fix wrong tests
-  openly with reason; never skip/disable to hide failure; a check must be able to
-  fail.
+  openly with reason; never skip/disable to hide failure.
 - **CI.** Full suite in CI; no bypass; failing test blocks merge.
 
 ## Computer science fundamentals
