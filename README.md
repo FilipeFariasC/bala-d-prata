@@ -823,6 +823,10 @@ skills e maiores arquivos):
   onboarding e roteamento de tenants, mitigação de noisy neighbor e modelos de
   deploy por tier (Silo, Pool, Hybrid). Complementa `dba`, `web-backend`,
   `cloud-security`, `kubernetes`, `privacy` e `sec`.
+- A skill `reactive` orienta programação reativa e sistemas assíncronos orientados
+  a eventos com RxJS e Spring WebFlux/Project Reactor: streams, backpressure,
+  operadores de concorrência, schedulers, segurança de recursos, testes e
+  refatoração. Complementa `java-spring`, `web-frontend`, `web-backend` e `testing`.
 - As regras em `instructions/core-design-values/`, `instructions/engineering-practices/`,
   `instructions/project-discipline/` e `instructions/docs/` são carregadas via
   `instructions`.

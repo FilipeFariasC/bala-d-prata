@@ -54,6 +54,7 @@ Load applicable skills when the task matches:
 | PWA, service worker, manifest, installability, offline, push, background sync | `pwa` |
 | Express, NestJS, Rails server, HTTP API | `web-backend` |
 | Java, Spring Boot, Maven/Gradle | `java-spring` |
+| RxJS, Reactor, Spring WebFlux, reactive streams, backpressure, schedulers | `reactive` |
 | Docker, Podman, Compose, Swarm | `containers` |
 | Kubernetes, Helm, GitOps, admission | `kubernetes` |
 | OpenTofu/Terraform, IaC, drift, policy | `infrastructure-as-code` |

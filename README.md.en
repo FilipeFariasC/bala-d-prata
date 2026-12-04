@@ -809,6 +809,11 @@ largest files):
   separation, tenant onboarding and routing, noisy-neighbor mitigation, and
   tier-based deployment models (Silo, Pool, Hybrid). It complements `dba`,
   `web-backend`, `cloud-security`, `kubernetes`, `privacy`, and `sec`.
+- The `reactive` skill provides senior reactive programming guidance for
+  asynchronous event-driven systems with RxJS and Spring WebFlux/Project
+  Reactor: streams, backpressure, concurrency operators, schedulers, resource
+  safety, testing, and refactoring. It complements `java-spring`,
+  `web-frontend`, `web-backend`, and `testing`.
 - The rules in `instructions/core-design-values/`, `instructions/engineering-practices/`,
   `instructions/project-discipline/`, and `instructions/docs/` are loaded via
   `instructions`.

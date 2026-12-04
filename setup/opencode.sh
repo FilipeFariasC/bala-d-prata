@@ -75,6 +75,7 @@ pairs='
 .opencode/skills/project-todo|skills/project-todo
 .opencode/skills/shell|skills/shell
 .opencode/skills/multitenant|skills/multitenant
+.opencode/skills/reactive|skills/reactive
 .opencode/commands/ama.md|commands/ama/ama.md
 .opencode/commands/arch.md|commands/arch/arch.md
 .opencode/commands/dba.md|commands/dba/dba.md
