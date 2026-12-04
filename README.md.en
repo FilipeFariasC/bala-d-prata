@@ -414,14 +414,15 @@ workflow is provided by the `git` skill.
 - The `java-spring` skill provides senior Java/Spring guidance (Java 8 through
   current LTS, Boot 2.7/3.x/4.x), with version matrices, checklists, and guides.
 - The `devsecops` family provides senior DevSecOps guidance (secure SDLC,
-  threat modeling, risk, supply chain, secrets, identity, rootless-by-default
-  policy, incident response, compliance) and routes to focused skills:
-  `containers` (Docker, Podman, Compose, Swarm), `kubernetes` (cluster/workload
-  hardening, RBAC, network, admission, GitOps), `infrastructure-as-code`
-  (OpenTofu/Terraform, state, modules, policy), `cloud-security` (AWS,
-  Cloudflare, DigitalOcean, logging, MiniStack for local AWS emulation),
-  `ci-cd-security` (GitLab CI, runners, SAST, DAST, SCA, secret scanning,
-  SBOM/signing), and `zero-trust-access` (Teleport).
+  threat modeling, risk, supply chain, secrets, identity, privacy by design,
+  rootless-by-default policy, incident response, compliance) and routes to focused
+  skills: `containers` (Docker, Podman, Compose, Swarm), `kubernetes`
+  (cluster/workload hardening, RBAC, network, admission, GitOps),
+  `infrastructure-as-code` (OpenTofu/Terraform, state, modules, policy),
+  `cloud-security` (AWS, Cloudflare, DigitalOcean, logging, MiniStack for local
+  AWS emulation), `ci-cd-security` (GitLab CI, runners, SAST, DAST, SCA, secret
+  scanning, SBOM/signing), and `zero-trust-access` (Teleport). It includes a
+  privacy-by-design reference at `skills/devsecops/references/privacy.md`.
 - The `web-frontend` and `web-backend` skills provide senior web development
   guidance split by boundary. `web-frontend` covers semantic HTML,
   accessibility/ARIA (WCAG 2.2), i18n/RTL, Core Web Vitals, SEO, performance,

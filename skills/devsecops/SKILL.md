@@ -1,6 +1,6 @@
 ---
 name: devsecops
-description: "Senior DevSecOps guidance for secure SDLC, threat modeling, risk management, supply chain security, secrets, identity, rootless-by-default policy, incident response, and compliance. Use when designing, reviewing, or operating secure software delivery across containers, Kubernetes, IaC, cloud, CI/CD, or zero-trust access."
+description: "Senior DevSecOps guidance for secure SDLC, threat modeling, risk management, supply chain security, secrets, identity, privacy by design, rootless-by-default policy, incident response, and compliance. Use when designing, reviewing, or operating secure software delivery across containers, Kubernetes, IaC, cloud, CI/CD, or zero-trust access."
 ---
 
 # DevSecOps
@@ -62,6 +62,30 @@ Load the focused skill when the task is specific:
   protected environments, and rollback plan.
 - **Operate:** monitoring, alerting, patching, rotation, incident response, and
   lessons learned. Details: `references/secure-sdlc.md`.
+
+## Privacy by design
+
+- **Identify data.** Inventory personal and special-category data (health,
+  biometric, genetic, children's, financial, precise location, racial/ethnic,
+  political, religious), purposes, flows, processors, transfers, and retention.
+- **Minimize and limit purpose.** Collect only what is necessary for an explicit,
+  legitimate purpose; no incompatible reuse without a new lawful basis.
+- **Lawful basis and consent.** Define basis before collection. When consent is
+  used, require freely given, specific, informed, unambiguous consent and easy
+  withdrawal; no dark patterns.
+- **Rights and lifecycle.** Design access, rectification, erasure, restriction,
+  portability, objection, and consent withdrawal flows. Define retention,
+  deletion/anonymization, backup handling, and processor deletion.
+- **Sharing and transfers.** Assess subprocessors, DPAs, breach notification,
+  audit/deletion rights, and cross-border transfer mechanisms; respect
+  localization constraints.
+- **Tracking and telemetry.** Gate non-essential analytics/tracking behind valid
+  consent where required; minimize identifiers; no PII/secrets in logs,
+  traces, metrics, or analytics.
+- **Verify.** Test consent gating, retention/deletion, DSR flows, tenant
+  isolation, redaction, and third-party sharing. High-risk processing needs
+  privacy review/DPIA and recorded residual risk. Not legal advice.
+  Details: `references/privacy.md`.
 
 ## Threat modeling and risk
 

@@ -419,13 +419,15 @@ skill `git`.
   LTS atual, Boot 2.7/3.x/4.x), com matrizes de versão, checklists e guias.
 - A família `devsecops` fornece orientação sênior de DevSecOps (SDLC seguro,
   modelagem de ameaças, risco, cadeia de suprimentos, segredos, identidade,
-  política rootless por padrão, resposta a incidentes e conformidade) e roteia
-  para skills focadas: `containers` (Docker, Podman, Compose, Swarm),
-  `kubernetes` (cluster/workload hardening, RBAC, rede, admission, GitOps),
-  `infrastructure-as-code` (OpenTofu/Terraform, estado, módulos, política),
-  `cloud-security` (AWS, Cloudflare, DigitalOcean, logging, MiniStack para
-  emulação local de AWS), `ci-cd-security` (GitLab CI, runners, SAST, DAST,
-  SCA, secret scanning, SBOM/assinatura) e `zero-trust-access` (Teleport).
+  privacidade por design, política rootless por padrão, resposta a incidentes e
+  conformidade) e roteia para skills focadas: `containers` (Docker, Podman,
+  Compose, Swarm), `kubernetes` (cluster/workload hardening, RBAC, rede,
+  admission, GitOps), `infrastructure-as-code` (OpenTofu/Terraform, estado,
+  módulos, política), `cloud-security` (AWS, Cloudflare, DigitalOcean, logging,
+  MiniStack para emulação local de AWS), `ci-cd-security` (GitLab CI, runners,
+  SAST, DAST, SCA, secret scanning, SBOM/assinatura) e `zero-trust-access`
+  (Teleport). Inclui referência de privacidade por design em
+  `skills/devsecops/references/privacy.md`.
 - As skills `web-frontend` e `web-backend` fornecem orientação sênior de
   desenvolvimento web, divididas por fronteira. `web-frontend` cobre HTML
   semântico, acessibilidade/ARIA (WCAG 2.2), i18n/RTL, Core Web Vitals, SEO,
