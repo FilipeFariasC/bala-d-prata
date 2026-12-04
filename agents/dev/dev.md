@@ -56,6 +56,7 @@ Load applicable skills when the task matches:
 | Java, Spring Boot, Maven/Gradle | `java-spring` |
 | RxJS, Reactor, Spring WebFlux, reactive streams, backpressure, schedulers | `reactive` |
 | gRPC, Protobuf, RPC services, streaming RPC, deadlines/cancellation | `rpc` |
+| VPC/VNet, routing/BGP/OSPF, segmentation, firewalls, DNS, load balancing, nginx/reverse proxy, hybrid connectivity, network IaC | `network` |
 | Docker, Podman, Compose, Swarm | `containers` |
 | Kubernetes, Helm, GitOps, admission | `kubernetes` |
 | OpenTofu/Terraform, IaC, drift, policy | `infrastructure-as-code` |

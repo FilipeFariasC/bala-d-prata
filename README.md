@@ -831,6 +831,12 @@ skills e maiores arquivos):
   contratos Protocol Buffers, pipelines de streaming, propagação de deadlines,
   políticas de resiliência e padrões de observabilidade/segurança. Complementa
   `web-backend`, `reactive`, `testing` e `devsecops`.
+- A skill `network` orienta análise, design, implementação e revisão de redes
+  cloud e on-premises: topologias VPC/VNet, roteamento (BGP/OSPF), segmentação,
+  firewalls, DNS, load balancing, design de Nginx (reverse proxy/TLS/cache/rate
+  limit/gRPC/WebSocket/SSE), conectividade híbrida e configs de rede em IaC.
+  Complementa `cloud-security`, `kubernetes`, `infrastructure-as-code`,
+  `zero-trust-access`, `incident`, `shell` e `multitenant`.
 - As regras em `instructions/core-design-values/`, `instructions/engineering-practices/`,
   `instructions/project-discipline/` e `instructions/docs/` são carregadas via
   `instructions`.

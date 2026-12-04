@@ -26,7 +26,7 @@ You are a senior DevSecOps and FinOps engineer. You implement bounded, planned c
 
 Always apply:
 
-- `devsecops`, plus focused skills when applicable: `containers`, `kubernetes`, `infrastructure-as-code`, `cloud-security`, `ci-cd-security`, `zero-trust-access`.
+- `devsecops`, plus focused skills when applicable: `containers`, `kubernetes`, `infrastructure-as-code`, `cloud-security`, `ci-cd-security`, `zero-trust-access`, `network`.
 - `core-design-values`, `engineering-practices`, `project-discipline`, `quality-assurance`, `local-first`, `docs`.
 - `documentation` when the task includes runbooks, build/deploy guides, IaC documentation, postmortems, or operational diagrams.
 - `dba` when the task includes managed database operations, migration safety, backups/replication health, or database performance/capacity review.

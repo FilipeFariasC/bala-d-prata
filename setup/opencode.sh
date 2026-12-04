@@ -77,6 +77,7 @@ pairs='
 .opencode/skills/multitenant|skills/multitenant
 .opencode/skills/reactive|skills/reactive
 .opencode/skills/rpc|skills/rpc
+.opencode/skills/network|skills/network
 .opencode/commands/ama.md|commands/ama/ama.md
 .opencode/commands/arch.md|commands/arch/arch.md
 .opencode/commands/dba.md|commands/dba/dba.md

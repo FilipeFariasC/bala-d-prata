@@ -819,6 +819,13 @@ largest files):
   deadline propagation, resilience policies, and observability/security
   standards. It complements `web-backend`, `reactive`, `testing`, and
   `devsecops`.
+- The `network` skill provides guidance for analyzing, designing, implementing,
+  and reviewing cloud and on-premises networks: VPC/VNet topologies, routing
+  (BGP/OSPF), segmentation, firewalls, DNS, load balancing, Nginx design
+  (reverse proxy/TLS/caching/rate limiting/gRPC/WebSocket/SSE), hybrid
+  connectivity, and Infrastructure-as-Code network configs. It complements
+  `cloud-security`, `kubernetes`, `infrastructure-as-code`, `zero-trust-access`,
+  `incident`, `shell`, and `multitenant`.
 - The rules in `instructions/core-design-values/`, `instructions/engineering-practices/`,
   `instructions/project-discipline/`, and `instructions/docs/` are loaded via
   `instructions`.
