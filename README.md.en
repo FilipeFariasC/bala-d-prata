@@ -55,11 +55,11 @@ holds a single definition file in the corresponding native OpenCode format:
   — software development good practices: clean code, architecture, SOLID, DRY,
   API fluency, decoupling, and design patterns.
 - [`instructions/engineering-practices/AGENTS.md`](instructions/engineering-practices/AGENTS.md)
-  — engineering good practices: security (DevSecOps), troubleshooting,
-  debugging, scalability, TDD, and CS fundamentals.
+  — engineering good practices: security (DevSecOps), privacy by design,
+  troubleshooting, debugging, scalability, TDD, and CS fundamentals.
 - [`instructions/project-discipline/AGENTS.md`](instructions/project-discipline/AGENTS.md)
-  — agile and process standards: scope, change control, delivery,
-  collaboration, and workflow.
+  — agile and process standards: scope, privacy by design, change control,
+  delivery, collaboration, and workflow.
 - [`instructions/docs/AGENTS.md`](instructions/docs/AGENTS.md)
   — mandatory documentation; per-case patterns (new feature, change, bug fix,
   refactoring, testing, performance, rollback, CI/CD).

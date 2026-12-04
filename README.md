@@ -57,11 +57,11 @@ OpenCode:
   — boas práticas de desenvolvimento de software: código limpo, arquitetura,
   SOLID, DRY, API fluency, desacoplamento e padrões de projeto.
 - [`instructions/engineering-practices/AGENTS.md`](instructions/engineering-practices/AGENTS.md)
-  — boas práticas de engenharia: segurança (DevSecOps), troubleshooting,
-  debugging, escalabilidade, TDD e fundamentos de CS.
+  — boas práticas de engenharia: segurança (DevSecOps), privacidade por design,
+  troubleshooting, debugging, escalabilidade, TDD e fundamentos de CS.
 - [`instructions/project-discipline/AGENTS.md`](instructions/project-discipline/AGENTS.md)
-  — padrões ágeis e de processo: escopo, controle de mudança, entrega,
-  colaboração e fluxo de trabalho.
+  — padrões ágeis e de processo: escopo, privacidade por design, controle de
+  mudança, entrega, colaboração e fluxo de trabalho.
 - [`instructions/docs/AGENTS.md`](instructions/docs/AGENTS.md)
   — documentação obrigatória; padrão por caso (nova funcionalidade, mudança,
   correção, refatoração, teste, performance, rollback, CI/CD).

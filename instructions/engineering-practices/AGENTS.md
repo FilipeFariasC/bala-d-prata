@@ -33,6 +33,44 @@ does not authorize rewriting unrelated code.
   safe degradation; do not disable controls for convenience; patchable; monitor;
   incident-ready; keep logs/oversight intact; never hide actions.
 
+## Privacy by design
+
+- **Embed privacy early.** Identify data subjects, personal and special-category
+  data (health, biometric, genetic, children's, financial, precise location,
+  racial/ethnic, political, religious), purposes, data flows, sharing, and
+  retention before implementation. Apply data protection by design and by default.
+- **Purpose limitation and lawful basis.** Collect and process data only for
+  explicit, legitimate purposes. Define the lawful basis (or consent where
+  required) before collection; do not reuse data incompatibly without a new basis.
+- **Data minimization and defaults.** Collect the minimum necessary; avoid
+  "just in case" fields, verbose telemetry, and broad permissions. Default to the
+  most privacy-protective setting; make invasive options opt-in.
+- **Consent and transparency.** When consent is used, it must be freely given,
+  specific, informed, unambiguous, and easy to withdraw; no dark patterns.
+  Provide clear notices about what is collected, why, who receives it, retention,
+  and rights.
+- **Retention and deletion.** Define retention periods, deletion/anonymization
+  paths, backup handling, and processor deletion obligations. Do not keep personal
+  data longer than needed.
+- **Data-subject rights.** Design for access, rectification, erasure,
+  restriction, portability, objection, and withdrawal of consent where applicable.
+  Verify identity and authorization before fulfilling requests.
+- **Processors and transfers.** Assess third parties/subprocessors, contracts/DPAs,
+  security controls, breach notification, and audit/deletion rights. For
+  international transfers, use an appropriate mechanism and document transfer
+  impact; respect data localization constraints.
+- **Analytics and tracking.** Gate non-essential tracking/analytics behind valid
+  consent where required. Minimize identifiers, avoid fingerprinting as a consent
+  bypass, honor user choices, and document tags/pixels/SDKs.
+- **Sensitive handling and environments.** Apply stricter controls for
+  special-category and children's data. Never use production personal data in
+  dev/test; use synthetic or properly anonymized data. Never log/emit PII or
+  secrets in logs, traces, metrics, analytics, or errors.
+- **Verify privacy controls.** Test consent gating, retention/deletion jobs, data
+  subject request flows, tenant isolation, log redaction, and third-party data
+  sharing as applicable. For high-risk processing, require privacy review/DPIA
+  and record residual risk and owner.
+
 ## Troubleshooting
 
 - **Reproduce first.** Confirm symptom; gather facts; minimal reproduction;

@@ -23,6 +23,22 @@ and `engineering-practices`.
   or drive-by changes. Smallest sufficient change; explain if more is needed.
   Revert anything outside scope.
 
+## Privacy by design
+
+- **Personal data as scope.** Treat personal and special-category data (health,
+  biometric, genetic, children's, financial, precise location, racial/ethnic,
+  political, religious) as first-class scope and change-control concerns.
+- **Define before building.** Before implementation, identify purpose, lawful
+  basis/consent, data minimization, retention/deletion, processors/sharing,
+  international transfers, and data-subject rights impact.
+- **High-risk review.** Require privacy review and, where applicable, a DPIA for
+  high-risk processing, new tracking, large-scale special-category/children's data,
+  cross-border transfers, or invasive profiling. Record decisions, residual risk,
+  owner, and review date.
+- **Process controls.** Keep records of processing, DPAs/processor assessments,
+  and breach/incident escalation paths current. Apply `engineering-practices`
+  "Privacy by design" for implementation controls and verification.
+
 ## Change control
 
 - **Minimize blast radius.** Small, atomic, reversible changes. One logical
