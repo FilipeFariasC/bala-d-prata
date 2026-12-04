@@ -199,6 +199,65 @@ Use the `dev` agent workflow to implement the following request. Assess risk bef
 $ARGUMENTS
 ```
 
+### The `arch` agent
+
+`arch` is a senior, read-only subagent for technical decisions, defined in
+[`agents/arch/arch.md`](agents/arch/arch.md). It compares viable options against
+the project's current architecture and constraints and proposes a decision,
+module boundaries/contracts, risks, and implementation slicing, without implementing.
+
+```markdown
+---
+name: arch
+description: "Senior, read-only software architect for changes that need a technical decision in any repository—new modules or services, external integrations, data model or tenancy changes, cross-cutting concerns, technology choices, or significant performance, scale, or cost implications. Compares viable options against the project's current architecture and constraints and proposes a decision record, module boundaries and contracts, risks, and an implementation slicing, without implementing."
+mode: subagent
+permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
+  - action: shell
+    resource: "*"
+    effect: deny
+  - action: webfetch
+    resource: "*"
+    effect: allow
+  - action: websearch
+    resource: "*"
+    effect: allow
+  - action: subagent
+    resource: "*"
+    effect: allow
+---
+```
+
+Core behavior (see the canonical file for the full workflow):
+
+- **Scope:** new modules/services, external integrations, data model/tenancy
+  changes, cross-cutting concerns, technology choices, or significant
+  performance, scale, security, or cost implications.
+- **Analysis:** inspects current architecture, identifies constraints, compares
+  2-3 viable options, and makes tradeoffs explicit.
+- **Delivery:** proposed ADR draft, module boundaries/contracts, risks and
+  mitigations, implementation slicing with verification and rollback.
+- **Read-only:** never edits files, never runs shell, never implements; records
+  inspected evidence and assumptions.
+
+It composes `documentation` for ADRs/specs/diagrams and loads domain skills as
+read-only context when applicable; there is no dedicated `arch` skill.
+
+The `/arch` command lives in [`commands/arch/arch.md`](commands/arch/arch.md):
+
+```markdown
+---
+description: "Senior read-only software architect — compare options, propose ADR/boundaries/contracts/risks, and implementation slicing without implementing"
+agent: arch
+---
+
+Use the `arch` agent workflow for the following request. Inspect the current architecture, compare viable options against project constraints, and propose a decision record, module boundaries and contracts, risks, and implementation slicing. Do not implement changes.
+
+$ARGUMENTS
+```
+
 ### The `sysadmin` agent
 
 `sysadmin` is a senior DevSecOps and FinOps subagent defined in
@@ -275,6 +334,7 @@ the canonical artifacts:
 | Entry point                       | Source                            |
 |-----------------------------------|-----------------------------------|
 | `.opencode/agents/ama.md`         | `agents/ama/ama.md`               |
+| `.opencode/agents/arch.md`        | `agents/arch/arch.md`             |
 | `.opencode/agents/dev.md`         | `agents/dev/dev.md`               |
 | `.opencode/agents/sysadmin.md`    | `agents/sysadmin/sysadmin.md`     |
 | `.opencode/skills/ama`            | `skills/ama`                      |
@@ -292,6 +352,7 @@ the canonical artifacts:
 | `.opencode/skills/testing`        | `skills/testing`                  |
 | `.opencode/skills/documentation`  | `skills/documentation`            |
 | `.opencode/commands/ama.md`       | `commands/ama/ama.md`             |
+| `.opencode/commands/arch.md`      | `commands/arch/arch.md`           |
 | `.opencode/commands/dev.md`       | `commands/dev/dev.md`             |
 | `.opencode/commands/sysadmin.md`  | `commands/sysadmin/sysadmin.md`   |
 | `opencode.jsonc`                  | `config/opencode.jsonc`           |
@@ -316,6 +377,10 @@ workflow is provided by the `vcs-git` skill.
 - `@ama` loads the skill explicitly in any session.
 - `/dev <request>` runs the senior development agent: assesses risk, loads
   applicable skills, implements, verifies, and reports evidence.
+- `/arch <request>` runs the read-only senior software architect: compares viable
+  options against the project's current architecture and constraints and proposes
+  an ADR, module boundaries and contracts, risks, and implementation slicing,
+  without implementing.
 - `/sysadmin <request>` runs the DevSecOps/FinOps agent for bounded local changes
   to CI/CD, containers, IaC, environments, observability, and release automation:
   local verification only (lint/build/dry-run/plan), never remote deploy/apply.
