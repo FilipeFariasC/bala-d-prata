@@ -323,6 +323,56 @@ Use the `sysadmin` agent workflow for the following request. Plan the change, ke
 $ARGUMENTS
 ```
 
+### O agente `privacy`
+
+`privacy` é um subagente sênior, independente e somente leitura, para revisão de
+privacidade e proteção de dados em diffs, definido em
+[`agents/privacy/privacy.md`](agents/privacy/privacy.md). Ele revisa dados
+pessoais e categorias especiais (saúde, biométrico, genético, crianças,
+financeiro, localização, racial/étnico, político, religioso) em coleta,
+limitação de finalidade, base legal/consentimento, minimização, retenção/exclusão,
+direitos do titular, compartilhamento com processadores/terceiros, transferências
+internacionais e analytics/tracking.
+
+```markdown
+---
+name: privacy
+description: "Senior, independent, read-only privacy and data-protection review of a diff in any repository. Use when reviewing pull requests, commits, or diffs for personal data and special-category data (health, biometric, genetic, children's, financial, location, racial/ethnic, political, or religious data) across collection, purpose limitation, legal basis and consent, data minimization, retention and deletion, data subject rights, processor and third-party sharing, international transfers, and analytics or tracking."
+mode: subagent
+permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
+  - action: shell
+    resource: "*"
+    effect: deny
+  # allowlist read-only de git; webfetch/websearch permitidos; subagent negado
+---
+```
+
+Comportamento principal (veja o arquivo canônico para o fluxo completo):
+
+- **Somente leitura:** nunca edita arquivos, nunca executa mutações, nunca exporta
+  dados pessoais; usa apenas git read-only.
+- **Não é aconselhamento jurídico:** sinaliza risco e controles; base legal, DPIA,
+  transferências e interpretação regulatória exigem assessoria qualificada.
+- **Entrega:** achados por severidade com evidência `file:line`, categoria de dado,
+  impacto, recomendação, flag de revisão legal, recomendação de merge e risco residual.
+- **Reuso:** compõe `devsecops/references/privacy.md` e instruções de privacidade por design.
+
+O comando `/privacy` fica em [`commands/privacy/privacy.md`](commands/privacy/privacy.md):
+
+```markdown
+---
+description: "Senior read-only privacy and data-protection review of a diff — personal/special-category data, purpose limitation, lawful basis/consent, minimization, retention, DSRs, processors/transfers, analytics/tracking"
+agent: privacy
+---
+
+Use the `privacy` agent workflow to perform a senior, independent, read-only privacy and data-protection review of the requested diff or change scope. Inspect only; do not modify files or mutate state. Cite evidence, flag legal-review items, and report findings by severity.
+
+$ARGUMENTS
+```
+
 ## Setup
 
 Requer OpenCode V2.
@@ -339,6 +389,7 @@ para os artefatos canônicos:
 | `.opencode/agents/ama.md`         | `agents/ama/ama.md`               |
 | `.opencode/agents/arch.md`        | `agents/arch/arch.md`             |
 | `.opencode/agents/dev.md`         | `agents/dev/dev.md`               |
+| `.opencode/agents/privacy.md`     | `agents/privacy/privacy.md`       |
 | `.opencode/agents/sysadmin.md`    | `agents/sysadmin/sysadmin.md`     |
 | `.opencode/skills/ama`            | `skills/ama`                      |
 | `.opencode/skills/git`        | `skills/git`                  |
@@ -360,6 +411,7 @@ para os artefatos canônicos:
 | `.opencode/commands/ama.md`       | `commands/ama/ama.md`             |
 | `.opencode/commands/arch.md`      | `commands/arch/arch.md`           |
 | `.opencode/commands/dev.md`       | `commands/dev/dev.md`             |
+| `.opencode/commands/privacy.md`   | `commands/privacy/privacy.md`     |
 | `.opencode/commands/sysadmin.md`  | `commands/sysadmin/sysadmin.md`   |
 | `opencode.jsonc`                  | `config/opencode.jsonc`           |
 
@@ -392,6 +444,10 @@ skill `git`.
   verifica localmente (lint/build/dry-run/plan), nunca faz deploy/apply remoto.
   Terraform/OpenTofu só com autorização explícita; ferramentas ausentes são
   reportadas, não instaladas. Fluxo explícito: `/spec` → `/sysadmin` → `/dev` → deploy humano/pipeline.
+- `/privacy <diff/PR/commit>` executa revisão sênior, independente e somente leitura
+  de privacidade/proteção de dados: dados pessoais/categorias especiais, finalidade,
+  base legal/consentimento, minimização, retenção/exclusão, direitos do titular,
+  processadores/transferências e analytics/tracking. Não é aconselhamento jurídico.
 - A skill `testing` orienta testes de aceitação/E2E derivados de critérios de
   aceitação: nível de teste, comportamento observável, isolamento de dados,
   anti-flakiness e execução local com tooling existente (Playwright, Cypress,

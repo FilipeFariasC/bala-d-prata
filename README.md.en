@@ -320,6 +320,55 @@ Use the `sysadmin` agent workflow for the following request. Plan the change, ke
 $ARGUMENTS
 ```
 
+### The `privacy` agent
+
+`privacy` is a senior, independent, read-only subagent for privacy and data-protection
+diff review, defined in [`agents/privacy/privacy.md`](agents/privacy/privacy.md).
+It reviews personal and special-category data (health, biometric, genetic, children's,
+financial, location, racial/ethnic, political, religious) across collection,
+purpose limitation, legal basis and consent, data minimization, retention and deletion,
+data subject rights, processor and third-party sharing, international transfers,
+and analytics or tracking.
+
+```markdown
+---
+name: privacy
+description: "Senior, independent, read-only privacy and data-protection review of a diff in any repository. Use when reviewing pull requests, commits, or diffs for personal data and special-category data (health, biometric, genetic, children's, financial, location, racial/ethnic, political, or religious data) across collection, purpose limitation, legal basis and consent, data minimization, retention and deletion, data subject rights, processor and third-party sharing, international transfers, and analytics or tracking."
+mode: subagent
+permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
+  - action: shell
+    resource: "*"
+    effect: deny
+  # read-only git allowlist; webfetch/websearch allowed; subagent denied
+---
+```
+
+Core behavior (see the canonical file for the full workflow):
+
+- **Read-only:** never edits files, never mutates state, never exports personal data;
+  uses only read-only git commands.
+- **Not legal advice:** flags privacy risk and controls; lawful basis, DPIA,
+  transfers, and regulatory interpretation require qualified counsel.
+- **Delivery:** severity-ordered findings with `file:line` evidence, data category,
+  impact, recommendation, legal-review flag, merge recommendation, and residual risk.
+- **Reuse:** composes `devsecops/references/privacy.md` and privacy-by-design instructions.
+
+The `/privacy` command lives in [`commands/privacy/privacy.md`](commands/privacy/privacy.md):
+
+```markdown
+---
+description: "Senior read-only privacy and data-protection review of a diff — personal/special-category data, purpose limitation, lawful basis/consent, minimization, retention, DSRs, processors/transfers, analytics/tracking"
+agent: privacy
+---
+
+Use the `privacy` agent workflow to perform a senior, independent, read-only privacy and data-protection review of the requested diff or change scope. Inspect only; do not modify files or mutate state. Cite evidence, flag legal-review items, and report findings by severity.
+
+$ARGUMENTS
+```
+
 ## Setup
 
 Requires OpenCode V2.
@@ -336,6 +385,7 @@ the canonical artifacts:
 | `.opencode/agents/ama.md`         | `agents/ama/ama.md`               |
 | `.opencode/agents/arch.md`        | `agents/arch/arch.md`             |
 | `.opencode/agents/dev.md`         | `agents/dev/dev.md`               |
+| `.opencode/agents/privacy.md`     | `agents/privacy/privacy.md`       |
 | `.opencode/agents/sysadmin.md`    | `agents/sysadmin/sysadmin.md`     |
 | `.opencode/skills/ama`            | `skills/ama`                      |
 | `.opencode/skills/git`        | `skills/git`                  |
@@ -357,6 +407,7 @@ the canonical artifacts:
 | `.opencode/commands/ama.md`       | `commands/ama/ama.md`             |
 | `.opencode/commands/arch.md`      | `commands/arch/arch.md`           |
 | `.opencode/commands/dev.md`       | `commands/dev/dev.md`             |
+| `.opencode/commands/privacy.md`   | `commands/privacy/privacy.md`     |
 | `.opencode/commands/sysadmin.md`  | `commands/sysadmin/sysadmin.md`   |
 | `opencode.jsonc`                  | `config/opencode.jsonc`           |
 
@@ -389,6 +440,10 @@ workflow is provided by the `git` skill.
   local verification only (lint/build/dry-run/plan), never remote deploy/apply.
   Terraform/OpenTofu only with explicit authorization; missing tools are reported,
   not installed. Explicit workflow: `/spec` → `/sysadmin` → `/dev` → human/pipeline deploy.
+- `/privacy <diff/PR/commit>` runs a senior, independent, read-only privacy and
+  data-protection review: personal/special-category data, purpose limitation,
+  lawful basis/consent, minimization, retention/deletion, data-subject rights,
+  processor/transfer sharing, and analytics/tracking. Not legal advice.
 - The `testing` skill guides acceptance/E2E tests derived from acceptance
   criteria: test-level choice, user-visible behavior, test data isolation,
   anti-flakiness, and local-only execution with existing tooling (Playwright,
