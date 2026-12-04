@@ -809,6 +809,14 @@ skills e maiores arquivos):
   e fallback offline, segurança de atualização, push notifications, background
   sync e restrições de iOS. Complementa `web-frontend` e `web-backend`; reutiliza
   suas referências em vez de duplicar.
+- A skill `project-todo` padroniza listas de tarefas do projeto (`.opencode/TODO.md`
+  ou `TODO.md` na raiz): criar, adicionar, atualizar, repriorizar, concluir,
+  arquivar e validar tarefas com IDs estáveis, prioridade e datas. Complementa
+  `project-discipline` e `docs`.
+- A skill `shell` fornece orientação sênior para scripts POSIX `sh` (IEEE Std
+  1003.1-2017) e análise read-only de sistemas Unix/Linux/BSD (CPU, memória
+  virtual, I/O de bloco, filesystems, rede e internos de kernel/processos), sem
+  Bashisms nem mutações sem confirmação explícita.
 - As regras em `instructions/core-design-values/`, `instructions/engineering-practices/`,
   `instructions/project-discipline/` e `instructions/docs/` são carregadas via
   `instructions`.

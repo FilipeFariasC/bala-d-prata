@@ -795,6 +795,14 @@ largest files):
   fallbacks, update lifecycle safety, push notifications, background sync, and
   iOS-specific constraints. It complements `web-frontend` and `web-backend`,
   reusing their references instead of duplicating them.
+- The `project-todo` skill standardizes project task lists (`.opencode/TODO.md`
+  or root `TODO.md`): create, add, update, reprioritize, complete, archive, and
+  validate tasks with stable IDs, priorities, and dates. It complements
+  `project-discipline` and `docs`.
+- The `shell` skill provides senior guidance for POSIX `sh` scripts (IEEE Std
+  1003.1-2017) and read-only Unix/Linux/BSD system analysis (CPU, virtual
+  memory, block I/O, filesystems, networking, and kernel/process internals),
+  without Bashisms or unconfirmed mutations.
 - The rules in `instructions/core-design-values/`, `instructions/engineering-practices/`,
   `instructions/project-discipline/`, and `instructions/docs/` are loaded via
   `instructions`.
