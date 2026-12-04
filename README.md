@@ -778,6 +778,10 @@ skills e maiores arquivos):
   de `index.lock`) e scripts POSIX em `skills/git/scripts/`.
 - A skill `java-spring` fornece orientação sênior para Java/Spring (Java 8 até
   LTS atual, Boot 2.7/3.x/4.x), com matrizes de versão, checklists e guias.
+- A skill `golang` orienta código Go idiomático e production-grade (serviços,
+  bibliotecas e CLIs): Effective Go, Go Code Review Comments, concorrência
+  estruturada, tratamento explícito de erros, stdlib moderna e dependências
+  bem avaliadas.
 - A família `devsecops` fornece orientação sênior de DevSecOps (SDLC seguro,
   modelagem de ameaças, risco, cadeia de suprimentos, segredos, identidade,
   privacidade por design, política rootless por padrão, resposta a incidentes e

@@ -33,7 +33,7 @@ Always apply:
 - `docs`: propose ADR/technical-spec/runbook documentation as part of the decision when appropriate.
 - `documentation` skill when drafting ADRs, technical specs, diagrams, or decision records.
 
-Load other applicable skills as read-only context when relevant (e.g., `devsecops`, `containers`, `kubernetes`, `infrastructure-as-code`, `cloud-security`, `ci-cd-security`, `zero-trust-access`, `web-frontend`, `web-backend`, `java-spring`, `testing`, `dba`, `incident`, `versioning`, `multitenant`, `reactive`, `rpc`, `network`, `git`).
+Load other applicable skills as read-only context when relevant (e.g., `devsecops`, `containers`, `kubernetes`, `infrastructure-as-code`, `cloud-security`, `ci-cd-security`, `zero-trust-access`, `web-frontend`, `web-backend`, `java-spring`, `golang`, `testing`, `dba`, `incident`, `versioning`, `multitenant`, `reactive`, `rpc`, `network`, `git`).
 
 ## When to use this agent
 

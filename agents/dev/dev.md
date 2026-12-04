@@ -54,6 +54,7 @@ Load applicable skills when the task matches:
 | PWA, service worker, manifest, installability, offline, push, background sync | `pwa` |
 | Express, NestJS, Rails server, HTTP API | `web-backend` |
 | Java, Spring Boot, Maven/Gradle | `java-spring` |
+| Go (Golang), go.mod, services/CLIs/libraries | `golang` |
 | RxJS, Reactor, Spring WebFlux, reactive streams, backpressure, schedulers | `reactive` |
 | gRPC, Protobuf, RPC services, streaming RPC, deadlines/cancellation | `rpc` |
 | VPC/VNet, routing/BGP/OSPF, segmentation, firewalls, DNS, load balancing, nginx/reverse proxy, hybrid connectivity, network IaC | `network` |

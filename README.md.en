@@ -766,6 +766,10 @@ largest files):
   `index.lock` handling) and POSIX scripts in `skills/git/scripts/`.
 - The `java-spring` skill provides senior Java/Spring guidance (Java 8 through
   current LTS, Boot 2.7/3.x/4.x), with version matrices, checklists, and guides.
+- The `golang` skill provides idiomatic, production-grade Go guidance for
+  services, libraries, and CLIs: Effective Go, Go Code Review Comments,
+  structured concurrency, explicit error handling, modern standard library
+  conventions, and vetted ecosystem packages.
 - The `devsecops` family provides senior DevSecOps guidance (secure SDLC,
   threat modeling, risk, supply chain, secrets, identity, privacy by design,
   rootless-by-default policy, incident response, compliance) and routes to focused
