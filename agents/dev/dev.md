@@ -50,6 +50,7 @@ Load applicable skills when the task matches:
 | Signal | Skill |
 |---|---|
 | Angular, Vue, Svelte, Tailwind, Hotwire/Turbo/Stimulus, browser UI | `web-frontend` |
+| Custom elements, Shadow DOM, slots, CSS parts, Web Components, design-system components | `web-components` |
 | Express, NestJS, Rails server, HTTP API | `web-backend` |
 | Java, Spring Boot, Maven/Gradle | `java-spring` |
 | Docker, Podman, Compose, Swarm | `containers` |

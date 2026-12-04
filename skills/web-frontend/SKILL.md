@@ -142,6 +142,7 @@ repository rules; it does not replace them. Apply `core-design-values`,
 | Svelte/SvelteKit | `references/svelte.md` |
 | Tailwind | `references/tailwind.md` |
 | Rails Hotwire/Turbo/Stimulus | `references/hotwire-turbo-stimulus.md` |
+| Custom elements, Shadow DOM, Web Components | load `web-components` |
 | Express/NestJS/Rails server | load `web-backend` |
 
 ## Review checklist

@@ -182,9 +182,9 @@ Core behavior (see the canonical file for the full workflow):
 - **Final report:** what was added/changed, why, tests added, documentation
   written, questions, checks run, and checks not run.
 
-The agent composes existing skills (`web-frontend`, `web-backend`, `java-spring`,
-the `devsecops` family, `git`) when applicable; there is no dedicated `dev`
-skill to avoid duplication.
+The agent composes existing skills (`web-frontend`, `web-components`, `web-backend`,
+`java-spring`, the `devsecops` family, `git`) when applicable; there is no
+dedicated `dev` skill to avoid duplication.
 
 The `/dev` command lives in [`commands/dev/dev.md`](commands/dev/dev.md):
 
@@ -492,6 +492,7 @@ the canonical artifacts:
 | `.opencode/skills/zero-trust-access` | `skills/zero-trust-access`     |
 | `.opencode/skills/web-frontend`   | `skills/web-frontend`             |
 | `.opencode/skills/web-backend`    | `skills/web-backend`              |
+| `.opencode/skills/web-components` | `skills/web-components`           |
 | `.opencode/skills/testing`        | `skills/testing`                  |
 | `.opencode/skills/documentation`  | `skills/documentation`            |
 | `.opencode/skills/versioning`     | `skills/versioning`               |
@@ -589,6 +590,12 @@ workflow is provided by the `git` skill.
   validation, auth/session/CSRF, headers/CORS, SSR/templates, i18n, data access,
   performance, async/realtime, testing, lint/type-check, and CI/CD (Express,
   NestJS, Ruby on Rails). For full-stack Rails, load both.
+- The `web-components` skill provides senior guidance for framework-agnostic Web
+  Components: public contract, lifecycle, Shadow DOM and strict encapsulation,
+  CSS custom properties/`::part`, accessibility with `ElementInternals`, i18n/RTL,
+  slots, custom events, form-associated elements, DSD/SSR, performance, and
+  testing. It complements `web-frontend` and `web-backend` without duplicating
+  their general references.
 - The rules in `instructions/core-design-values/`, `instructions/engineering-practices/`,
   `instructions/project-discipline/`, and `instructions/docs/` are loaded via
   `instructions`.

@@ -185,9 +185,9 @@ Comportamento principal (veja o arquivo canônico para o fluxo completo):
 - **Relatório final:** o que foi adicionado/alterado, por que, testes adicionados,
   documentação escrita, perguntas, checks executados e checks não executados.
 
-O agente compõe skills existentes (`web-frontend`, `web-backend`, `java-spring`,
-família `devsecops`, `git`) quando aplicáveis; não há skill `dev` dedicada
-para evitar duplicação.
+O agente compõe skills existentes (`web-frontend`, `web-components`, `web-backend`,
+`java-spring`, família `devsecops`, `git`) quando aplicáveis; não há skill
+`dev` dedicada para evitar duplicação.
 
 O comando `/dev` fica em [`commands/dev/dev.md`](commands/dev/dev.md):
 
@@ -501,6 +501,7 @@ para os artefatos canônicos:
 | `.opencode/skills/zero-trust-access` | `skills/zero-trust-access`     |
 | `.opencode/skills/web-frontend`   | `skills/web-frontend`             |
 | `.opencode/skills/web-backend`    | `skills/web-backend`              |
+| `.opencode/skills/web-components` | `skills/web-components`           |
 | `.opencode/skills/testing`        | `skills/testing`                  |
 | `.opencode/skills/documentation`  | `skills/documentation`            |
 | `.opencode/skills/versioning`     | `skills/versioning`               |
@@ -601,6 +602,12 @@ skill `git`.
   SSR/templates, i18n, acesso a dados, performance, async/realtime, testes,
   lint/type-check e CI/CD (Express, NestJS, Ruby on Rails). Para Rails full-stack,
   carregue ambas.
+- A skill `web-components` fornece orientação sênior para Web Components
+  framework-agnostic: contrato público, ciclo de vida, Shadow DOM e encapsulamento
+  estrito, CSS custom properties/`::part`, acessibilidade com `ElementInternals`,
+  i18n/RTL, slots, eventos customizados, formulários associados, DSD/SSR,
+  performance e testes. Complementa `web-frontend` e `web-backend`; não duplica
+  suas referências gerais.
 - As regras em `instructions/core-design-values/`, `instructions/engineering-practices/`,
   `instructions/project-discipline/` e `instructions/docs/` são carregadas via
   `instructions`.
