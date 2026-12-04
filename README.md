@@ -817,6 +817,11 @@ skills e maiores arquivos):
   1003.1-2017) e análise read-only de sistemas Unix/Linux/BSD (CPU, memória
   virtual, I/O de bloco, filesystems, rede e internos de kernel/processos), sem
   Bashisms nem mutações sem confirmação explícita.
+- A skill `multitenant` orienta arquitetura SaaS multi-tenant: isolamento de
+  tenants, particionamento de dados, separação control plane/application plane,
+  onboarding e roteamento de tenants, mitigação de noisy neighbor e modelos de
+  deploy por tier (Silo, Pool, Hybrid). Complementa `dba`, `web-backend`,
+  `cloud-security`, `kubernetes`, `privacy` e `sec`.
 - As regras em `instructions/core-design-values/`, `instructions/engineering-practices/`,
   `instructions/project-discipline/` e `instructions/docs/` são carregadas via
   `instructions`.

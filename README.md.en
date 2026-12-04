@@ -803,6 +803,11 @@ largest files):
   1003.1-2017) and read-only Unix/Linux/BSD system analysis (CPU, virtual
   memory, block I/O, filesystems, networking, and kernel/process internals),
   without Bashisms or unconfirmed mutations.
+- The `multitenant` skill provides senior multi-tenant SaaS architecture
+  guidance: tenant isolation, data partitioning, control/application plane
+  separation, tenant onboarding and routing, noisy-neighbor mitigation, and
+  tier-based deployment models (Silo, Pool, Hybrid). It complements `dba`,
+  `web-backend`, `cloud-security`, `kubernetes`, `privacy`, and `sec`.
 - The rules in `instructions/core-design-values/`, `instructions/engineering-practices/`,
   `instructions/project-discipline/`, and `instructions/docs/` are loaded via
   `instructions`.

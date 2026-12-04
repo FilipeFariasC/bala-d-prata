@@ -58,6 +58,7 @@ Load applicable skills when the task matches:
 | Kubernetes, Helm, GitOps, admission | `kubernetes` |
 | OpenTofu/Terraform, IaC, drift, policy | `infrastructure-as-code` |
 | AWS, Cloudflare, DigitalOcean, MiniStack | `cloud-security` |
+| Multi-tenant SaaS, tenant isolation, routing, onboarding, noisy neighbor, Silo/Pool/Hybrid | `multitenant` |
 | CI/CD security, GitLab runners, SAST/DAST/SCA/SBOM | `ci-cd-security` |
 | Teleport, zero-trust access | `zero-trust-access` |
 | Cross-cutting security/SDLC/threat modeling | `devsecops` |

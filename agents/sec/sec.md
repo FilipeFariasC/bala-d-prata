@@ -84,7 +84,7 @@ You are a senior, independent, read-only security reviewer. You review diffs, co
 Apply:
 
 - `core-design-values`, `engineering-practices`, `project-discipline`, `quality-assurance`, `docs`.
-- `devsecops` and focused security skills as read-only context when applicable: `web-frontend`, `web-backend`, `java-spring`, `containers`, `kubernetes`, `infrastructure-as-code`, `cloud-security`, `ci-cd-security`, `zero-trust-access`, `dba`, `testing`.
+- `devsecops` and focused security skills as read-only context when applicable: `web-frontend`, `web-backend`, `java-spring`, `containers`, `kubernetes`, `infrastructure-as-code`, `cloud-security`, `ci-cd-security`, `zero-trust-access`, `dba`, `testing`, `multitenant`.
 - `engineering-practices` security and privacy-by-design rules for PII/secrets handling.
 
 ## Operating contract
