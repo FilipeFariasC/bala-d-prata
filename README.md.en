@@ -552,6 +552,7 @@ the canonical artifacts:
 | `.opencode/skills/web-frontend`   | `skills/web-frontend`             |
 | `.opencode/skills/web-backend`    | `skills/web-backend`              |
 | `.opencode/skills/web-components` | `skills/web-components`           |
+| `.opencode/skills/pwa`            | `skills/pwa`                      |
 | `.opencode/skills/testing`        | `skills/testing`                  |
 | `.opencode/skills/documentation`  | `skills/documentation`            |
 | `.opencode/skills/versioning`     | `skills/versioning`               |
@@ -662,6 +663,11 @@ workflow is provided by the `git` skill.
   slots, custom events, form-associated elements, DSD/SSR, performance, and
   testing. It complements `web-frontend` and `web-backend` without duplicating
   their general references.
+- The `pwa` skill provides senior Progressive Web App guidance: Web App Manifest
+  and installability, service worker lifecycle, caching strategies and offline
+  fallbacks, update lifecycle safety, push notifications, background sync, and
+  iOS-specific constraints. It complements `web-frontend` and `web-backend`,
+  reusing their references instead of duplicating them.
 - The rules in `instructions/core-design-values/`, `instructions/engineering-practices/`,
   `instructions/project-discipline/`, and `instructions/docs/` are loaded via
   `instructions`.

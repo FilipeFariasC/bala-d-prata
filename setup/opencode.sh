@@ -38,6 +38,7 @@ pairs='
 .opencode/skills/web-frontend|skills/web-frontend
 .opencode/skills/web-backend|skills/web-backend
 .opencode/skills/web-components|skills/web-components
+.opencode/skills/pwa|skills/pwa
 .opencode/skills/testing|skills/testing
 .opencode/skills/documentation|skills/documentation
 .opencode/skills/versioning|skills/versioning

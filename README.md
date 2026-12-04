@@ -563,6 +563,7 @@ para os artefatos canônicos:
 | `.opencode/skills/web-frontend`   | `skills/web-frontend`             |
 | `.opencode/skills/web-backend`    | `skills/web-backend`              |
 | `.opencode/skills/web-components` | `skills/web-components`           |
+| `.opencode/skills/pwa`            | `skills/pwa`                      |
 | `.opencode/skills/testing`        | `skills/testing`                  |
 | `.opencode/skills/documentation`  | `skills/documentation`            |
 | `.opencode/skills/versioning`     | `skills/versioning`               |
@@ -676,6 +677,11 @@ skill `git`.
   i18n/RTL, slots, eventos customizados, formulários associados, DSD/SSR,
   performance e testes. Complementa `web-frontend` e `web-backend`; não duplica
   suas referências gerais.
+- A skill `pwa` fornece orientação sênior para Progressive Web Apps: Web App
+  Manifest e installability, ciclo de vida de service worker, estratégias de cache
+  e fallback offline, segurança de atualização, push notifications, background
+  sync e restrições de iOS. Complementa `web-frontend` e `web-backend`; reutiliza
+  suas referências em vez de duplicar.
 - As regras em `instructions/core-design-values/`, `instructions/engineering-practices/`,
   `instructions/project-discipline/` e `instructions/docs/` são carregadas via
   `instructions`.

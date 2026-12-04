@@ -143,6 +143,7 @@ repository rules; it does not replace them. Apply `core-design-values`,
 | Tailwind | `references/tailwind.md` |
 | Rails Hotwire/Turbo/Stimulus | `references/hotwire-turbo-stimulus.md` |
 | Custom elements, Shadow DOM, Web Components | load `web-components` |
+| PWA, service worker, offline, installability, push, background sync | load `pwa` |
 | Express/NestJS/Rails server | load `web-backend` |
 
 ## Review checklist

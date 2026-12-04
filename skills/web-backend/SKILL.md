@@ -132,6 +132,7 @@ repository rules; it does not replace them. Apply `core-design-values`,
 | NestJS | `references/nestjs.md` |
 | Ruby on Rails | `references/rails.md` |
 | Browser/UI behavior | load `web-frontend` |
+| PWA delivery, service worker headers, push endpoints, VAPID, offline sync APIs | load `pwa` |
 | Rails full-stack Hotwire/Turbo/Stimulus | load `web-frontend` + `references/rails.md` |
 
 ## Review checklist
