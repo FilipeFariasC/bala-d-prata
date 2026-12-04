@@ -21,6 +21,7 @@ pairs='
 .opencode/agents/arch.md|agents/arch/arch.md
 .opencode/agents/dev.md|agents/dev/dev.md
 .opencode/agents/privacy.md|agents/privacy/privacy.md
+.opencode/agents/sec.md|agents/sec/sec.md
 .opencode/agents/sysadmin.md|agents/sysadmin/sysadmin.md
 .opencode/skills/ama|skills/ama
 .opencode/skills/git|skills/git
@@ -43,6 +44,7 @@ pairs='
 .opencode/commands/arch.md|commands/arch/arch.md
 .opencode/commands/dev.md|commands/dev/dev.md
 .opencode/commands/privacy.md|commands/privacy/privacy.md
+.opencode/commands/sec.md|commands/sec/sec.md
 .opencode/commands/sysadmin.md|commands/sysadmin/sysadmin.md
 opencode.jsonc|config/opencode.jsonc
 '

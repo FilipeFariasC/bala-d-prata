@@ -369,6 +369,53 @@ Use the `privacy` agent workflow to perform a senior, independent, read-only pri
 $ARGUMENTS
 ```
 
+### The `sec` agent
+
+`sec` is a senior, independent, read-only subagent for security diff review,
+defined in [`agents/sec/sec.md`](agents/sec/sec.md). It reviews vulnerabilities
+across authentication and sessions, authorization and multi-tenant isolation,
+client-side secrets and tokens, untrusted input handling, personal data exposure
+in logs, new dependencies, native platform permissions, and backup or data
+transfer configurations.
+
+```markdown
+---
+name: sec
+description: "Senior, independent, read-only security review of a diff in any repository. Use when reviewing pull requests, commits, or staged diffs for vulnerabilities across authentication and sessions, authorization and multi-tenant isolation, client-side secrets and tokens, untrusted input handling, personal data exposure in logs, new dependencies, native platform permissions, and backup or data transfer configurations."
+mode: subagent
+permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
+  - action: shell
+    resource: "*"
+    effect: deny
+  # read-only git allowlist; webfetch/websearch allowed; subagent denied
+---
+```
+
+Core behavior (see the canonical file for the full workflow):
+
+- **Read-only:** never edits files, never installs dependencies, never runs exploits,
+  never mutates state; uses only read-only git commands.
+- **Evidence-based:** cites `file:line`, separates facts/hypotheses, redacts secrets/PII in reports.
+- **Delivery:** severity-ordered findings with category, exploitability/impact,
+  recommendation, CWE/OWASP where useful, needed verification/tests, and merge recommendation.
+- **Reuse:** composes `devsecops` and focused security skills; no duplicated checklists.
+
+The `/sec` command lives in [`commands/sec/sec.md`](commands/sec/sec.md):
+
+```markdown
+---
+description: "Senior read-only security review of a diff — auth/sessions, authorization/tenant isolation, client secrets/tokens, untrusted input, PII in logs, dependencies, native permissions, backup/data transfer"
+agent: sec
+---
+
+Use the `sec` agent workflow to perform a senior, independent, read-only security review of the requested diff or change scope. Inspect only; do not modify files, run exploits, or mutate state. Cite evidence and report findings by severity.
+
+$ARGUMENTS
+```
+
 ## Setup
 
 Requires OpenCode V2.
@@ -386,6 +433,7 @@ the canonical artifacts:
 | `.opencode/agents/arch.md`        | `agents/arch/arch.md`             |
 | `.opencode/agents/dev.md`         | `agents/dev/dev.md`               |
 | `.opencode/agents/privacy.md`     | `agents/privacy/privacy.md`       |
+| `.opencode/agents/sec.md`         | `agents/sec/sec.md`               |
 | `.opencode/agents/sysadmin.md`    | `agents/sysadmin/sysadmin.md`     |
 | `.opencode/skills/ama`            | `skills/ama`                      |
 | `.opencode/skills/git`        | `skills/git`                  |
@@ -408,6 +456,7 @@ the canonical artifacts:
 | `.opencode/commands/arch.md`      | `commands/arch/arch.md`           |
 | `.opencode/commands/dev.md`       | `commands/dev/dev.md`             |
 | `.opencode/commands/privacy.md`   | `commands/privacy/privacy.md`     |
+| `.opencode/commands/sec.md`       | `commands/sec/sec.md`             |
 | `.opencode/commands/sysadmin.md`  | `commands/sysadmin/sysadmin.md`   |
 | `opencode.jsonc`                  | `config/opencode.jsonc`           |
 
@@ -444,6 +493,10 @@ workflow is provided by the `git` skill.
   data-protection review: personal/special-category data, purpose limitation,
   lawful basis/consent, minimization, retention/deletion, data-subject rights,
   processor/transfer sharing, and analytics/tracking. Not legal advice.
+- `/sec <diff/PR/commit>` runs a senior, independent, read-only security review:
+  auth/sessions, authorization/tenant isolation, client secrets/tokens, untrusted
+  input, PII in logs, dependencies, native permissions, and backup/data transfer
+  configurations.
 - The `testing` skill guides acceptance/E2E tests derived from acceptance
   criteria: test-level choice, user-visible behavior, test data isolation,
   anti-flakiness, and local-only execution with existing tooling (Playwright,

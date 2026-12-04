@@ -373,6 +373,55 @@ Use the `privacy` agent workflow to perform a senior, independent, read-only pri
 $ARGUMENTS
 ```
 
+### O agente `sec`
+
+`sec` é um subagente sênior, independente e somente leitura, para revisão de
+segurança de diffs, definido em [`agents/sec/sec.md`](agents/sec/sec.md). Ele
+revisa vulnerabilidades em autenticação e sessões, autorização e isolamento
+multi-tenant, segredos/tokens no cliente, tratamento de input não confiável,
+exposição de dados pessoais em logs, novas dependências, permissões de plataforma
+nativa e configurações de backup/transferência de dados.
+
+```markdown
+---
+name: sec
+description: "Senior, independent, read-only security review of a diff in any repository. Use when reviewing pull requests, commits, or staged diffs for vulnerabilities across authentication and sessions, authorization and multi-tenant isolation, client-side secrets and tokens, untrusted input handling, personal data exposure in logs, new dependencies, native platform permissions, and backup or data transfer configurations."
+mode: subagent
+permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
+  - action: shell
+    resource: "*"
+    effect: deny
+  # allowlist read-only de git; webfetch/websearch permitidos; subagent negado
+---
+```
+
+Comportamento principal (veja o arquivo canônico para o fluxo completo):
+
+- **Somente leitura:** nunca edita arquivos, nunca instala dependências, nunca
+  executa exploits, nunca muta estado; usa apenas git read-only.
+- **Baseado em evidência:** cita `file:line`, separa fatos/hipóteses, redige
+  segredos/PII nos relatórios.
+- **Entrega:** achados por severidade com categoria, explorabilidade/impacto,
+  recomendação, CWE/OWASP quando útil, verificação/testes necessários e
+  recomendação de merge.
+- **Reuso:** compõe `devsecops` e skills de segurança focadas; não duplica checklists.
+
+O comando `/sec` fica em [`commands/sec/sec.md`](commands/sec/sec.md):
+
+```markdown
+---
+description: "Senior read-only security review of a diff — auth/sessions, authorization/tenant isolation, client secrets/tokens, untrusted input, PII in logs, dependencies, native permissions, backup/data transfer"
+agent: sec
+---
+
+Use the `sec` agent workflow to perform a senior, independent, read-only security review of the requested diff or change scope. Inspect only; do not modify files, run exploits, or mutate state. Cite evidence and report findings by severity.
+
+$ARGUMENTS
+```
+
 ## Setup
 
 Requer OpenCode V2.
@@ -390,6 +439,7 @@ para os artefatos canônicos:
 | `.opencode/agents/arch.md`        | `agents/arch/arch.md`             |
 | `.opencode/agents/dev.md`         | `agents/dev/dev.md`               |
 | `.opencode/agents/privacy.md`     | `agents/privacy/privacy.md`       |
+| `.opencode/agents/sec.md`         | `agents/sec/sec.md`               |
 | `.opencode/agents/sysadmin.md`    | `agents/sysadmin/sysadmin.md`     |
 | `.opencode/skills/ama`            | `skills/ama`                      |
 | `.opencode/skills/git`        | `skills/git`                  |
@@ -412,6 +462,7 @@ para os artefatos canônicos:
 | `.opencode/commands/arch.md`      | `commands/arch/arch.md`           |
 | `.opencode/commands/dev.md`       | `commands/dev/dev.md`             |
 | `.opencode/commands/privacy.md`   | `commands/privacy/privacy.md`     |
+| `.opencode/commands/sec.md`       | `commands/sec/sec.md`             |
 | `.opencode/commands/sysadmin.md`  | `commands/sysadmin/sysadmin.md`   |
 | `opencode.jsonc`                  | `config/opencode.jsonc`           |
 
@@ -448,6 +499,10 @@ skill `git`.
   de privacidade/proteção de dados: dados pessoais/categorias especiais, finalidade,
   base legal/consentimento, minimização, retenção/exclusão, direitos do titular,
   processadores/transferências e analytics/tracking. Não é aconselhamento jurídico.
+- `/sec <diff/PR/commit>` executa revisão sênior, independente e somente leitura
+  de segurança: auth/sessões, autorização/isolamento multi-tenant, segredos/tokens
+  no cliente, input não confiável, PII em logs, dependências, permissões nativas e
+  configurações de backup/transferência de dados.
 - A skill `testing` orienta testes de aceitação/E2E derivados de critérios de
   aceitação: nível de teste, comportamento observável, isolamento de dados,
   anti-flakiness e execução local com tooling existente (Playwright, Cypress,
