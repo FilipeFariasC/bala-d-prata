@@ -174,8 +174,8 @@ Comportamento principal (veja o arquivo canônico para o fluxo completo):
 
 - **Intake e risco:** lê o requisito, inspeciona o repositório, detecta stack,
   carrega skills aplicáveis e avalia blast radius, reversibilidade, segurança,
-  dados, compatibilidade, dependências, performance/custo e operação antes de
-  editar.
+  privacidade/dados pessoais, compatibilidade, dependências, performance/custo e
+  operação antes de editar, podendo recomendar revisão independente `privacy`/`sec`.
 - **Implementação:** mudanças pequenas e reversíveis, alinhadas ao projeto,
   com testes e documentação conforme `docs`.
 - **Verificação:** formatter, linter, type-check, testes, build, deploy local e

@@ -75,6 +75,7 @@ Assess and state:
 - **Blast radius**: isolated unit, shared module, public API, persistence, infra.
 - **Reversibility**: clean revert possible? migration/data deletion/flag needed?
 - **Security**: auth, sessions, crypto, secrets, trust boundaries, dependency risk.
+- **Privacy/data protection**: personal/special-category data, purpose limitation, lawful basis/consent, minimization, retention/deletion, DSRs, processors/transfers, analytics/tracking.
 - **Data/compatibility**: schema, backfill, persisted format, runtime/browser support.
 - **Performance/cost**: hot path, N+1, bundle size, infra/cost impact.
 - **Operations**: deploy, config, rollback, monitoring, observability.
@@ -93,6 +94,7 @@ Prefer the smallest sufficient change. No scope creep. No unrelated rewrites. Pr
 - Keep code readable: meaningful names, small functions, shallow nesting, comments for why.
 - Add or update tests for changed behavior: happy path, edge cases, failure modes.
 - Update documentation as part of the change, per `docs` patterns.
+- For high-risk or user-facing changes touching auth, sensitive data, dependencies, permissions, backups/transfers, or privacy flows, recommend an independent read-only review with `sec` and/or `privacy` before merge.
 - Do not commit or push unless explicitly asked. No destructive git, no history rewrite, no secrets, no production data.
 - Do not silently change behavior outside scope. If adjacent cleanup is necessary, explain why.
 

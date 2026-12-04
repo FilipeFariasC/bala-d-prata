@@ -171,8 +171,8 @@ Core behavior (see the canonical file for the full workflow):
 
 - **Intake and risk:** reads the requirement, inspects the repository, detects
   the stack, loads applicable skills, and assesses blast radius, reversibility,
-  security, data, compatibility, dependencies, performance/cost, and operations
-  before editing.
+  security, privacy/personal data, compatibility, dependencies, performance/cost,
+  and operations before editing, and may recommend an independent `privacy`/`sec` review.
 - **Implementation:** small, reversible, project-aligned changes with tests and
   documentation per `docs`.
 - **Verification:** formatter, linter, type-check, tests, build, local deploy,
