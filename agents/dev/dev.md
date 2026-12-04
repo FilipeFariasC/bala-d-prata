@@ -59,6 +59,7 @@ Load applicable skills when the task matches:
 | CI/CD security, GitLab runners, SAST/DAST/SCA/SBOM | `ci-cd-security` |
 | Teleport, zero-trust access | `zero-trust-access` |
 | Cross-cutting security/SDLC/threat modeling | `devsecops` |
+| Acceptance criteria, E2E/acceptance tests, test levels, flakiness, test data isolation | `testing` |
 | Git workflow, commits, remotes | `vcs-git` |
 
 If a skill applies, its checklist becomes part of the change contract. For full-stack Rails, load both `web-frontend` and `web-backend`.

@@ -292,6 +292,7 @@ para os artefatos canônicos:
 | `.opencode/skills/zero-trust-access` | `skills/zero-trust-access`     |
 | `.opencode/skills/web-frontend`   | `skills/web-frontend`             |
 | `.opencode/skills/web-backend`    | `skills/web-backend`              |
+| `.opencode/skills/testing`        | `skills/testing`                  |
 | `.opencode/commands/ama.md`       | `commands/ama/ama.md`             |
 | `.opencode/commands/dev.md`       | `commands/dev/dev.md`             |
 | `.opencode/commands/sysadmin.md`  | `commands/sysadmin/sysadmin.md`   |
@@ -322,6 +323,11 @@ skill `vcs-git`.
   verifica localmente (lint/build/dry-run/plan), nunca faz deploy/apply remoto.
   Terraform/OpenTofu só com autorização explícita; ferramentas ausentes são
   reportadas, não instaladas. Fluxo explícito: `/spec` → `/sysadmin` → `/dev` → deploy humano/pipeline.
+- A skill `testing` orienta testes de aceitação/E2E derivados de critérios de
+  aceitação: nível de teste, comportamento observável, isolamento de dados,
+  anti-flakiness e execução local com tooling existente (Playwright, Cypress,
+  JUnit5/Mockito, Microcks, RSpec, Pytest, contratos/API). Complementa
+  `quality-assurance` e `local-first`.
 - A skill `vcs-git` fornece o fluxo Git/GitLab (remotos duplos, GitLab Flow,
   convenções de commit) e scripts POSIX em `skills/vcs-git/scripts/`.
 - A skill `java-spring` fornece orientação sênior para Java/Spring (Java 8 até
