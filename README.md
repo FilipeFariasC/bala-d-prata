@@ -7,15 +7,17 @@ Uma coleção de **agentes**, **comandos**, **instruções** e **skills** para o
 ferramenta.
 
 O projeto mantém uma única fonte de verdade no repositório e a expõe ao OpenCode
-por meio de pontos de entrada finos (symlinks). Nada é copiado: editar o artefato
-canônico atualiza o entry point imediatamente.
+por pontos de entrada finos. Em checkout local, os entry points são symlinks:
+editar o artefato canônico atualiza imediatamente. Em instalação sem checkout
+persistente (pipe), os artefatos são copiados para o projeto.
 
 ## Princípios de design
 
 - **OpenCode-first.** Os artefatos usam os formatos nativos do OpenCode V2 para
   agentes, comandos, skills, instruções e configuração.
 - **Fonte de verdade única.** Os arquivos canônicos ficam nas pastas do
-  repositório; os entry points são apenas symlinks.
+  repositório; os entry points apontam para eles (symlinks no checkout local,
+  cópias em instalação por pipe).
 - **Agnóstico de usuário.** O projeto não contém suposições sobre nomes de
   usuário, e-mails, hosts ou configuração pessoal de ambiente.
 - **Symlink por padrão; cópia quando necessário.** Em checkout local, os entry
@@ -536,63 +538,100 @@ $ARGUMENTS
 
 Instala os artefatos no projeto atual (`./.opencode`).
 
-```sh
-# GitHub
-curl -fsSL https://raw.githubusercontent.com/FilipeFariasC/bala-d-prata/main/install.sh | sh
+### Via curl
 
-# GitLab (mirror)
-curl -fsSL https://gitlab.com/FilipeFariasC/bala-d-prata/-/raw/main/install.sh | sh
+```sh
+curl -fsSL https://ai.filipefariasc.dev/install | "$SHELL"
 ```
+
+O instalador clona o repositório em um diretório temporário em `${TMPDIR:-/tmp}`,
+copia os artefatos para `./.opencode` e remove o clone temporário. Não cria
+symlinks. Use um shell POSIX (`sh`, `bash`, `dash`, `ksh`, `zsh`); se `$SHELL`
+for `fish` ou não estiver definido, use `sh`.
 
 Para revisar antes de executar:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/FilipeFariasC/bala-d-prata/main/install.sh -o /tmp/bala-d-prata-install.sh
+curl -fsSL https://ai.filipefariasc.dev/install -o /tmp/bala-d-prata-install.sh
 less /tmp/bala-d-prata-install.sh
-sh /tmp/bala-d-prata-install.sh
+sh < /tmp/bala-d-prata-install.sh
 ```
 
-Notas:
+Para passar opções no modo pipe:
 
-- O pipe deve ir para um shell POSIX (`sh`, `bash`, `dash`, `ksh`, `zsh`). `fish` não é compatível com POSIX.
-- Em modo pipe, o instalador clona para um diretório temporário em `${TMPDIR:-/tmp}`, copia os arquivos para `./.opencode` e remove o clone temporário. Não cria symlinks.
-- Em execução local (`sh install.sh` a partir de um checkout), o padrão é criar symlinks relativos para o checkout.
-- O instalador não usa `sudo` e não altera `~/.config/opencode/opencode.jsonc`.
+```sh
+curl -fsSL https://ai.filipefariasc.dev/install | "$SHELL" -s -- --no-instructions
+```
 
-Opções:
+### Via clone
 
-| Opção | Efeito |
+Ideal se você quer fazer alterações nos artefatos e/ou mantê-los atualizados.
+
+```sh
+git clone https://github.com/FilipeFariasC/bala-d-prata.git ~/bala-d-prata
+cd /caminho/do/projeto
+~/bala-d-prata/install.sh
+```
+
+O clone local usa symlinks relativos por padrão: edições em `~/bala-d-prata`
+aparecem imediatamente no `.opencode` do projeto.
+
+Para atualizar:
+
+```sh
+cd ~/bala-d-prata
+git pull
+cd /caminho/do/projeto
+~/bala-d-prata/install.sh
+```
+
+O `git pull` atualiza os arquivos já linkados; execute o instalador novamente
+para criar/remover entry points quando a estrutura mudar.
+
+Para configurar o próprio checkout desta coleção, use
+[`./setup/opencode.sh`](#setup).
+
+#### Argumentos
+
+| Argumento | Efeito |
 |---|---|
-| `--copy` | Copia arquivos em vez de symlinks |
-| `--link` | Força symlinks (padrão local; indisponível em pipe) |
+| `--link` | Cria symlinks relativos para o checkout (padrão local) |
+| `--copy` | Copia arquivos para `./.opencode` |
 | `--no-instructions` | Não instala instruções nem o `opencode.jsonc` gerado |
 | `--force` | Faz backup de conflitos em `.opencode/.bala-d-prata-backups/` e substitui |
 | `--uninstall` | Remove apenas artefatos do manifest do instalador |
 | `--clean` | Remove apenas symlinks quebrados que pertencem ao manifest |
 | `--help` | Mostra ajuda |
 
-Variáveis de ambiente:
+No modo pipe, `--link` não está disponível (não há checkout persistente).
 
-| Variável | Padrão |
-|---|---|
-| `BALA_D_PRATA_REPO` | URL Git do GitHub (fallback: GitLab) |
-| `BALA_D_PRATA_REF` | `main` |
+#### Variáveis de ambiente
 
-Exemplos:
+| Variável | Padrão | Descrição |
+|---|---|---|
+| `BALA_D_PRATA_REPO` | URL Git do GitHub (fallback: GitLab) | Origem do clone no modo pipe |
+| `BALA_D_PRATA_REF` | `main` | Branch/tag/commit a instalar no modo pipe |
+
+#### Exemplos
 
 ```sh
-# copiar explicitamente
-curl -fsSL https://raw.githubusercontent.com/FilipeFariasC/bala-d-prata/main/install.sh | sh -s -- --copy
+# copiar explicitamente (sem symlinks)
+./install.sh --copy
 
-# atualizar reinstalando
-sh install.sh --force
+# instalar sem instruções/config gerado
+./install.sh --no-instructions
 
-# remover links quebrados gerenciados
-sh install.sh --clean
+# reinstalar e substituir conflitos com backup
+./install.sh --force
+
+# remover symlinks quebrados gerenciados
+./install.sh --clean
 
 # desinstalar artefatos gerenciados
-sh install.sh --uninstall
+./install.sh --uninstall
 ```
+
+O instalador não usa `sudo` e não altera `~/.config/opencode/opencode.jsonc`.
 
 ## Setup
 
