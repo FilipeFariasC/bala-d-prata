@@ -572,6 +572,22 @@ The canonical `opencode.jsonc` declares `instructions` with the design,
 engineering practices, project discipline, and documentation rules. The Git
 workflow is provided by the `git` skill.
 
+
+### Context budget
+
+The `scripts/context-usage.sh` script reports estimated context usage (always-loaded
+instructions, on-demand agents/commands/skills, skill references/scripts, and
+largest files):
+
+```sh
+./scripts/context-usage.sh
+./scripts/context-usage.sh --top 5
+./scripts/context-usage.sh --max-baseline 7500
+```
+
+- Estimate: `ceil(bytes / 4)`; real tokenizers vary.
+- `--max-baseline N` exits `2` if the always-loaded baseline exceeds `N`.
+- Run before/after instruction/skill changes to measure impact.
 ### Behavior
 
 - **No arguments.** The script always configures OpenCode.

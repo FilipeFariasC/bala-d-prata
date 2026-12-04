@@ -31,6 +31,7 @@ canônico atualiza o entry point imediatamente.
 ├── commands/       # uma subpasta por comando  -> commands/<nome>/<nome>.md
 ├── config/         # configuração do OpenCode  -> config/opencode.jsonc
 ├── instructions/   # instruções persistentes   -> instructions/<nome>/AGENTS.md
+├── scripts/        # scripts utilitários do repo -> scripts/<nome>.sh
 ├── skills/         # uma subpasta por skill    -> skills/<nome>/SKILL.md
 ├── setup/          # setup/opencode.sh
 ├── LICENSE
@@ -583,6 +584,22 @@ O `opencode.jsonc` canônico declara `instructions` com as regras de design,
 práticas de engenharia, disciplina de projeto e documentação. O fluxo Git fica na
 skill `git`.
 
+
+### Context budget
+
+O script `scripts/context-usage.sh` reporta uso estimado de contexto (instruções
+sempre carregadas, agentes/comandos/skills sob demanda, referências/scripts de
+skills e maiores arquivos):
+
+```sh
+./scripts/context-usage.sh
+./scripts/context-usage.sh --top 5
+./scripts/context-usage.sh --max-baseline 7500
+```
+
+- Estimativa: `ceil(bytes / 4)`; tokenizadores reais variam.
+- `--max-baseline N` retorna `2` se o baseline sempre carregado exceder `N`.
+- Rode antes/depois de mudanças em instruções/skills para medir impacto.
 ### Comportamento
 
 - **Sem argumentos.** O script sempre configura o OpenCode.
