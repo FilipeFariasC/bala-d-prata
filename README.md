@@ -356,6 +356,7 @@ para os artefatos canônicos:
 | `.opencode/skills/documentation`  | `skills/documentation`            |
 | `.opencode/skills/versioning`     | `skills/versioning`               |
 | `.opencode/skills/dba`            | `skills/dba`                      |
+| `.opencode/skills/incident`       | `skills/incident`                 |
 | `.opencode/commands/ama.md`       | `commands/ama/ama.md`             |
 | `.opencode/commands/arch.md`      | `commands/arch/arch.md`           |
 | `.opencode/commands/dev.md`       | `commands/dev/dev.md`             |
@@ -408,6 +409,10 @@ skill `git`.
   migrations, queries/plans, indexação, locking/concurrency e saúde operacional,
   com recomendações de otimização e planos de migration zero-downtime, sem
   modificar arquivos nem mutar estado do banco.
+- A skill `incident` orienta análise sênior de incidentes SRE/infra (Linux, AWS,
+  redes, Docker, Kubernetes): triagem, preservação de evidências, RCA, análise de
+  logs/métricas/traces e postmortems. Reusa o template canônico de
+  `documentation/references/postmortem.md`.
 - A skill `git` fornece o fluxo Git/GitLab (remotos duplos, GitLab Flow,
   convenções de commit) e scripts POSIX em `skills/git/scripts/`.
 - A skill `java-spring` fornece orientação sênior para Java/Spring (Java 8 até

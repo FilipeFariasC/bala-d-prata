@@ -353,6 +353,7 @@ the canonical artifacts:
 | `.opencode/skills/documentation`  | `skills/documentation`            |
 | `.opencode/skills/versioning`     | `skills/versioning`               |
 | `.opencode/skills/dba`            | `skills/dba`                      |
+| `.opencode/skills/incident`       | `skills/incident`                 |
 | `.opencode/commands/ama.md`       | `commands/ama/ama.md`             |
 | `.opencode/commands/arch.md`      | `commands/arch/arch.md`           |
 | `.opencode/commands/dev.md`       | `commands/dev/dev.md`             |
@@ -404,6 +405,10 @@ workflow is provided by the `git` skill.
   query/plan analysis, indexing, locking/concurrency, ORM behavior, and
   operational health, delivering optimization recommendations and zero-downtime
   migration plans without modifying files or mutating database state.
+- The `incident` skill provides senior SRE/infrastructure incident analysis
+  (Linux, AWS, networking, Docker, Kubernetes): triage, evidence preservation,
+  RCA, logs/metrics/traces analysis, and postmortems. It reuses the canonical
+  template from `documentation/references/postmortem.md`.
 - The `git` skill provides the Git/GitLab workflow (dual remotes, GitLab
   Flow, commit conventions) and POSIX scripts in `skills/git/scripts/`.
 - The `java-spring` skill provides senior Java/Spring guidance (Java 8 through

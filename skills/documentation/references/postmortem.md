@@ -4,6 +4,8 @@
 
 A postmortem captures what happened during an incident, why, and what will prevent recurrence. It is blameless and action-oriented.
 
+For incident triage, evidence preservation, RCA methods, and SRE/infra analysis quality, use the `incident` skill and `incident/references/postmortem-analysis.md`. This reference remains the canonical postmortem template.
+
 ## When to use
 
 - Production/service incidents with user, data, security, or availability impact

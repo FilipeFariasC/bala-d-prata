@@ -102,6 +102,7 @@ Audit inventory: run `scripts/audit-docs.sh .` to list docs, diagrams, configs, 
 - `testing`: AC traceability and test evidence for docs that claim coverage.
 - `git`: changelog and commit conventions.
 - `devsecops`: incident response, secrets handling, compliance evidence.
+- `incident`: outage triage, RCA, evidence preservation, and postmortem analysis quality.
 - `infrastructure-as-code`: IaC module/state details to document.
 - `ci-cd-security` / `sysadmin`: pipeline and deploy mechanics to document.
 

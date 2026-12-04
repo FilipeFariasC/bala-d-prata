@@ -37,6 +37,7 @@ pairs='
 .opencode/skills/documentation|skills/documentation
 .opencode/skills/versioning|skills/versioning
 .opencode/skills/dba|skills/dba
+.opencode/skills/incident|skills/incident
 .opencode/commands/ama.md|commands/ama/ama.md
 .opencode/commands/arch.md|commands/arch/arch.md
 .opencode/commands/dev.md|commands/dev/dev.md

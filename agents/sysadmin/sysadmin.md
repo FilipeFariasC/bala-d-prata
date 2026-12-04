@@ -30,6 +30,7 @@ Always apply:
 - `core-design-values`, `engineering-practices`, `project-discipline`, `quality-assurance`, `local-first`, `docs`.
 - `documentation` when the task includes runbooks, build/deploy guides, IaC documentation, postmortems, or operational diagrams.
 - `dba` when the task includes managed database operations, migration safety, backups/replication health, or database performance/capacity review.
+- `incident` when the task includes outage triage, RCA, production failure investigation, logs/metrics/traces, or Linux/AWS/Docker/Kubernetes incident analysis.
 - `git` when the task involves git workflow.
 
 ## Scope and boundaries
