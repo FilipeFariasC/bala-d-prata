@@ -7,8 +7,8 @@
 #
 # Usage:
 #   sh install.sh [--copy|--link] [--no-instructions] [--force] [--uninstall|--clean] [--help]
-#   curl -fsSL https://raw.githubusercontent.com/FilipeFariasC/bala-d-prata/main/install.sh | sh
-#   curl -fsSL .../install.sh | sh -s -- --no-instructions
+#   curl -fsSL https://ai.filipefariasc.dev/install | "$SHELL"
+#   curl -fsSL https://ai.filipefariasc.dev/install | sh -s -- --no-instructions
 
 set -eu
 
@@ -45,7 +45,7 @@ Environment:
   BALA_D_PRATA_REF   Git branch/tag/commit to install (default: main)
 
 Piped mode:
-  When run as: curl -fsSL <url>/install.sh | sh
+  When run as: curl -fsSL https://ai.filipefariasc.dev/install | "$SHELL"
   the script clones to a temporary directory, copies files into ./.opencode,
   and deletes the temporary clone. Symlink mode is not available in piped mode.
 USAGE
@@ -80,12 +80,15 @@ make_tmpdir() {
 }
 
 # Detect whether the script is being piped into a shell.
-# Heuristic: $0 is a shell name, '-', empty, or not an existing regular file.
+# Heuristic: $0 is a shell name (possibly absolute/login form), '-', empty, or
+# not an existing regular file.
 is_piped() {
-  case "${0:-}" in
-    ''|'-'|sh|bash|dash|ksh|zsh|ash|mksh|busybox|yash|posh) return 0 ;;
+  _ip_name=${0##*/}
+  _ip_name=${_ip_name#-}
+  case "$_ip_name" in
+    ''|sh|bash|dash|ksh|zsh|ash|mksh|busybox|yash|posh) return 0 ;;
   esac
-  if [ ! -f "${0}" ]; then
+  if [ ! -f "${0:-}" ]; then
     return 0
   fi
   return 1
