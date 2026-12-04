@@ -72,6 +72,8 @@ pairs='
 .opencode/skills/versioning|skills/versioning
 .opencode/skills/dba|skills/dba
 .opencode/skills/incident|skills/incident
+.opencode/skills/project-todo|skills/project-todo
+.opencode/skills/shell|skills/shell
 .opencode/commands/ama.md|commands/ama/ama.md
 .opencode/commands/arch.md|commands/arch/arch.md
 .opencode/commands/dba.md|commands/dba/dba.md
