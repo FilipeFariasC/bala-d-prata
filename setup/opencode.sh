@@ -18,6 +18,7 @@ cd "$repo_dir"
 # Skill destinations are linked as directories so references/scripts resolve.
 pairs='
 .opencode/agents/ama.md|agents/ama/ama.md
+.opencode/agents/dev.md|agents/dev/dev.md
 .opencode/skills/ama|skills/ama
 .opencode/skills/vcs-git|skills/vcs-git
 .opencode/skills/java-spring|skills/java-spring
@@ -31,6 +32,7 @@ pairs='
 .opencode/skills/web-frontend|skills/web-frontend
 .opencode/skills/web-backend|skills/web-backend
 .opencode/commands/ama.md|commands/ama/ama.md
+.opencode/commands/dev.md|commands/dev/dev.md
 opencode.jsonc|config/opencode.jsonc
 '
 

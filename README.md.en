@@ -137,6 +137,68 @@ agent: ama
 Follow the `ama` skill and answer: $ARGUMENTS
 ```
 
+### The `dev` agent
+
+`dev` is a primary senior development agent defined in
+[`agents/dev/dev.md`](agents/dev/dev.md). It assesses risk before editing, loads
+applicable skills, implements changes, verifies them, and reports evidence.
+
+```markdown
+---
+name: dev
+description: "Senior development agent. Assesses risk before editing, loads applicable skills, implements changes, runs formatter/linter/tests/build/local deploy, fixes failures caused by its changes, updates docs, and reports what changed, why, tests, docs, questions, and checks."
+mode: primary
+permissions:
+  - action: edit
+    resource: "*"
+    effect: allow
+  - action: shell
+    resource: "*"
+    effect: allow
+  - action: webfetch
+    resource: "*"
+    effect: allow
+  - action: websearch
+    resource: "*"
+    effect: allow
+  - action: subagent
+    resource: "*"
+    effect: allow
+---
+```
+
+Core behavior (see the canonical file for the full workflow):
+
+- **Intake and risk:** reads the requirement, inspects the repository, detects
+  the stack, loads applicable skills, and assesses blast radius, reversibility,
+  security, data, compatibility, dependencies, performance/cost, and operations
+  before editing.
+- **Implementation:** small, reversible, project-aligned changes with tests and
+  documentation per `docs`.
+- **Verification:** formatter, linter, type-check, tests, build, local deploy,
+  and smoke check, using project commands. Fixes failures caused by its own
+  changes; pre-existing/unrelated failures are reported with evidence and
+  whether a known fix exists.
+- **Final report:** what was added/changed, why, tests added, documentation
+  written, questions, checks run, and checks not run.
+
+The agent composes existing skills (`web-frontend`, `web-backend`, `java-spring`,
+the `devsecops` family, `vcs-git`) when applicable; there is no dedicated `dev`
+skill to avoid duplication.
+
+The `/dev` command lives in [`commands/dev/dev.md`](commands/dev/dev.md):
+
+```markdown
+---
+description: "Senior development agent — assess risk, implement, verify, document, and report evidence"
+agent: dev
+---
+
+Use the `dev` agent workflow to implement the following request. Assess risk before editing, load applicable skills, and report evidence.
+
+$ARGUMENTS
+```
+
 ## Setup
 
 Requires OpenCode V2.
@@ -151,6 +213,7 @@ the canonical artifacts:
 | Entry point                       | Source                            |
 |-----------------------------------|-----------------------------------|
 | `.opencode/agents/ama.md`         | `agents/ama/ama.md`               |
+| `.opencode/agents/dev.md`         | `agents/dev/dev.md`               |
 | `.opencode/skills/ama`            | `skills/ama`                      |
 | `.opencode/skills/vcs-git`        | `skills/vcs-git`                  |
 | `.opencode/skills/java-spring`    | `skills/java-spring`              |
@@ -164,6 +227,7 @@ the canonical artifacts:
 | `.opencode/skills/web-frontend`   | `skills/web-frontend`             |
 | `.opencode/skills/web-backend`    | `skills/web-backend`              |
 | `.opencode/commands/ama.md`       | `commands/ama/ama.md`             |
+| `.opencode/commands/dev.md`       | `commands/dev/dev.md`             |
 | `opencode.jsonc`                  | `config/opencode.jsonc`           |
 
 The canonical `opencode.jsonc` declares `instructions` with the design,
@@ -184,6 +248,8 @@ workflow is provided by the `vcs-git` skill.
 
 - `/ama <question>` runs the command and answers with the read-only subagent.
 - `@ama` loads the skill explicitly in any session.
+- `/dev <request>` runs the senior development agent: assesses risk, loads
+  applicable skills, implements, verifies, and reports evidence.
 - The `vcs-git` skill provides the Git/GitLab workflow (dual remotes, GitLab
   Flow, commit conventions) and POSIX scripts in `skills/vcs-git/scripts/`.
 - The `java-spring` skill provides senior Java/Spring guidance (Java 8 through

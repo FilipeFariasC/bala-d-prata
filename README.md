@@ -139,6 +139,69 @@ agent: ama
 Follow the `ama` skill and answer: $ARGUMENTS
 ```
 
+### O agente `dev`
+
+`dev` é um agente primário de desenvolvimento sênior, definido em
+[`agents/dev/dev.md`](agents/dev/dev.md). Ele avalia risco antes de editar,
+carrega skills aplicáveis, implementa mudanças, executa verificação e reporta
+evidências.
+
+```markdown
+---
+name: dev
+description: "Senior development agent. Assesses risk before editing, loads applicable skills, implements changes, runs formatter/linter/tests/build/local deploy, fixes failures caused by its changes, updates docs, and reports what changed, why, tests, docs, questions, and checks."
+mode: primary
+permissions:
+  - action: edit
+    resource: "*"
+    effect: allow
+  - action: shell
+    resource: "*"
+    effect: allow
+  - action: webfetch
+    resource: "*"
+    effect: allow
+  - action: websearch
+    resource: "*"
+    effect: allow
+  - action: subagent
+    resource: "*"
+    effect: allow
+---
+```
+
+Comportamento principal (veja o arquivo canônico para o fluxo completo):
+
+- **Intake e risco:** lê o requisito, inspeciona o repositório, detecta stack,
+  carrega skills aplicáveis e avalia blast radius, reversibilidade, segurança,
+  dados, compatibilidade, dependências, performance/custo e operação antes de
+  editar.
+- **Implementação:** mudanças pequenas e reversíveis, alinhadas ao projeto,
+  com testes e documentação conforme `docs`.
+- **Verificação:** formatter, linter, type-check, testes, build, deploy local e
+  smoke check, usando comandos do projeto. Corrige falhas causadas pelas próprias
+  mudanças; falhas pré-existentes/não relacionadas são reportadas com evidência e
+  indicação de correção conhecida.
+- **Relatório final:** o que foi adicionado/alterado, por que, testes adicionados,
+  documentação escrita, perguntas, checks executados e checks não executados.
+
+O agente compõe skills existentes (`web-frontend`, `web-backend`, `java-spring`,
+família `devsecops`, `vcs-git`) quando aplicáveis; não há skill `dev` dedicada
+para evitar duplicação.
+
+O comando `/dev` fica em [`commands/dev/dev.md`](commands/dev/dev.md):
+
+```markdown
+---
+description: "Senior development agent — assess risk, implement, verify, document, and report evidence"
+agent: dev
+---
+
+Use the `dev` agent workflow to implement the following request. Assess risk before editing, load applicable skills, and report evidence.
+
+$ARGUMENTS
+```
+
 ## Setup
 
 Requer OpenCode V2.
@@ -153,6 +216,7 @@ para os artefatos canônicos:
 | Ponto de entrada                  | Origem                            |
 |-----------------------------------|-----------------------------------|
 | `.opencode/agents/ama.md`         | `agents/ama/ama.md`               |
+| `.opencode/agents/dev.md`         | `agents/dev/dev.md`               |
 | `.opencode/skills/ama`            | `skills/ama`                      |
 | `.opencode/skills/vcs-git`        | `skills/vcs-git`                  |
 | `.opencode/skills/java-spring`    | `skills/java-spring`              |
@@ -166,6 +230,7 @@ para os artefatos canônicos:
 | `.opencode/skills/web-frontend`   | `skills/web-frontend`             |
 | `.opencode/skills/web-backend`    | `skills/web-backend`              |
 | `.opencode/commands/ama.md`       | `commands/ama/ama.md`             |
+| `.opencode/commands/dev.md`       | `commands/dev/dev.md`             |
 | `opencode.jsonc`                  | `config/opencode.jsonc`           |
 
 O `opencode.jsonc` canônico declara `instructions` com as regras de design,
@@ -186,6 +251,8 @@ skill `vcs-git`.
 
 - `/ama <pergunta>` executa o comando e responde com o subagente somente leitura.
 - `@ama` carrega a skill explicitamente em qualquer sessão.
+- `/dev <pedido>` executa o agente de desenvolvimento sênior: avalia risco,
+  carrega skills aplicáveis, implementa, verifica e reporta evidências.
 - A skill `vcs-git` fornece o fluxo Git/GitLab (remotos duplos, GitLab Flow,
   convenções de commit) e scripts POSIX em `skills/vcs-git/scripts/`.
 - A skill `java-spring` fornece orientação sênior para Java/Spring (Java 8 até
