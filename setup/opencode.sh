@@ -19,6 +19,7 @@ cd "$repo_dir"
 pairs='
 .opencode/agents/ama.md|agents/ama/ama.md
 .opencode/agents/dev.md|agents/dev/dev.md
+.opencode/agents/sysadmin.md|agents/sysadmin/sysadmin.md
 .opencode/skills/ama|skills/ama
 .opencode/skills/vcs-git|skills/vcs-git
 .opencode/skills/java-spring|skills/java-spring
@@ -33,6 +34,7 @@ pairs='
 .opencode/skills/web-backend|skills/web-backend
 .opencode/commands/ama.md|commands/ama/ama.md
 .opencode/commands/dev.md|commands/dev/dev.md
+.opencode/commands/sysadmin.md|commands/sysadmin/sysadmin.md
 opencode.jsonc|config/opencode.jsonc
 '
 

@@ -202,6 +202,68 @@ Use the `dev` agent workflow to implement the following request. Assess risk bef
 $ARGUMENTS
 ```
 
+### O agente `sysadmin`
+
+`sysadmin` é um subagente sênior de DevSecOps e FinOps, definido em
+[`agents/sysadmin/sysadmin.md`](agents/sysadmin/sysadmin.md). Ele faz mudanças
+planejadas e limitadas em CI/CD, containers, IaC, ambientes, observabilidade e
+automação de release, com verificação local apenas, sem deploy ou apply remoto.
+
+```markdown
+---
+name: sysadmin
+description: "Senior DevSecOps and FinOps engineer for bounded, planned changes to CI/CD pipelines, containers, Infrastructure as Code, environments, observability, and release automation. Implements minimal, secure, cost-aware changes with local verification (lint, build, dry-run, plan) and never deploys or applies to remote environments."
+mode: subagent
+permissions:
+  - action: edit
+    resource: "*"
+    effect: allow
+  - action: shell
+    resource: "*"
+    effect: allow
+  - action: webfetch
+    resource: "*"
+    effect: allow
+  - action: websearch
+    resource: "*"
+    effect: allow
+  - action: subagent
+    resource: "*"
+    effect: allow
+---
+```
+
+Comportamento principal (veja o arquivo canônico para o fluxo completo):
+
+- **Escopo:** CI/CD, containers, IaC, ambientes/config, observabilidade,
+  automação de release, FinOps e hardening. Código de feature vai para `dev`.
+- **Risco e plano:** avalia blast radius, reversibilidade, segurança, custo,
+  estado/dados, compatibilidade e operação antes de editar.
+- **Autorização:** nunca instala ferramentas; reporta ferramenta ausente com
+  comando sugerido. Não executa `terraform`/`tofu` sem autorização explícita do
+  usuário na tarefa atual; `apply`/`destroy` e mutações remotas permanecem proibidos.
+- **Verificação local:** lint, build, dry-run, plan (autorizado), scans e checks
+  de observabilidade; corrige falhas causadas pela mudança e reporta falhas
+  pré-existentes/não relacionadas.
+- **Entrega:** inclui impacto de segurança, custo/FinOps, observabilidade,
+  rollback e handoff de deploy; nunca faz deploy/apply/push remoto.
+
+Compõe a família `devsecops` e `vcs-git` quando aplicável; não há skill `sysadmin`
+dedicada.
+
+O comando `/sysadmin` fica em [`commands/sysadmin/sysadmin.md`](commands/sysadmin/sysadmin.md):
+
+```markdown
+---
+description: "Senior DevSecOps and FinOps engineer — bounded local changes to CI/CD, containers, IaC, environments, observability, and release automation with local verification only; never deploys or applies remotely"
+agent: sysadmin
+---
+
+Use the `sysadmin` agent workflow for the following request. Plan the change, keep it minimal and reversible, implement locally, verify with lint/build/dry-run/plan (Terraform/OpenTofu only if you explicitly authorize), include security, FinOps, and observability, and do not deploy or apply to remote environments. Report evidence and a deployment handoff.
+
+$ARGUMENTS
+```
+
 ## Setup
 
 Requer OpenCode V2.
@@ -217,6 +279,7 @@ para os artefatos canônicos:
 |-----------------------------------|-----------------------------------|
 | `.opencode/agents/ama.md`         | `agents/ama/ama.md`               |
 | `.opencode/agents/dev.md`         | `agents/dev/dev.md`               |
+| `.opencode/agents/sysadmin.md`    | `agents/sysadmin/sysadmin.md`     |
 | `.opencode/skills/ama`            | `skills/ama`                      |
 | `.opencode/skills/vcs-git`        | `skills/vcs-git`                  |
 | `.opencode/skills/java-spring`    | `skills/java-spring`              |
@@ -231,6 +294,7 @@ para os artefatos canônicos:
 | `.opencode/skills/web-backend`    | `skills/web-backend`              |
 | `.opencode/commands/ama.md`       | `commands/ama/ama.md`             |
 | `.opencode/commands/dev.md`       | `commands/dev/dev.md`             |
+| `.opencode/commands/sysadmin.md`  | `commands/sysadmin/sysadmin.md`   |
 | `opencode.jsonc`                  | `config/opencode.jsonc`           |
 
 O `opencode.jsonc` canônico declara `instructions` com as regras de design,
@@ -253,6 +317,11 @@ skill `vcs-git`.
 - `@ama` carrega a skill explicitamente em qualquer sessão.
 - `/dev <pedido>` executa o agente de desenvolvimento sênior: avalia risco,
   carrega skills aplicáveis, implementa, verifica e reporta evidências.
+- `/sysadmin <pedido>` executa o agente DevSecOps/FinOps para mudanças locais em
+  CI/CD, containers, IaC, ambientes, observabilidade e release automation:
+  verifica localmente (lint/build/dry-run/plan), nunca faz deploy/apply remoto.
+  Terraform/OpenTofu só com autorização explícita; ferramentas ausentes são
+  reportadas, não instaladas. Fluxo explícito: `/spec` → `/sysadmin` → `/dev` → deploy humano/pipeline.
 - A skill `vcs-git` fornece o fluxo Git/GitLab (remotos duplos, GitLab Flow,
   convenções de commit) e scripts POSIX em `skills/vcs-git/scripts/`.
 - A skill `java-spring` fornece orientação sênior para Java/Spring (Java 8 até
