@@ -65,27 +65,20 @@ Load the focused skill when the task is specific:
 
 ## Privacy by design
 
-- **Identify data.** Inventory personal and special-category data (health,
+- **Identify and minimize.** Inventory personal/special-category data (health,
   biometric, genetic, children's, financial, precise location, racial/ethnic,
-  political, religious), purposes, flows, processors, transfers, and retention.
-- **Minimize and limit purpose.** Collect only what is necessary for an explicit,
-  legitimate purpose; no incompatible reuse without a new lawful basis.
-- **Lawful basis and consent.** Define basis before collection. When consent is
-  used, require freely given, specific, informed, unambiguous consent and easy
-  withdrawal; no dark patterns.
-- **Rights and lifecycle.** Design access, rectification, erasure, restriction,
-  portability, objection, and consent withdrawal flows. Define retention,
-  deletion/anonymization, backup handling, and processor deletion.
-- **Sharing and transfers.** Assess subprocessors, DPAs, breach notification,
-  audit/deletion rights, and cross-border transfer mechanisms; respect
-  localization constraints.
-- **Tracking and telemetry.** Gate non-essential analytics/tracking behind valid
-  consent where required; minimize identifiers; no PII/secrets in logs,
-  traces, metrics, or analytics.
-- **Verify.** Test consent gating, retention/deletion, DSR flows, tenant
-  isolation, redaction, and third-party sharing. High-risk processing needs
-  privacy review/DPIA and recorded residual risk. Not legal advice.
-  Details: `references/privacy.md`.
+  political, religious), purposes, flows, processors, transfers, retention; collect
+  minimum necessary for explicit, legitimate purpose.
+- **Basis, consent, rights.** Define lawful basis before collection; consent must
+  be freely given, specific, informed, unambiguous, withdrawable, no dark patterns.
+  Design access/rectification/erasure/restriction/portability/objection/withdrawal flows.
+- **Lifecycle, sharing, telemetry.** Define retention/deletion/anonymization,
+  backup/processor deletion, DPAs/transfer mechanisms, localization. Gate
+  non-essential tracking behind valid consent where required; no PII/secrets in
+  logs/traces/metrics/analytics.
+- **Verify.** Test consent gating, retention/deletion, DSR, tenant isolation,
+  redaction, third-party sharing. High-risk processing needs privacy review/DPIA
+  and recorded residual risk. Not legal advice. Details: `references/privacy.md`.
 
 ## Threat modeling and risk
 
@@ -113,31 +106,20 @@ Load the focused skill when the task is specific:
 
 ## Rootless policy
 
-Rootless is the default for local tools, CI jobs, containers, and build
-runners. Use rootful execution only when the tool or kernel capability requires
-it and a rootless alternative is not viable.
+Rootless is default for local tools, CI jobs, containers, and build runners.
+Rootful only when required by tool/kernel capability with no viable rootless
+alternative; document exception with compensating controls, owner, expiry, rollback.
 
-| Area | Default | Common exception | Compensating controls |
-|---|---|---|---|
-| Container build/run | Rootless Podman/Docker | Privileged build, host networking | No socket mount, isolated VM, minimal caps, scan/sign |
-| Docker Swarm | Rootful only | Swarm orchestration | mTLS, node hardening, least privilege, prefer K8s/k3s |
-| Kubernetes | Pod Security `restricted` | CNI/CSI/ingress/system components | Namespace isolation, audit, RBAC, admission, node hardening |
-| CI runners | Rootless/ephemeral | Legacy privileged Docker executor | Isolated runner, no shared runners, no socket, short-lived creds |
-| Host access | Non-root agent where possible | Host SSH/bootstrap | MFA, short TTL certs, audit, break-glass, minimal sudo |
-
-Details: `references/rootless-matrix.md`.
+- **Defaults:** rootless Podman/Docker; Pod Security `restricted` in K8s; rootless/ephemeral CI runners; non-root host agents where possible.
+- **Common exceptions:** privileged build/host networking, Swarm orchestration, CNI/CSI/ingress/system components, legacy privileged Docker executor, host SSH/bootstrap. Apply compensating controls (no socket mount, minimal caps, mTLS/RBAC/admission/audit, isolated runners, short-lived creds/MFA).
+- Details: `references/rootless-matrix.md`.
 
 ## Incident response and compliance
 
-- **Detect:** centralized logs, metrics, traces, audit events, runtime alerts.
-- **Contain:** revoke credentials, isolate workloads, block indicators, preserve
-  evidence.
-- **Eradicate/recover:** patch root cause, rotate secrets, restore from trusted
-  state, verify integrity.
-- **Learn:** postmortem, corrective actions, owner, deadline, regression tests.
-- Map controls to applicable frameworks (CIS, SOC 2, ISO 27001, PCI, HIPAA) only
-  when relevant; collect evidence as part of normal delivery.
-  Details: `references/incident-response.md`, `references/compliance.md`.
+- **Detect/contain:** centralized logs/metrics/traces/audit/runtime alerts; revoke credentials, isolate workloads, block indicators, preserve evidence.
+- **Eradicate/recover/learn:** patch root cause, rotate secrets, restore from trusted state, verify integrity; postmortem with corrective actions, owner, deadline, regression tests.
+- **Compliance:** map controls to applicable frameworks (CIS, SOC 2, ISO 27001, PCI, HIPAA) only when relevant; collect evidence as normal delivery.
+- Details: `references/incident-response.md`, `references/compliance.md`.
 
 ## Anti-patterns
 

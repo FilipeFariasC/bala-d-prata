@@ -32,28 +32,13 @@ rules; it does not replace them. Apply `core-design-values`,
 
 ## Version model
 
-Not Java-version exclusive. Detect the target and apply matching rules.
-Detailed guidance covers Java 8 through current LTS; newer non-LTS releases are
-project-specific.
+Not Java-version exclusive. Detect the target and apply matching rules. Detailed
+feature/API gates live in `references/java-version-matrix.md`; Spring baselines
+in `references/spring-version-matrix.md`; migrations in `references/upgrade-playbooks.md`.
 
-| Java | Status | Key features | Spring baseline | Notes |
-|---|---|---|---|---|
-| 8 | LTS, EOL risk | lambdas, streams, `Optional`, `java.time` | Boot 2.7 / Framework 5 | `javax`; no `var`/records/text blocks |
-| 11 | LTS | `var`, `HttpClient`, `String`/`Files` APIs | Boot 2.7 | `javax`; no records |
-| 17 | LTS | records, sealed, text blocks, pattern `instanceof` | Boot 3.x / Framework 6 | `jakarta`; Security 6 |
-| 21 | LTS | virtual threads, switch/record patterns, sequenced collections | Boot 3.2+ | pinning caveat on 21 |
-| 25 | current LTS | scoped values, structured concurrency, compact source, module imports | Boot 4.x / Framework 7 | verify JEP status |
-| 26+ | non-LTS | project-specific | Boot 4.x | only if targeted; verify release notes |
-
-| Boot | Java | Framework | Security | Namespace | Notes |
-|---|---|---|---|---|---|
-| 2.7 | 8+ | 5.3 | 5.7 | `javax` | last 2.x; EOL risk |
-| 3.x | 17+ | 6.x | 6.x | `jakarta` | native, observation, RestClient/JdbcClient 3.2+ |
-| 4.x | 17+ | 7.x | 7.x | `jakarta` | JSpecify, API versioning, modular starters |
-
-Rules: use the project BOM; never mix `javax`/`jakarta`; upgrade incrementally;
-never treat preview features as final. Details: `references/java-version-matrix.md`,
-`references/spring-version-matrix.md`, `references/upgrade-playbooks.md`.
+- **Java gate:** 8/11 = `javax`, no records/text blocks/var-on-8; 17 = records/sealed/text blocks/pattern `instanceof`, `jakarta`; 21 = virtual threads (pinning caveat on 21), switch/record patterns, sequenced collections; 25 = scoped values/structured concurrency/module imports (verify JEP status); 26+ = project-specific, verify release notes.
+- **Spring gate:** Boot 2.7/Framework 5/Security 5.7/`javax`; Boot 3.x/Framework 6/Security 6/`jakarta`; Boot 4.x/Framework 7/Security 7/`jakarta` (JSpecify, API versioning, modular starters). Boot 3.2+ adds RestClient/JdbcClient; 3.4+ prefers `@MockitoBean`.
+- **Rules:** use project BOM; never mix `javax`/`jakarta`; upgrade incrementally; never treat preview features as final.
 
 ## Architecture and design
 
