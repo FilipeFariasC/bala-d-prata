@@ -1,5 +1,5 @@
 ---
-name: vcs-git
+name: git
 description: "Git workflow for repositories using GitLab Flow, dual GitLab/GitHub remotes, commit conventions, and safe pull/push. Use when initializing Git projects, configuring remotes, branching, committing, pulling, pushing, or resolving Git workflow questions."
 ---
 

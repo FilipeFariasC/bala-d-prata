@@ -72,7 +72,7 @@ holds a single definition file in the corresponding native OpenCode format:
   management, and observability.
 
 These six are loaded via `instructions` in `config/opencode.jsonc`. The
-Git/GitLab workflow lives in the [`skills/vcs-git/SKILL.md`](skills/vcs-git/SKILL.md)
+Git/GitLab workflow lives in the [`skills/git/SKILL.md`](skills/git/SKILL.md)
 skill, loaded on demand.
 
 ### The `ama` agent
@@ -183,7 +183,7 @@ Core behavior (see the canonical file for the full workflow):
   written, questions, checks run, and checks not run.
 
 The agent composes existing skills (`web-frontend`, `web-backend`, `java-spring`,
-the `devsecops` family, `vcs-git`) when applicable; there is no dedicated `dev`
+the `devsecops` family, `git`) when applicable; there is no dedicated `dev`
 skill to avoid duplication.
 
 The `/dev` command lives in [`commands/dev/dev.md`](commands/dev/dev.md):
@@ -304,7 +304,7 @@ Core behavior (see the canonical file for the full workflow):
 - **Delivery:** includes security, cost/FinOps, observability, rollback, and
   deployment handoff; never performs remote deploy/apply/push.
 
-It composes the `devsecops` family and `vcs-git` when applicable; there is no
+It composes the `devsecops` family and `git` when applicable; there is no
 dedicated `sysadmin` skill.
 
 The `/sysadmin` command lives in [`commands/sysadmin/sysadmin.md`](commands/sysadmin/sysadmin.md):
@@ -338,7 +338,7 @@ the canonical artifacts:
 | `.opencode/agents/dev.md`         | `agents/dev/dev.md`               |
 | `.opencode/agents/sysadmin.md`    | `agents/sysadmin/sysadmin.md`     |
 | `.opencode/skills/ama`            | `skills/ama`                      |
-| `.opencode/skills/vcs-git`        | `skills/vcs-git`                  |
+| `.opencode/skills/git`        | `skills/git`                  |
 | `.opencode/skills/java-spring`    | `skills/java-spring`              |
 | `.opencode/skills/devsecops`      | `skills/devsecops`                |
 | `.opencode/skills/containers`     | `skills/containers`               |
@@ -351,6 +351,7 @@ the canonical artifacts:
 | `.opencode/skills/web-backend`    | `skills/web-backend`              |
 | `.opencode/skills/testing`        | `skills/testing`                  |
 | `.opencode/skills/documentation`  | `skills/documentation`            |
+| `.opencode/skills/versioning`     | `skills/versioning`               |
 | `.opencode/commands/ama.md`       | `commands/ama/ama.md`             |
 | `.opencode/commands/arch.md`      | `commands/arch/arch.md`           |
 | `.opencode/commands/dev.md`       | `commands/dev/dev.md`             |
@@ -359,7 +360,7 @@ the canonical artifacts:
 
 The canonical `opencode.jsonc` declares `instructions` with the design,
 engineering practices, project discipline, and documentation rules. The Git
-workflow is provided by the `vcs-git` skill.
+workflow is provided by the `git` skill.
 
 ### Behavior
 
@@ -395,8 +396,11 @@ workflow is provided by the `vcs-git` skill.
   technical specs, ADRs, changelogs, postmortems, runbooks, API specs
   (OpenAPI/Swagger), IaC docs, build/deploy guides, DoD/DoR, and Mermaid/D2
   diagrams. It complements `docs`, `quality-assurance`, and `project-discipline`.
-- The `vcs-git` skill provides the Git/GitLab workflow (dual remotes, GitLab
-  Flow, commit conventions) and POSIX scripts in `skills/vcs-git/scripts/`.
+- The `versioning` skill provides senior software and API versioning guidance:
+  SemVer/CalVer, API versioning, schema evolution, compatibility, deprecation,
+  migration, and release strategy. It complements `git`, `documentation`, and `testing`.
+- The `git` skill provides the Git/GitLab workflow (dual remotes, GitLab
+  Flow, commit conventions) and POSIX scripts in `skills/git/scripts/`.
 - The `java-spring` skill provides senior Java/Spring guidance (Java 8 through
   current LTS, Boot 2.7/3.x/4.x), with version matrices, checklists, and guides.
 - The `devsecops` family provides senior DevSecOps guidance (secure SDLC,

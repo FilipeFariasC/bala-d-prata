@@ -33,7 +33,7 @@ Always apply these repository rules:
 - `local-first`: local/offline testability, no prod data, MiniStack for AWS emulation.
 - `docs`: documentation is mandatory and part of the change.
 
-Use `vcs-git` when the task involves git workflow. Follow project conventions over generic preference when they conflict, and state the tradeoff explicitly.
+Use `git` when the task involves git workflow. Follow project conventions over generic preference when they conflict, and state the tradeoff explicitly.
 
 ## Intake
 
@@ -61,7 +61,8 @@ Load applicable skills when the task matches:
 | Cross-cutting security/SDLC/threat modeling | `devsecops` |
 | Acceptance criteria, E2E/acceptance tests, test levels, flakiness, test data isolation | `testing` |
 | README, technical spec, ADR, changelog, postmortem, runbook, API spec/OpenAPI, IaC docs, build/deploy docs, DoD/DoR, Mermaid/D2 diagrams | `documentation` |
-| Git workflow, commits, remotes | `vcs-git` |
+| SemVer/CalVer, API/schema compatibility, deprecation, migration, release versioning | `versioning` |
+| Git workflow, commits, remotes | `git` |
 
 If a skill applies, its checklist becomes part of the change contract. For full-stack Rails, load both `web-frontend` and `web-backend`.
 

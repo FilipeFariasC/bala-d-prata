@@ -74,7 +74,7 @@ OpenCode:
   design, gestão de riscos e observabilidade.
 
 Essas seis são carregadas via `instructions` em `config/opencode.jsonc`. O
-fluxo Git/GitLab fica na skill [`skills/vcs-git/SKILL.md`](skills/vcs-git/SKILL.md),
+fluxo Git/GitLab fica na skill [`skills/git/SKILL.md`](skills/git/SKILL.md),
 carregada sob demanda.
 
 ### O agente `ama`
@@ -186,7 +186,7 @@ Comportamento principal (veja o arquivo canônico para o fluxo completo):
   documentação escrita, perguntas, checks executados e checks não executados.
 
 O agente compõe skills existentes (`web-frontend`, `web-backend`, `java-spring`,
-família `devsecops`, `vcs-git`) quando aplicáveis; não há skill `dev` dedicada
+família `devsecops`, `git`) quando aplicáveis; não há skill `dev` dedicada
 para evitar duplicação.
 
 O comando `/dev` fica em [`commands/dev/dev.md`](commands/dev/dev.md):
@@ -307,7 +307,7 @@ Comportamento principal (veja o arquivo canônico para o fluxo completo):
 - **Entrega:** inclui impacto de segurança, custo/FinOps, observabilidade,
   rollback e handoff de deploy; nunca faz deploy/apply/push remoto.
 
-Compõe a família `devsecops` e `vcs-git` quando aplicável; não há skill `sysadmin`
+Compõe a família `devsecops` e `git` quando aplicável; não há skill `sysadmin`
 dedicada.
 
 O comando `/sysadmin` fica em [`commands/sysadmin/sysadmin.md`](commands/sysadmin/sysadmin.md):
@@ -341,7 +341,7 @@ para os artefatos canônicos:
 | `.opencode/agents/dev.md`         | `agents/dev/dev.md`               |
 | `.opencode/agents/sysadmin.md`    | `agents/sysadmin/sysadmin.md`     |
 | `.opencode/skills/ama`            | `skills/ama`                      |
-| `.opencode/skills/vcs-git`        | `skills/vcs-git`                  |
+| `.opencode/skills/git`        | `skills/git`                  |
 | `.opencode/skills/java-spring`    | `skills/java-spring`              |
 | `.opencode/skills/devsecops`      | `skills/devsecops`                |
 | `.opencode/skills/containers`     | `skills/containers`               |
@@ -354,6 +354,7 @@ para os artefatos canônicos:
 | `.opencode/skills/web-backend`    | `skills/web-backend`              |
 | `.opencode/skills/testing`        | `skills/testing`                  |
 | `.opencode/skills/documentation`  | `skills/documentation`            |
+| `.opencode/skills/versioning`     | `skills/versioning`               |
 | `.opencode/commands/ama.md`       | `commands/ama/ama.md`             |
 | `.opencode/commands/arch.md`      | `commands/arch/arch.md`           |
 | `.opencode/commands/dev.md`       | `commands/dev/dev.md`             |
@@ -362,7 +363,7 @@ para os artefatos canônicos:
 
 O `opencode.jsonc` canônico declara `instructions` com as regras de design,
 práticas de engenharia, disciplina de projeto e documentação. O fluxo Git fica na
-skill `vcs-git`.
+skill `git`.
 
 ### Comportamento
 
@@ -398,8 +399,12 @@ skill `vcs-git`.
   técnica, ADR, changelog, postmortem, runbook, API spec (OpenAPI/Swagger),
   docs de IaC, guia de build/deploy, DoD/DoR e diagramas Mermaid/D2. Complementa
   `docs`, `quality-assurance` e `project-discipline`.
-- A skill `vcs-git` fornece o fluxo Git/GitLab (remotos duplos, GitLab Flow,
-  convenções de commit) e scripts POSIX em `skills/vcs-git/scripts/`.
+- A skill `versioning` orienta versionamento sênior de software e APIs:
+  SemVer/CalVer, versionamento de API, evolução de schema, compatibilidade,
+  depreciação, migração e estratégia de release. Complementa `git`,
+  `documentation` e `testing`.
+- A skill `git` fornece o fluxo Git/GitLab (remotos duplos, GitLab Flow,
+  convenções de commit) e scripts POSIX em `skills/git/scripts/`.
 - A skill `java-spring` fornece orientação sênior para Java/Spring (Java 8 até
   LTS atual, Boot 2.7/3.x/4.x), com matrizes de versão, checklists e guias.
 - A família `devsecops` fornece orientação sênior de DevSecOps (SDLC seguro,

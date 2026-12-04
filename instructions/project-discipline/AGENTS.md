@@ -66,7 +66,7 @@ and `engineering-practices`.
 ## Collaboration and workflow
 
 - **Clear intent.** Commit messages state intent and reason, not just what
-  changed. Follow VCS-specific rules when applicable (see `vcs-git` skill).
+  changed. Follow VCS-specific rules when applicable (see `git` skill).
 - **Clean state.** No dead code, debug leftovers, trailing whitespace, or
   accidental changes. No committing generated output, secrets, or environment
   files; follow `engineering-practices` security controls.

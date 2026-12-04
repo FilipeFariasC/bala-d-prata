@@ -100,7 +100,7 @@ Audit inventory: run `scripts/audit-docs.sh .` to list docs, diagrams, configs, 
 - `docs` instruction: required documentation by change type.
 - `quality-assurance`: evidence, review, risk notes.
 - `testing`: AC traceability and test evidence for docs that claim coverage.
-- `vcs-git`: changelog and commit conventions.
+- `git`: changelog and commit conventions.
 - `devsecops`: incident response, secrets handling, compliance evidence.
 - `infrastructure-as-code`: IaC module/state details to document.
 - `ci-cd-security` / `sysadmin`: pipeline and deploy mechanics to document.

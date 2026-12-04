@@ -22,7 +22,7 @@ pairs='
 .opencode/agents/dev.md|agents/dev/dev.md
 .opencode/agents/sysadmin.md|agents/sysadmin/sysadmin.md
 .opencode/skills/ama|skills/ama
-.opencode/skills/vcs-git|skills/vcs-git
+.opencode/skills/git|skills/git
 .opencode/skills/java-spring|skills/java-spring
 .opencode/skills/devsecops|skills/devsecops
 .opencode/skills/containers|skills/containers
@@ -35,6 +35,7 @@ pairs='
 .opencode/skills/web-backend|skills/web-backend
 .opencode/skills/testing|skills/testing
 .opencode/skills/documentation|skills/documentation
+.opencode/skills/versioning|skills/versioning
 .opencode/commands/ama.md|commands/ama/ama.md
 .opencode/commands/arch.md|commands/arch/arch.md
 .opencode/commands/dev.md|commands/dev/dev.md

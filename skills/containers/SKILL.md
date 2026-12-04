@@ -41,7 +41,7 @@ policy and `engineering-practices` for baseline controls.
 - **Metadata:** OCI labels for source, revision, version; explicit `ENTRYPOINT`
   /`CMD`; `HEALTHCHECK` where appropriate; predictable working directory.
 - **Determinism:** avoid `latest`; prefer reproducible builds; record SBOM and
-  provenance. Details: `references/image-hardening.md`.
+  provenance. Details: `references/image-hardening.md`, `references/dockerfile.md`.
 
 ## Runtime hardening
 
