@@ -416,6 +416,50 @@ Use the `sec` agent workflow to perform a senior, independent, read-only securit
 $ARGUMENTS
 ```
 
+### The `spec` agent
+
+`spec` is a senior, read-only subagent for requirements analysis, defined in
+[`agents/spec/spec.md`](agents/spec/spec.md). It turns a new feature, a business-rule
+change, or an ambiguous request into a requirements document grounded in the project's
+current state, with testable acceptance criteria, open questions, and a suggested
+slicing, without implementing.
+
+```markdown
+---
+name: spec
+description: "Senior, read-only requirements analyst for a new feature, a business-rule change, or an ambiguous request in any repository—turns the request and the project's current state into a requirements document with testable acceptance criteria, open questions, and a suggested slicing, without implementing."
+mode: subagent
+permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
+  - action: shell
+    resource: "*"
+    effect: deny
+  # webfetch/websearch/subagent allowed for read-only context
+---
+```
+
+Core behavior (see the canonical file for the full workflow):
+
+- **Scope:** new feature, business-rule change, ambiguous request.
+- **Analysis:** inspects current state, separates facts from assumptions, identifies actors, constraints, and affected areas.
+- **Delivery:** requirements, testable AC (Given/When/Then), open questions, risks, dependencies, and suggested slicing.
+- **Reuse:** composes `documentation/references/technical-spec.md` and `testing/references/acceptance-criteria.md`; no duplicated templates.
+
+The `/spec` command lives in [`commands/spec/spec.md`](commands/spec/spec.md):
+
+```markdown
+---
+description: "Senior read-only requirements analyst — turn a feature, business-rule change, or ambiguous request into requirements, testable AC, open questions, and slicing without implementing"
+agent: spec
+---
+
+Use the `spec` agent workflow for the following request. Inspect the current project state, clarify scope, and produce a requirements document with testable acceptance criteria, open questions, risks/dependencies, and suggested slicing. Do not implement changes.
+
+$ARGUMENTS
+```
+
 ## Setup
 
 Requires OpenCode V2.
@@ -434,6 +478,7 @@ the canonical artifacts:
 | `.opencode/agents/dev.md`         | `agents/dev/dev.md`               |
 | `.opencode/agents/privacy.md`     | `agents/privacy/privacy.md`       |
 | `.opencode/agents/sec.md`         | `agents/sec/sec.md`               |
+| `.opencode/agents/spec.md`        | `agents/spec/spec.md`             |
 | `.opencode/agents/sysadmin.md`    | `agents/sysadmin/sysadmin.md`     |
 | `.opencode/skills/ama`            | `skills/ama`                      |
 | `.opencode/skills/git`        | `skills/git`                  |
@@ -457,6 +502,7 @@ the canonical artifacts:
 | `.opencode/commands/dev.md`       | `commands/dev/dev.md`             |
 | `.opencode/commands/privacy.md`   | `commands/privacy/privacy.md`     |
 | `.opencode/commands/sec.md`       | `commands/sec/sec.md`             |
+| `.opencode/commands/spec.md`      | `commands/spec/spec.md`           |
 | `.opencode/commands/sysadmin.md`  | `commands/sysadmin/sysadmin.md`   |
 | `opencode.jsonc`                  | `config/opencode.jsonc`           |
 
@@ -478,6 +524,9 @@ workflow is provided by the `git` skill.
 
 - `/ama <question>` runs the command and answers with the read-only subagent.
 - `@ama` loads the skill explicitly in any session.
+- `/spec <request>` runs the read-only requirements analyst: turns a feature,
+  business-rule change, or ambiguous request into requirements with testable AC,
+  open questions, and suggested slicing.
 - `/dev <request>` runs the senior development agent: assesses risk, loads
   applicable skills, implements, verifies, and reports evidence.
 - `/arch <request>` runs the read-only senior software architect: compares viable

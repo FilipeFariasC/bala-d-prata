@@ -68,6 +68,8 @@ Load applicable skills when the task matches:
 
 If a skill applies, its checklist becomes part of the change contract. For full-stack Rails, load both `web-frontend` and `web-backend`.
 
+If the request is ambiguous, a new feature, or a business-rule change that needs requirements/AC before implementation, recommend or delegate to the read-only `spec` agent. For architectural decisions, recommend `arch`. For independent diff review, recommend `privacy` and/or `sec`.
+
 ## Risk gate (before any edit)
 
 Assess and state:
