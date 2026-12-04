@@ -5,9 +5,37 @@
 # artifacts. Nothing is copied: the canonical files stay the single source of
 # truth.
 #
-# Usage: ./setup/opencode.sh
+# Usage:
+#   ./setup/opencode.sh           # install/update symlinks
+#   ./setup/opencode.sh --clean   # remove dangling symlinks among known entry points
 
 set -eu
+
+usage() {
+  cat <<'USAGE'
+Usage: ./setup/opencode.sh [--clean] [--help]
+
+Options:
+  --clean  Remove dangling symlinks among known OpenCode entry points
+  --help   Show this help
+USAGE
+}
+
+CLEAN=0
+SHOW_HELP=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --clean) CLEAN=1 ;;
+    --help|-h) SHOW_HELP=1 ;;
+    *) printf 'Error: unknown argument: %s\n' "$1" >&2; usage >&2; exit 1 ;;
+  esac
+  shift
+done
+
+if [ "$SHOW_HELP" -eq 1 ]; then
+  usage
+  exit 0
+fi
 
 # Work relative to the repository root, wherever the script is invoked from.
 script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
@@ -68,6 +96,29 @@ relative_source() {
   done
   printf '%s%s' "$prefix" "$src"
 }
+
+if [ "$CLEAN" -eq 1 ]; then
+  removed=0
+  old_ifs=$IFS
+  IFS='
+'
+  for pair in $pairs; do
+    [ -z "$pair" ] && continue
+    dest=${pair%%|*}
+    if [ -L "$dest" ] && [ ! -e "$dest" ]; then
+      rm -f -- "$dest"
+      printf 'Removed dangling symlink: %s\n' "$dest"
+      removed=$((removed + 1))
+    fi
+  done
+  IFS=$old_ifs
+  if [ "$removed" -eq 0 ]; then
+    echo "No dangling known symlinks found."
+  else
+    printf 'Removed %s dangling symlink(s).\n' "$removed"
+  fi
+  exit 0
+fi
 
 # Single confirmation for the whole operation when any target already exists.
 existing=''
