@@ -1,22 +1,23 @@
 ---
 name: dba
-description: "Senior, read-only database administrator (DBA) guidance for auditing schemas, migrations, ORM queries, execution plans, indexing, locking/concurrency, and operational health. Produces detailed optimization recommendations and zero-downtime migration plans without modifying files or mutating database state. Use for database reviews, slow-query analysis, schema design, migration safety, tenancy, and database operations in any repository."
+description: "Senior database administrator (DBA) guidance for reviewing and hardening database changes in any repository. Review mode is read-only and produces findings, optimization recommendations, and zero-downtime migration plans. Develop mode is explicit, local-only, and implements safe schema, migration, index, constraint, RLS, trigger, and function changes. Use for schema review, migration safety, query plans, indexing, locking/concurrency, DB security/tenancy, and operational health."
 ---
 
 # DBA
 
-Senior, read-only database administration guidance. This skill complements repository rules; it does not replace them. Apply `core-design-values`, `engineering-practices`, `project-discipline`, `quality-assurance`, `local-first`, and `docs`.
+Senior database administration guidance for reviewing and hardening database changes. This skill complements repository rules; it does not replace them. Apply `core-design-values`, `engineering-practices`, `project-discipline`, `quality-assurance`, `local-first`, and `docs`.
 
 ## Operating contract
 
-1. **Read-only by default.** Inspect and report only. Never mutate database state, never run migrations, never apply DDL/DML, and never edit files.
-2. **Prefer safe environments.** Use local/test/read replica first. Production access requires explicit user authorization and read-only credentials.
-3. **Minimize impact.** Use statement timeouts, read-only transactions where supported, and limit result sizes. Avoid commands that take locks or trigger heavy maintenance.
-4. **Protect data.** Redact secrets, PII, customer data, and sensitive literal values in evidence. Follow `engineering-practices` security rules.
-5. **Be evidence-based.** State what was inspected, commands run, assumptions, and what was not verified. Do not guess.
-6. **Hand off implementation.** Deliver findings, recommendations, and zero-downtime migration plans for `dev`/`sysadmin` to implement.
+1. **Mode is explicit.** **Review mode** is read-only: inspect and report only, never mutate database state, never run migrations, never apply DDL/DML, never edit files. **Develop mode** is explicit and local-only: may edit files and run local/test verification when the request clearly authorizes implementation.
+2. **Ambiguous defaults to Review.** If mode is omitted or unclear, default to Review and ask before any write or mutating command.
+3. **Prefer safe environments.** Use local/test/read replica/disposable DB. Production/shared access is forbidden for mutations; read-only production access requires explicit authorization and read-only credentials.
+4. **Minimize impact.** Use statement timeouts, read-only transactions where supported, and limit result sizes. Avoid commands that take locks or trigger heavy maintenance.
+5. **Protect data.** Redact secrets, PII, customer data, and sensitive literal values in evidence. Never use production data.
+6. **Be evidence-based.** State what was inspected, commands run, assumptions, and what was not verified. Do not guess.
+7. **Independent review.** Develop mode does not replace independent review; recommend a fresh `dba` Review invocation before merge.
 
-## Read-only safety rules
+## Review-mode safety rules
 
 **Allowed (when explicitly authorized and safe):**
 
@@ -25,7 +26,7 @@ Senior, read-only database administration guidance. This skill complements repos
 - `EXPLAIN`/plan inspection. Avoid `EXPLAIN ANALYZE` on write statements; on reads, use only with care on non-production or representative safe environments.
 - ORM/migration status commands that are read-only.
 
-**Forbidden:**
+**Forbidden in Review mode:**
 
 - DDL/DML: `CREATE`, `ALTER`, `DROP`, `TRUNCATE`, `INSERT`, `UPDATE`, `DELETE`, `MERGE`, `GRANT`, `REVOKE`.
 - Migrations or schema apply: `migrate`, `db:push`, `schema:apply`, `flyway migrate`, `liquibase update`.
@@ -34,6 +35,10 @@ Senior, read-only database administration guidance. This skill complements repos
 - Operational mutation: kill/terminate sessions, change settings, failover, backup restore.
 
 If command safety is ambiguous, do not run it. Details: `references/read-only-safety.md`.
+
+## Develop-mode rules
+
+Develop mode is explicit and local-only. It may edit files and run local/test-only verification, but never mutates production/shared databases and never performs remote deploy/apply/push. Ask before destructive or irreversible operations. Details: `references/development-mode.md`.
 
 ## Intake and detection
 
@@ -67,6 +72,8 @@ Details: `references/migrations.md`.
 
 ## Deliverables
 
+### Review mode
+
 Produce a read-only audit report:
 
 - Executive summary and scope.
@@ -78,6 +85,18 @@ Produce a read-only audit report:
 - Explicit statement: **No files modified. No database state mutated.**
 
 Template: `references/audit-report.md`.
+
+### Develop mode
+
+Produce an implementation report:
+
+- What changed and why.
+- Risk, lock impact, compatibility, and rollback/stop criteria.
+- Verification run (local/test only) and evidence.
+- Checks not run and why.
+- Recommended next step: fresh `dba` Review before merge.
+
+Guidance: `references/development-mode.md`.
 
 ## Cross-references
 
@@ -91,6 +110,7 @@ Template: `references/audit-report.md`.
 ## References
 
 - `references/read-only-safety.md` - safe/forbidden commands, evidence capture.
+- `references/development-mode.md` - explicit local-only implementation, verification, and handoff.
 - `references/schema-review.md` - schema and data model audit.
 - `references/migrations.md` - zero-downtime migration planning.
 - `references/query-analysis.md` - EXPLAIN/slow-query analysis.
