@@ -150,13 +150,23 @@ Requer OpenCode V2.
 O script cria symlinks relativos dos pontos de entrada esperados pelo OpenCode
 para os artefatos canônicos:
 
-| Ponto de entrada                | Origem                                        |
-|---------------------------------|-----------------------------------------------|
-| `.opencode/agents/ama.md`       | `agents/ama/ama.md`                           |
-| `.opencode/skills/ama/SKILL.md` | `skills/ama/SKILL.md`                         |
-| `.opencode/skills/vcs-git/SKILL.md` | `skills/vcs-git/SKILL.md`                 |
-| `.opencode/commands/ama.md`     | `commands/ama/ama.md`                         |
-| `opencode.jsonc`                | `config/opencode.jsonc`                       |
+| Ponto de entrada                  | Origem                            |
+|-----------------------------------|-----------------------------------|
+| `.opencode/agents/ama.md`         | `agents/ama/ama.md`               |
+| `.opencode/skills/ama`            | `skills/ama`                      |
+| `.opencode/skills/vcs-git`        | `skills/vcs-git`                  |
+| `.opencode/skills/java-spring`    | `skills/java-spring`              |
+| `.opencode/skills/devsecops`      | `skills/devsecops`                |
+| `.opencode/skills/containers`     | `skills/containers`               |
+| `.opencode/skills/kubernetes`     | `skills/kubernetes`               |
+| `.opencode/skills/infrastructure-as-code` | `skills/infrastructure-as-code` |
+| `.opencode/skills/cloud-security` | `skills/cloud-security`           |
+| `.opencode/skills/ci-cd-security` | `skills/ci-cd-security`           |
+| `.opencode/skills/zero-trust-access` | `skills/zero-trust-access`     |
+| `.opencode/skills/web-frontend`   | `skills/web-frontend`             |
+| `.opencode/skills/web-backend`    | `skills/web-backend`              |
+| `.opencode/commands/ama.md`       | `commands/ama/ama.md`             |
+| `opencode.jsonc`                  | `config/opencode.jsonc`           |
 
 O `opencode.jsonc` canônico declara `instructions` com as regras de design,
 práticas de engenharia, disciplina de projeto e documentação. O fluxo Git fica na
@@ -178,6 +188,27 @@ skill `vcs-git`.
 - `@ama` carrega a skill explicitamente em qualquer sessão.
 - A skill `vcs-git` fornece o fluxo Git/GitLab (remotos duplos, GitLab Flow,
   convenções de commit) e scripts POSIX em `skills/vcs-git/scripts/`.
+- A skill `java-spring` fornece orientação sênior para Java/Spring (Java 8 até
+  LTS atual, Boot 2.7/3.x/4.x), com matrizes de versão, checklists e guias.
+- A família `devsecops` fornece orientação sênior de DevSecOps (SDLC seguro,
+  modelagem de ameaças, risco, cadeia de suprimentos, segredos, identidade,
+  política rootless por padrão, resposta a incidentes e conformidade) e roteia
+  para skills focadas: `containers` (Docker, Podman, Compose, Swarm),
+  `kubernetes` (cluster/workload hardening, RBAC, rede, admission, GitOps),
+  `infrastructure-as-code` (OpenTofu/Terraform, estado, módulos, política),
+  `cloud-security` (AWS, Cloudflare, DigitalOcean, logging, MiniStack para
+  emulação local de AWS), `ci-cd-security` (GitLab CI, runners, SAST, DAST,
+  SCA, secret scanning, SBOM/assinatura) e `zero-trust-access` (Teleport).
+- As skills `web-frontend` e `web-backend` fornecem orientação sênior de
+  desenvolvimento web, divididas por fronteira. `web-frontend` cobre HTML
+  semântico, acessibilidade/ARIA (WCAG 2.2), i18n/RTL, Core Web Vitals, SEO,
+  performance, validação de formulários/API com Zod, XSS/CSRF no navegador,
+  padrões reativos, Hotwire/Turbo/Stimulus, Playwright, lint/type-check e
+  CI/CD (Angular, Vue, Svelte, Tailwind). `web-backend` cobre design de API
+  HTTP, validação com Zod/strong params, auth/sessão/CSRF, headers/CORS,
+  SSR/templates, i18n, acesso a dados, performance, async/realtime, testes,
+  lint/type-check e CI/CD (Express, NestJS, Ruby on Rails). Para Rails full-stack,
+  carregue ambas.
 - As regras em `instructions/core-design-values/`, `instructions/engineering-practices/`,
   `instructions/project-discipline/` e `instructions/docs/` são carregadas via
   `instructions`.

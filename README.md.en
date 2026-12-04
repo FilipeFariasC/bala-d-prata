@@ -148,13 +148,23 @@ Requires OpenCode V2.
 The script creates relative symlinks from the entry points OpenCode expects to
 the canonical artifacts:
 
-| Entry point                     | Source                                        |
-|---------------------------------|-----------------------------------------------|
-| `.opencode/agents/ama.md`       | `agents/ama/ama.md`                           |
-| `.opencode/skills/ama/SKILL.md` | `skills/ama/SKILL.md`                         |
-| `.opencode/skills/vcs-git/SKILL.md` | `skills/vcs-git/SKILL.md`                 |
-| `.opencode/commands/ama.md`     | `commands/ama/ama.md`                         |
-| `opencode.jsonc`                | `config/opencode.jsonc`                       |
+| Entry point                       | Source                            |
+|-----------------------------------|-----------------------------------|
+| `.opencode/agents/ama.md`         | `agents/ama/ama.md`               |
+| `.opencode/skills/ama`            | `skills/ama`                      |
+| `.opencode/skills/vcs-git`        | `skills/vcs-git`                  |
+| `.opencode/skills/java-spring`    | `skills/java-spring`              |
+| `.opencode/skills/devsecops`      | `skills/devsecops`                |
+| `.opencode/skills/containers`     | `skills/containers`               |
+| `.opencode/skills/kubernetes`     | `skills/kubernetes`               |
+| `.opencode/skills/infrastructure-as-code` | `skills/infrastructure-as-code` |
+| `.opencode/skills/cloud-security` | `skills/cloud-security`           |
+| `.opencode/skills/ci-cd-security` | `skills/ci-cd-security`           |
+| `.opencode/skills/zero-trust-access` | `skills/zero-trust-access`     |
+| `.opencode/skills/web-frontend`   | `skills/web-frontend`             |
+| `.opencode/skills/web-backend`    | `skills/web-backend`              |
+| `.opencode/commands/ama.md`       | `commands/ama/ama.md`             |
+| `opencode.jsonc`                  | `config/opencode.jsonc`           |
 
 The canonical `opencode.jsonc` declares `instructions` with the design,
 engineering practices, project discipline, and documentation rules. The Git
@@ -176,6 +186,26 @@ workflow is provided by the `vcs-git` skill.
 - `@ama` loads the skill explicitly in any session.
 - The `vcs-git` skill provides the Git/GitLab workflow (dual remotes, GitLab
   Flow, commit conventions) and POSIX scripts in `skills/vcs-git/scripts/`.
+- The `java-spring` skill provides senior Java/Spring guidance (Java 8 through
+  current LTS, Boot 2.7/3.x/4.x), with version matrices, checklists, and guides.
+- The `devsecops` family provides senior DevSecOps guidance (secure SDLC,
+  threat modeling, risk, supply chain, secrets, identity, rootless-by-default
+  policy, incident response, compliance) and routes to focused skills:
+  `containers` (Docker, Podman, Compose, Swarm), `kubernetes` (cluster/workload
+  hardening, RBAC, network, admission, GitOps), `infrastructure-as-code`
+  (OpenTofu/Terraform, state, modules, policy), `cloud-security` (AWS,
+  Cloudflare, DigitalOcean, logging, MiniStack for local AWS emulation),
+  `ci-cd-security` (GitLab CI, runners, SAST, DAST, SCA, secret scanning,
+  SBOM/signing), and `zero-trust-access` (Teleport).
+- The `web-frontend` and `web-backend` skills provide senior web development
+  guidance split by boundary. `web-frontend` covers semantic HTML,
+  accessibility/ARIA (WCAG 2.2), i18n/RTL, Core Web Vitals, SEO, performance,
+  form/API validation with Zod, browser XSS/CSRF handling, reactive patterns,
+  Hotwire/Turbo/Stimulus, Playwright, lint/type-check, and CI/CD (Angular, Vue,
+  Svelte, Tailwind). `web-backend` covers HTTP API design, Zod/strong params
+  validation, auth/session/CSRF, headers/CORS, SSR/templates, i18n, data access,
+  performance, async/realtime, testing, lint/type-check, and CI/CD (Express,
+  NestJS, Ruby on Rails). For full-stack Rails, load both.
 - The rules in `instructions/core-design-values/`, `instructions/engineering-practices/`,
   `instructions/project-discipline/`, and `instructions/docs/` are loaded via
   `instructions`.

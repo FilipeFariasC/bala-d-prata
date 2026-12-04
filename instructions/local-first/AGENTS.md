@@ -16,6 +16,8 @@ networking.
 ## Local boundaries
 
 - **Infrastructure:** emulated locally; no provisioned cloud resources required.
+  For AWS-backed projects, prefer MiniStack for local/offline integration and IaC
+  wiring tests; it does not validate real IAM/SCP/KMS/network/WAF behavior.
 - **Network topology:** reproduced locally; no reliance on real DNS, public
   endpoints, or remote network paths.
 - **Authentication:** handled locally; no external IdP or OAuth provider during

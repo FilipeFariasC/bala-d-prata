@@ -15,10 +15,21 @@ repo_dir=$(CDPATH= cd -- "$script_dir/.." && pwd)
 cd "$repo_dir"
 
 # Pairs of "destination|source", one per line.
+# Skill destinations are linked as directories so references/scripts resolve.
 pairs='
 .opencode/agents/ama.md|agents/ama/ama.md
-.opencode/skills/ama/SKILL.md|skills/ama/SKILL.md
-.opencode/skills/vcs-git/SKILL.md|skills/vcs-git/SKILL.md
+.opencode/skills/ama|skills/ama
+.opencode/skills/vcs-git|skills/vcs-git
+.opencode/skills/java-spring|skills/java-spring
+.opencode/skills/devsecops|skills/devsecops
+.opencode/skills/containers|skills/containers
+.opencode/skills/kubernetes|skills/kubernetes
+.opencode/skills/infrastructure-as-code|skills/infrastructure-as-code
+.opencode/skills/cloud-security|skills/cloud-security
+.opencode/skills/ci-cd-security|skills/ci-cd-security
+.opencode/skills/zero-trust-access|skills/zero-trust-access
+.opencode/skills/web-frontend|skills/web-frontend
+.opencode/skills/web-backend|skills/web-backend
 .opencode/commands/ama.md|commands/ama/ama.md
 opencode.jsonc|config/opencode.jsonc
 '
@@ -84,7 +95,11 @@ for pair in $pairs; do
   fi
 
   rel=$(relative_source "$dest" "$src")
-  rm -f "$dest"
+  if [ -L "$dest" ] || [ -f "$dest" ]; then
+    rm -f "$dest"
+  elif [ -d "$dest" ]; then
+    rm -rf "$dest"
+  fi
   ln -s "$rel" "$dest"
   echo "Linked $dest -> $rel"
 done
