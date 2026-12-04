@@ -18,8 +18,9 @@ canônico atualiza o entry point imediatamente.
   repositório; os entry points são apenas symlinks.
 - **Agnóstico de usuário.** O projeto não contém suposições sobre nomes de
   usuário, e-mails, hosts ou configuração pessoal de ambiente.
-- **Symlink, nunca cópia.** As edições nos artefatos canônicos são refletidas
-  imediatamente e nada é duplicado.
+- **Symlink por padrão; cópia quando necessário.** Em checkout local, os entry
+  points são symlinks relativos. Em instalação sem checkout persistente (pipe),
+  os arquivos são copiados para `.opencode/`.
 - **Segurança da operação inteira.** Ao reaplicar, o `setup/opencode.sh` pergunta
   uma única vez para toda a operação, evitando mudanças parciais.
 
@@ -34,6 +35,7 @@ canônico atualiza o entry point imediatamente.
 ├── scripts/        # scripts utilitários do repo -> scripts/<nome>.sh
 ├── skills/         # uma subpasta por skill    -> skills/<nome>/SKILL.md
 ├── setup/          # setup/opencode.sh
+├── install.sh      # instalador para projetos (symlink/cópia)
 ├── LICENSE
 ├── README.md       # Português (Brasil)
 └── README.md.en    # Inglês
@@ -530,12 +532,80 @@ Use the `spec` agent workflow for the following request. Inspect the current pro
 $ARGUMENTS
 ```
 
+## Instalação
+
+Instala os artefatos no projeto atual (`./.opencode`).
+
+```sh
+# GitHub
+curl -fsSL https://raw.githubusercontent.com/FilipeFariasC/bala-d-prata/main/install.sh | sh
+
+# GitLab (mirror)
+curl -fsSL https://gitlab.com/FilipeFariasC/bala-d-prata/-/raw/main/install.sh | sh
+```
+
+Para revisar antes de executar:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/FilipeFariasC/bala-d-prata/main/install.sh -o /tmp/bala-d-prata-install.sh
+less /tmp/bala-d-prata-install.sh
+sh /tmp/bala-d-prata-install.sh
+```
+
+Notas:
+
+- O pipe deve ir para um shell POSIX (`sh`, `bash`, `dash`, `ksh`, `zsh`). `fish` não é compatível com POSIX.
+- Em modo pipe, o instalador clona para um diretório temporário em `${TMPDIR:-/tmp}`, copia os arquivos para `./.opencode` e remove o clone temporário. Não cria symlinks.
+- Em execução local (`sh install.sh` a partir de um checkout), o padrão é criar symlinks relativos para o checkout.
+- O instalador não usa `sudo` e não altera `~/.config/opencode/opencode.jsonc`.
+
+Opções:
+
+| Opção | Efeito |
+|---|---|
+| `--copy` | Copia arquivos em vez de symlinks |
+| `--link` | Força symlinks (padrão local; indisponível em pipe) |
+| `--no-instructions` | Não instala instruções nem o `opencode.jsonc` gerado |
+| `--force` | Faz backup de conflitos em `.opencode/.bala-d-prata-backups/` e substitui |
+| `--uninstall` | Remove apenas artefatos do manifest do instalador |
+| `--clean` | Remove apenas symlinks quebrados que pertencem ao manifest |
+| `--help` | Mostra ajuda |
+
+Variáveis de ambiente:
+
+| Variável | Padrão |
+|---|---|
+| `BALA_D_PRATA_REPO` | URL Git do GitHub (fallback: GitLab) |
+| `BALA_D_PRATA_REF` | `main` |
+
+Exemplos:
+
+```sh
+# copiar explicitamente
+curl -fsSL https://raw.githubusercontent.com/FilipeFariasC/bala-d-prata/main/install.sh | sh -s -- --copy
+
+# atualizar reinstalando
+sh install.sh --force
+
+# remover links quebrados gerenciados
+sh install.sh --clean
+
+# desinstalar artefatos gerenciados
+sh install.sh --uninstall
+```
+
 ## Setup
 
-Requer OpenCode V2.
+Setup local deste repositório (symlinks no próprio checkout). Requer OpenCode V2.
 
 ```sh
 ./setup/opencode.sh
+```
+
+Para remover symlinks quebrados dos entry points conhecidos (sem reinstalar):
+
+```sh
+./setup/opencode.sh --clean
 ```
 
 O script cria symlinks relativos dos pontos de entrada esperados pelo OpenCode
@@ -602,7 +672,8 @@ skills e maiores arquivos):
 - Rode antes/depois de mudanças em instruções/skills para medir impacto.
 ### Comportamento
 
-- **Sem argumentos.** O script sempre configura o OpenCode.
+- **Sem argumentos.** O script configura os entry points do OpenCode.
+- **`--clean`.** Remove apenas symlinks quebrados entre os entry points conhecidos; não pede confirmação.
 - **Origem ausente** → erro, sai com código diferente de zero.
 - **Ponto de entrada existente detectado** → pergunta uma única vez, para toda a
   operação: `Continue and replace all? [y/N]`. Qualquer coisa diferente de

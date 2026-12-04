@@ -17,8 +17,9 @@ canonical artifact updates the entry point immediately.
   entry points are only symlinks.
 - **User-agnostic.** The project contains no assumptions about usernames,
   emails, hosts, or personal environment configuration.
-- **Symlink, never copy.** Edits to canonical artifacts are reflected
-  immediately and nothing is duplicated.
+- **Symlinks by default; copies when needed.** In a local checkout, entry points
+  are relative symlinks. When there is no persistent checkout (piped install),
+  files are copied into `.opencode/`.
 - **Whole-operation safety.** When re-applying, `setup/opencode.sh` asks once for
   the entire operation, preventing partial changes.
 
@@ -30,8 +31,10 @@ canonical artifact updates the entry point immediately.
 ├── commands/       # one subfolder per command -> commands/<name>/<name>.md
 ├── config/         # OpenCode configuration    -> config/opencode.jsonc
 ├── instructions/   # persistent instructions   -> instructions/<name>/AGENTS.md
+├── scripts/        # repository utility scripts -> scripts/<name>.sh
 ├── skills/         # one subfolder per skill   -> skills/<name>/SKILL.md
 ├── setup/          # setup/opencode.sh
+├── install.sh      # project installer (symlink/copy)
 ├── LICENSE
 ├── README.md       # Portuguese (Brazil)
 └── README.md.en    # English
@@ -518,12 +521,80 @@ Use the `spec` agent workflow for the following request. Inspect the current pro
 $ARGUMENTS
 ```
 
+## Installation
+
+Installs the artifacts into the current project (`./.opencode`).
+
+```sh
+# GitHub
+curl -fsSL https://raw.githubusercontent.com/FilipeFariasC/bala-d-prata/main/install.sh | sh
+
+# GitLab (mirror)
+curl -fsSL https://gitlab.com/FilipeFariasC/bala-d-prata/-/raw/main/install.sh | sh
+```
+
+To review before running:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/FilipeFariasC/bala-d-prata/main/install.sh -o /tmp/bala-d-prata-install.sh
+less /tmp/bala-d-prata-install.sh
+sh /tmp/bala-d-prata-install.sh
+```
+
+Notes:
+
+- The pipe must go to a POSIX-compatible shell (`sh`, `bash`, `dash`, `ksh`, `zsh`). `fish` is not POSIX-compatible.
+- In piped mode, the installer clones to a temporary directory under `${TMPDIR:-/tmp}`, copies files into `./.opencode`, and removes the temporary clone. It does not create symlinks.
+- When run locally from a checkout (`sh install.sh`), the default is to create relative symlinks to that checkout.
+- The installer does not use `sudo` and does not edit `~/.config/opencode/opencode.jsonc`.
+
+Options:
+
+| Option | Effect |
+|---|---|
+| `--copy` | Copy files instead of creating symlinks |
+| `--link` | Force symlinks (local default; unavailable in piped mode) |
+| `--no-instructions` | Skip instructions and the generated `opencode.jsonc` |
+| `--force` | Back up conflicts to `.opencode/.bala-d-prata-backups/` and replace them |
+| `--uninstall` | Remove only artifacts owned by the installer manifest |
+| `--clean` | Remove only dangling symlinks owned by the manifest |
+| `--help` | Show help |
+
+Environment variables:
+
+| Variable | Default |
+|---|---|
+| `BALA_D_PRATA_REPO` | GitHub Git URL (fallback: GitLab) |
+| `BALA_D_PRATA_REF` | `main` |
+
+Examples:
+
+```sh
+# copy explicitly
+curl -fsSL https://raw.githubusercontent.com/FilipeFariasC/bala-d-prata/main/install.sh | sh -s -- --copy
+
+# update/reapply
+sh install.sh --force
+
+# remove managed dangling symlinks
+sh install.sh --clean
+
+# uninstall managed artifacts
+sh install.sh --uninstall
+```
+
 ## Setup
 
-Requires OpenCode V2.
+Local setup for this repository (symlinks in the checkout itself). Requires OpenCode V2.
 
 ```sh
 ./setup/opencode.sh
+```
+
+To remove dangling symlinks among the known entry points (without reinstalling):
+
+```sh
+./setup/opencode.sh --clean
 ```
 
 The script creates relative symlinks from the entry points OpenCode expects to
@@ -590,7 +661,8 @@ largest files):
 - Run before/after instruction/skill changes to measure impact.
 ### Behavior
 
-- **No arguments.** The script always configures OpenCode.
+- **No arguments.** The script configures the OpenCode entry points.
+- **`--clean`.** Removes only dangling symlinks among known entry points; does not prompt.
 - **Missing source** → error, exits non-zero.
 - **Existing entry point detected** → asks once, for the whole operation:
   `Continue and replace all? [y/N]`. Anything other than `y`/`Y` aborts without
