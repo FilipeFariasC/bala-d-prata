@@ -32,6 +32,25 @@ remotes silently.
 - Push every change to both destinations; do not leave either behind.
 - Do not force-push shared branches without explicit approval.
 
+## Commit execution
+
+- Run one mutating Git command at a time. Never issue parallel commits or
+  parallel `git add`/`git commit` sequences.
+- Never start the next commit until the previous commit command exits
+  successfully. Wait for the result, then verify with `git status --short`
+  and/or `git log -1 --oneline`.
+- Serialize index/worktree-mutating commands: `add`, `commit`, `reset`,
+  `restore`, `checkout`, `switch`, `merge`, `rebase`, `cherry-pick`, `stash`,
+  `rm`, `mv`, `apply`, `am`. Read-only commands (`status`, `log`, `diff`,
+  `show`, `rev-parse`, `ls-files`, `blame`, `grep`) may run in parallel.
+- Never place two commits in the same parallel tool-call batch.
+- If Git reports `.git/index.lock`, do not delete it blindly. Check for a
+  running Git process, wait for it to finish, and retry once. If the lock
+  remains and no Git process holds it, report the stale lock and ask before
+  removing it.
+- Keep one logical change per commit. When multiple commits are needed, create
+  them sequentially in the intended order.
+
 ## Pull order
 
 - Do not pull on every change: pull only when the user asks or when a push is

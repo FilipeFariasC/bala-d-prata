@@ -762,7 +762,8 @@ largest files):
   RCA, logs/metrics/traces analysis, and postmortems. It reuses the canonical
   template from `documentation/references/postmortem.md`.
 - The `git` skill provides the Git/GitLab workflow (dual remotes, GitLab
-  Flow, commit conventions) and POSIX scripts in `skills/git/scripts/`.
+  Flow, commit conventions, serialized commits with no parallelism, and safe
+  `index.lock` handling) and POSIX scripts in `skills/git/scripts/`.
 - The `java-spring` skill provides senior Java/Spring guidance (Java 8 through
   current LTS, Boot 2.7/3.x/4.x), with version matrices, checklists, and guides.
 - The `devsecops` family provides senior DevSecOps guidance (secure SDLC,

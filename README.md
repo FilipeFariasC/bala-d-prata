@@ -774,7 +774,8 @@ skills e maiores arquivos):
   logs/métricas/traces e postmortems. Reusa o template canônico de
   `documentation/references/postmortem.md`.
 - A skill `git` fornece o fluxo Git/GitLab (remotos duplos, GitLab Flow,
-  convenções de commit) e scripts POSIX em `skills/git/scripts/`.
+  convenções de commit, commits serializados sem paralelismo e tratamento seguro
+  de `index.lock`) e scripts POSIX em `skills/git/scripts/`.
 - A skill `java-spring` fornece orientação sênior para Java/Spring (Java 8 até
   LTS atual, Boot 2.7/3.x/4.x), com matrizes de versão, checklists e guias.
 - A família `devsecops` fornece orientação sênior de DevSecOps (SDLC seguro,
