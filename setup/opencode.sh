@@ -33,6 +33,7 @@ pairs='
 .opencode/skills/web-frontend|skills/web-frontend
 .opencode/skills/web-backend|skills/web-backend
 .opencode/skills/testing|skills/testing
+.opencode/skills/documentation|skills/documentation
 .opencode/commands/ama.md|commands/ama/ama.md
 .opencode/commands/dev.md|commands/dev/dev.md
 .opencode/commands/sysadmin.md|commands/sysadmin/sysadmin.md

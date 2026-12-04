@@ -28,6 +28,7 @@ Always apply:
 
 - `devsecops`, plus focused skills when applicable: `containers`, `kubernetes`, `infrastructure-as-code`, `cloud-security`, `ci-cd-security`, `zero-trust-access`.
 - `core-design-values`, `engineering-practices`, `project-discipline`, `quality-assurance`, `local-first`, `docs`.
+- `documentation` when the task includes runbooks, build/deploy guides, IaC documentation, postmortems, or operational diagrams.
 - `vcs-git` when the task involves git workflow.
 
 ## Scope and boundaries

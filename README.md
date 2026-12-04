@@ -293,6 +293,7 @@ para os artefatos canônicos:
 | `.opencode/skills/web-frontend`   | `skills/web-frontend`             |
 | `.opencode/skills/web-backend`    | `skills/web-backend`              |
 | `.opencode/skills/testing`        | `skills/testing`                  |
+| `.opencode/skills/documentation`  | `skills/documentation`            |
 | `.opencode/commands/ama.md`       | `commands/ama/ama.md`             |
 | `.opencode/commands/dev.md`       | `commands/dev/dev.md`             |
 | `.opencode/commands/sysadmin.md`  | `commands/sysadmin/sysadmin.md`   |
@@ -328,6 +329,10 @@ skill `vcs-git`.
   anti-flakiness e execução local com tooling existente (Playwright, Cypress,
   JUnit5/Mockito, Microcks, RSpec, Pytest, contratos/API). Complementa
   `quality-assurance` e `local-first`.
+- A skill `documentation` orienta documentação técnica sênior: README, spec
+  técnica, ADR, changelog, postmortem, runbook, API spec (OpenAPI/Swagger),
+  docs de IaC, guia de build/deploy, DoD/DoR e diagramas Mermaid/D2. Complementa
+  `docs`, `quality-assurance` e `project-discipline`.
 - A skill `vcs-git` fornece o fluxo Git/GitLab (remotos duplos, GitLab Flow,
   convenções de commit) e scripts POSIX em `skills/vcs-git/scripts/`.
 - A skill `java-spring` fornece orientação sênior para Java/Spring (Java 8 até
