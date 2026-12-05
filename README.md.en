@@ -834,6 +834,12 @@ largest files):
   connectivity, and Infrastructure-as-Code network configs. It complements
   `cloud-security`, `kubernetes`, `infrastructure-as-code`, `zero-trust-access`,
   `incident`, `shell`, and `multitenant`.
+- The `identity-auth-architect` skill provides guidance for identity and
+  authentication design/review: OAuth 2.0/2.1, OIDC, SAML 2.0, SSO, JWT
+  validation, passkeys/WebAuthn, sessions/authorization, and Identity Providers
+  (Cognito, Keycloak, Okta, Auth0, Entra ID). It complements `web-backend`,
+  `zero-trust-access`, `cloud-security`, `kubernetes`, `devsecops`, `privacy`,
+  and `sec`.
 - The rules in `instructions/core-design-values/`, `instructions/engineering-practices/`,
   `instructions/project-discipline/`, and `instructions/docs/` are loaded via
   `instructions`.

@@ -844,6 +844,11 @@ skills e maiores arquivos):
   limit/gRPC/WebSocket/SSE), conectividade híbrida e configs de rede em IaC.
   Complementa `cloud-security`, `kubernetes`, `infrastructure-as-code`,
   `zero-trust-access`, `incident`, `shell` e `multitenant`.
+- A skill `identity-auth-architect` orienta design/revisão de identidade e
+  autenticação: OAuth 2.0/2.1, OIDC, SAML 2.0, SSO, validação de JWT,
+  passkeys/WebAuthn, sessões/autorização e provedores (Cognito, Keycloak, Okta,
+  Auth0, Entra ID). Complementa `web-backend`, `zero-trust-access`,
+  `cloud-security`, `kubernetes`, `devsecops`, `privacy` e `sec`.
 - As regras em `instructions/core-design-values/`, `instructions/engineering-practices/`,
   `instructions/project-discipline/` e `instructions/docs/` são carregadas via
   `instructions`.
