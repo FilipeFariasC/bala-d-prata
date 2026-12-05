@@ -7,6 +7,7 @@
     "instructions/docs/AGENTS.md",
     "instructions/local-first/AGENTS.md",
     "instructions/quality-assurance/AGENTS.md",
-    "instructions/agent-orchestrator/AGENTS.md"
+    "instructions/agent-orchestration/AGENTS.md",
+    "instructions/agent-vcs-isolation/AGENTS.md"
   ]
 }

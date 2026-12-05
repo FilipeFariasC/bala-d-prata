@@ -75,12 +75,16 @@ holds a single definition file in the corresponding native OpenCode format:
 - [`instructions/quality-assurance/AGENTS.md`](instructions/quality-assurance/AGENTS.md)
   — quality assurance per change: testing, self review, design review, risk
   management, and observability.
-- [`instructions/agent-orchestrator/AGENTS.md`](instructions/agent-orchestrator/AGENTS.md)
-  — multi-agent orchestration: contract-first fan-out, vertical slice
-  partitioning, Git worktree isolation, subagent delegation contracts,
-  prohibited actions, evidence-based handoff, and worktree hygiene.
+- [`instructions/agent-orchestration/AGENTS.md`](instructions/agent-orchestration/AGENTS.md)
+  — VCS-agnostic multi-agent orchestration: contract-first fan-out, vertical
+  slice partitioning, delegation contracts, prohibited actions, evidence-based
+  handoff, and sequential integration.
+- [`instructions/agent-vcs-isolation/AGENTS.md`](instructions/agent-vcs-isolation/AGENTS.md)
+  — VCS isolation for parallel agents: one workspace per mutating agent
+  (Git worktree, jj workspace), shared base, hygiene/cleanup, and safe
+  integration; Git-specific details live in the `git` skill.
 
-These seven are loaded via `instructions` in `config/opencode.jsonc`. The
+These eight are loaded via `instructions` in `config/opencode.jsonc`. The
 Git/GitLab workflow lives in the [`skills/git/SKILL.md`](skills/git/SKILL.md)
 skill, loaded on demand.
 

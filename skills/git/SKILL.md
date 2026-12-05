@@ -41,8 +41,9 @@ remotes silently.
   and/or `git log -1 --oneline`.
 - Serialize index/worktree-mutating commands: `add`, `commit`, `reset`,
   `restore`, `checkout`, `switch`, `merge`, `rebase`, `cherry-pick`, `stash`,
-  `rm`, `mv`, `apply`, `am`. Read-only commands (`status`, `log`, `diff`,
-  `show`, `rev-parse`, `ls-files`, `blame`, `grep`) may run in parallel.
+  `rm`, `mv`, `apply`, `am`, `worktree add`, `worktree remove`, `worktree prune`,
+  `fetch`, `push`. Read-only commands (`status`, `log`, `diff`, `show`,
+  `rev-parse`, `ls-files`, `blame`, `grep`, `worktree list`) may run in parallel.
 - Never place two commits in the same parallel tool-call batch.
 - If Git reports `.git/index.lock`, do not delete it blindly. Check for a
   running Git process, wait for it to finish, and retry once. If the lock
@@ -67,6 +68,26 @@ remotes silently.
 - Types: `feature`, `fix`, `docs`, `testing`, `perf`, `cicd`.
 - Keep the `${type}: ${description}` subject within 50 characters.
 - Put details in additional `-m` arguments, not the subject.
+
+## Parallel agent isolation (Git worktrees)
+
+Use this when `instructions/agent-orchestration/AGENTS.md` and
+`instructions/agent-vcs-isolation/AGENTS.md` require isolated mutating work.
+
+- The parent checkout is the integration worktree. Each mutating subagent gets
+  its own worktree and branch from the same base SHA.
+- Create: `base_sha=$(git rev-parse HEAD)` then
+  `git worktree add -b "agent/<task-id>/<slice>" ../.worktrees/<repo>/<slice> "$base_sha"`.
+- Do not share a worktree or check out the same branch in two worktrees.
+- Subagents commit only in their assigned worktree when the contract allows;
+  they do not push, force-push, rebase shared branches, or modify remotes.
+- Parent integrates sequentially after review (`cherry-pick`/merge/reviewed patch),
+  then reruns verification.
+- Cleanup after integration/abandonment:
+  `git worktree remove <path>`, `git branch -d <branch>` (if safe), `git worktree prune`,
+  verify with `git worktree list` and `git status --short`.
+- Never use `git clean -fdx` or `git reset --hard` in a foreign/shared worktree.
+- Jujutsu equivalent is a workspace (`jj workspace add`), not a Git worktree.
 
 ## GitLab Flow (environment branches)
 

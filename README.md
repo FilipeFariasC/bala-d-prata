@@ -77,12 +77,16 @@ OpenCode:
 - [`instructions/quality-assurance/AGENTS.md`](instructions/quality-assurance/AGENTS.md)
   — garantia de qualidade por mudança: testes, auto-revisão, revisão de
   design, gestão de riscos e observabilidade.
-- [`instructions/agent-orchestrator/AGENTS.md`](instructions/agent-orchestrator/AGENTS.md)
-  — orquestração multi-agente: fan-out por contrato, particionamento em fatias
-  verticais, isolamento por worktree Git, contrato de delegação, ações
-  proibidas, handoff com evidências e higiene de worktrees.
+- [`instructions/agent-orchestration/AGENTS.md`](instructions/agent-orchestration/AGENTS.md)
+  — orquestração multi-agente (agnóstica de VCS): fan-out por contrato,
+  particionamento em fatias verticais, contrato de delegação, ações
+  proibidas, handoff com evidências e integração sequencial.
+- [`instructions/agent-vcs-isolation/AGENTS.md`](instructions/agent-vcs-isolation/AGENTS.md)
+  — isolamento VCS para agentes paralelos: workspace por agente mutante
+  (Git worktree, jj workspace), base comum, higiene/cleanup e integração
+  segura; detalhes Git ficam na skill `git`.
 
-Essas sete são carregadas via `instructions` em `config/opencode.jsonc`. O
+Essas oito são carregadas via `instructions` em `config/opencode.jsonc`. O
 fluxo Git/GitLab fica na skill [`skills/git/SKILL.md`](skills/git/SKILL.md),
 carregada sob demanda.
 
