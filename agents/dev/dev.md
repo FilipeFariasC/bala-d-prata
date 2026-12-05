@@ -62,7 +62,11 @@ Load applicable skills when the task matches:
 | Docker, Podman, Compose, Swarm | `containers` |
 | Kubernetes, Helm, GitOps, admission | `kubernetes` |
 | OpenTofu/Terraform, IaC, drift, policy | `infrastructure-as-code` |
-| AWS, Cloudflare, DigitalOcean, MiniStack | `cloud-security` |
+| AWS, AWS Well-Architected, Terraform/CDK/CloudFormation, AWS IAM/VPC/migration/scalability | `aws` |
+| Cloudflare, Workers, Pages, D1/R2/KV/Durable Objects/Queues, Wrangler, Cloudflare Zero Trust/WAF/CDN | `cloudflare` |
+| GCP, Google Cloud, GKE, Cloud Run/Functions, BigQuery/Dataflow/Pub/Sub, GCP IAM/VPC/migration | `gcp` |
+| DigitalOcean, App Platform, DOKS, Droplets, Managed Databases, Spaces, DO VPC/LB | `digitalocean` |
+| AWS, Cloudflare, DigitalOcean, MiniStack (cross-provider security baseline) | `cloud-security` |
 | Multi-tenant SaaS, tenant isolation, routing, onboarding, noisy neighbor, Silo/Pool/Hybrid | `multitenant` |
 | CI/CD security, GitLab runners, SAST/DAST/SCA/SBOM | `ci-cd-security` |
 | Teleport, zero-trust access | `zero-trust-access` |

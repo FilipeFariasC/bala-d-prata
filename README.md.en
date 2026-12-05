@@ -75,8 +75,12 @@ holds a single definition file in the corresponding native OpenCode format:
 - [`instructions/quality-assurance/AGENTS.md`](instructions/quality-assurance/AGENTS.md)
   — quality assurance per change: testing, self review, design review, risk
   management, and observability.
+- [`instructions/agent-orchestrator/AGENTS.md`](instructions/agent-orchestrator/AGENTS.md)
+  — multi-agent orchestration: contract-first fan-out, vertical slice
+  partitioning, Git worktree isolation, subagent delegation contracts,
+  prohibited actions, evidence-based handoff, and worktree hygiene.
 
-These six are loaded via `instructions` in `config/opencode.jsonc`. The
+These seven are loaded via `instructions` in `config/opencode.jsonc`. The
 Git/GitLab workflow lives in the [`skills/git/SKILL.md`](skills/git/SKILL.md)
 skill, loaded on demand.
 
@@ -834,6 +838,25 @@ largest files):
   connectivity, and Infrastructure-as-Code network configs. It complements
   `cloud-security`, `kubernetes`, `infrastructure-as-code`, `zero-trust-access`,
   `incident`, `shell`, and `multitenant`.
+- The `aws` skill provides AWS architecture, IaC (Terraform/CDK/CloudFormation),
+  Well-Architected, IAM/VPC, serverless/containers, data, migration, cost, and
+  troubleshooting guidance. It complements `cloud-security`,
+  `infrastructure-as-code`, `network`, `kubernetes`, `dba`, `incident`, and
+  `devsecops`.
+- The `cloudflare` skill provides Cloudflare edge architecture guidance:
+  Workers, Pages, D1/R2/KV/Durable Objects/Queues, Zero Trust,
+  Terraform/Wrangler, cache/WAF, isolate limits, and distributed state. It
+  complements `cloud-security`, `infrastructure-as-code`, `network`,
+  `web-frontend`, `web-backend`, `pwa`, and `zero-trust-access`.
+- The `gcp` skill provides GCP architecture, OpenTofu, GKE, serverless, and data
+  pipeline guidance using the Google Cloud Architecture Framework, Zero Trust,
+  and FinOps. It complements `cloud-security`, `infrastructure-as-code`,
+  `network`, `kubernetes`, `dba`, `incident`, and `devsecops`.
+- The `digitalocean` skill provides DigitalOcean architecture guidance:
+  OpenTofu, App Platform, DOKS, Managed Databases, Spaces, and VPC/LB, with
+  reliability, security, and cost-efficiency practices. It complements
+  `cloud-security`, `infrastructure-as-code`, `network`, `kubernetes`, `dba`,
+  and `incident`.
 - The `identity-auth-architect` skill provides guidance for identity and
   authentication design/review: OAuth 2.0/2.1, OIDC, SAML 2.0, SSO, JWT
   validation, passkeys/WebAuthn, sessions/authorization, and Identity Providers

@@ -77,8 +77,12 @@ OpenCode:
 - [`instructions/quality-assurance/AGENTS.md`](instructions/quality-assurance/AGENTS.md)
   — garantia de qualidade por mudança: testes, auto-revisão, revisão de
   design, gestão de riscos e observabilidade.
+- [`instructions/agent-orchestrator/AGENTS.md`](instructions/agent-orchestrator/AGENTS.md)
+  — orquestração multi-agente: fan-out por contrato, particionamento em fatias
+  verticais, isolamento por worktree Git, contrato de delegação, ações
+  proibidas, handoff com evidências e higiene de worktrees.
 
-Essas seis são carregadas via `instructions` em `config/opencode.jsonc`. O
+Essas sete são carregadas via `instructions` em `config/opencode.jsonc`. O
 fluxo Git/GitLab fica na skill [`skills/git/SKILL.md`](skills/git/SKILL.md),
 carregada sob demanda.
 
@@ -844,6 +848,23 @@ skills e maiores arquivos):
   limit/gRPC/WebSocket/SSE), conectividade híbrida e configs de rede em IaC.
   Complementa `cloud-security`, `kubernetes`, `infrastructure-as-code`,
   `zero-trust-access`, `incident`, `shell` e `multitenant`.
+- A skill `aws` orienta arquitetura AWS, IaC (Terraform/CDK/CloudFormation),
+  Well-Architected, IAM/VPC, serverless/containers, dados, migração, custo e
+  troubleshooting. Complementa `cloud-security`, `infrastructure-as-code`,
+  `network`, `kubernetes`, `dba`, `incident` e `devsecops`.
+- A skill `cloudflare` orienta arquiteturas edge Cloudflare: Workers, Pages,
+  D1/R2/KV/Durable Objects/Queues, Zero Trust, Terraform/Wrangler, cache/WAF,
+  limites de isolate e estado distribuído. Complementa `cloud-security`,
+  `infrastructure-as-code`, `network`, `web-frontend`, `web-backend`, `pwa` e
+  `zero-trust-access`.
+- A skill `gcp` orienta arquitetura GCP, OpenTofu, GKE, serverless e pipelines
+  de dados com Google Cloud Architecture Framework, Zero Trust e FinOps.
+  Complementa `cloud-security`, `infrastructure-as-code`, `network`,
+  `kubernetes`, `dba`, `incident` e `devsecops`.
+- A skill `digitalocean` orienta arquitetura DigitalOcean: OpenTofu, App
+  Platform, DOKS, Managed Databases, Spaces e VPC/LB, com práticas de
+  confiabilidade, segurança e custo. Complementa `cloud-security`,
+  `infrastructure-as-code`, `network`, `kubernetes`, `dba` e `incident`.
 - A skill `identity-auth-architect` orienta design/revisão de identidade e
   autenticação: OAuth 2.0/2.1, OIDC, SAML 2.0, SSO, validação de JWT,
   passkeys/WebAuthn, sessões/autorização e provedores (Cognito, Keycloak, Okta,

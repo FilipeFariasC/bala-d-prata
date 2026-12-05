@@ -61,6 +61,10 @@ pairs='
 .opencode/skills/kubernetes|skills/kubernetes
 .opencode/skills/infrastructure-as-code|skills/infrastructure-as-code
 .opencode/skills/cloud-security|skills/cloud-security
+.opencode/skills/aws|skills/aws
+.opencode/skills/cloudflare|skills/cloudflare
+.opencode/skills/gcp|skills/gcp
+.opencode/skills/digitalocean|skills/digitalocean
 .opencode/skills/ci-cd-security|skills/ci-cd-security
 .opencode/skills/zero-trust-access|skills/zero-trust-access
 .opencode/skills/web-frontend|skills/web-frontend
