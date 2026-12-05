@@ -782,6 +782,9 @@ skills e maiores arquivos):
   bibliotecas e CLIs): Effective Go, Go Code Review Comments, concorrência
   estruturada, tratamento explícito de erros, stdlib moderna e dependências
   bem avaliadas.
+- A skill `godot` orienta jogos e ferramentas Godot 4.x em GDScript estritamente
+  tipado: convenções de estilo, arquitetura de cenas por composição, padrões de
+  programação de jogos, algoritmos espaciais e otimização por frame budget.
 - A família `devsecops` fornece orientação sênior de DevSecOps (SDLC seguro,
   modelagem de ameaças, risco, cadeia de suprimentos, segredos, identidade,
   privacidade por design, política rootless por padrão, resposta a incidentes e

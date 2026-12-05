@@ -79,6 +79,7 @@ pairs='
 .opencode/skills/rpc|skills/rpc
 .opencode/skills/network|skills/network
 .opencode/skills/golang|skills/golang
+.opencode/skills/godot|skills/godot
 .opencode/commands/ama.md|commands/ama/ama.md
 .opencode/commands/arch.md|commands/arch/arch.md
 .opencode/commands/dba.md|commands/dba/dba.md

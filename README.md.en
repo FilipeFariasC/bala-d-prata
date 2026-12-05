@@ -770,6 +770,10 @@ largest files):
   services, libraries, and CLIs: Effective Go, Go Code Review Comments,
   structured concurrency, explicit error handling, modern standard library
   conventions, and vetted ecosystem packages.
+- The `godot` skill provides guidance for production-grade Godot 4.x games and
+  tools in strict statically typed GDScript: style conventions, composition
+  over inheritance scene architecture, game programming patterns, spatial
+  algorithms, and frame-budget performance optimization.
 - The `devsecops` family provides senior DevSecOps guidance (secure SDLC,
   threat modeling, risk, supply chain, secrets, identity, privacy by design,
   rootless-by-default policy, incident response, compliance) and routes to focused
