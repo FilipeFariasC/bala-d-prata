@@ -6,6 +6,7 @@
     "instructions/project-discipline/AGENTS.md",
     "instructions/docs/AGENTS.md",
     "instructions/local-first/AGENTS.md",
-    "instructions/quality-assurance/AGENTS.md"
+    "instructions/quality-assurance/AGENTS.md",
+    "instructions/agent-orchestrator/AGENTS.md"
   ]
 }
