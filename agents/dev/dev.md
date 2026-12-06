@@ -84,7 +84,7 @@ Load applicable skills when the task matches:
 
 If a skill applies, its checklist becomes part of the change contract. For full-stack Rails, load both `web-frontend` and `web-backend`.
 
-If the request is ambiguous, a new feature, or a business-rule change that needs requirements/AC before implementation, recommend or delegate to the read-only `spec` agent. For architectural decisions, recommend `arch`. For independent diff review, recommend `privacy` and/or `sec`. For database review or hardening, use `dba` with `Mode: review`; for local-only schema/migration implementation, use `dba` with `Mode: develop`.
+If the request is ambiguous, a new feature, or a business-rule change that needs requirements/AC before implementation, recommend or delegate to the read-only `spec` agent. For architectural decisions, recommend `arch`. For greenfield project initiation, planning, or a scaffold manifest before application code, recommend the interactive `/start-project` command and wait for its approved handoff. For independent diff review, recommend `privacy` and/or `sec`. For database review or hardening, use `dba` with `Mode: review`; for local-only schema/migration implementation, use `dba` with `Mode: develop`.
 
 ## Risk gate (before any edit)
 

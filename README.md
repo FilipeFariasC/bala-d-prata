@@ -237,7 +237,7 @@ permissions:
     effect: allow
   - action: subagent
     resource: "*"
-    effect: allow
+    effect: deny
 ---
 ```
 
@@ -250,8 +250,8 @@ Comportamento principal (veja o arquivo canônico para o fluxo completo):
   opções viáveis e explicita tradeoffs.
 - **Entrega:** ADR draft (proposto), fronteiras/contratos de módulos, riscos e
   mitigações, fatiamento de implementação com verificação e rollback.
-- **Somente leitura:** nunca edita arquivos, nunca executa shell, nunca implementa;
-  registra evidências inspecionadas e premissas.
+- **Somente leitura:** nunca edita arquivos, executa shell, lança subagentes ou
+  implementa; registra evidências inspecionadas e premissas.
 
 Compõe `documentation` para ADR/spec/diagramas e carrega skills de domínio como
 contexto somente leitura quando aplicável; não há skill `arch` dedicada.
@@ -265,6 +265,55 @@ agent: arch
 ---
 
 Use the `arch` agent workflow for the following request. Inspect the current architecture, compare viable options against project constraints, and propose a decision record, module boundaries and contracts, risks, and implementation slicing. Do not implement changes.
+
+$ARGUMENTS
+```
+
+### O agente `start-project`
+
+`start-project` é um agente primário interativo para início de projetos, definido
+em [`agents/start-project/start-project.md`](agents/start-project/start-project.md).
+Ele consome o contexto fornecido antes de perguntar, usa **Plan** como padrão e
+produz um plano pronto para decisão com um manifesto exato de scaffold. A criação
+física ocorre somente após confirmação explícita desse manifesto.
+
+```markdown
+---
+name: start-project
+description: "Senior project initiation agent for greenfield and existing workspaces. Turns available request context into an adaptive plan and exact scaffold manifest; with explicit approval, creates only approved non-application scaffold files. Delegates bounded read-only requirements, architecture, and review analysis without implementing application features, infrastructure, or remote changes."
+mode: primary
+permissions:
+  # edit pede aprovação; shell e leitura de segredos negados; apenas delegados read-only permitidos
+---
+```
+
+Comportamento principal (veja o arquivo canônico para o fluxo completo):
+
+- **Entrada adaptativa:** registra contexto fornecido, inspecionado, assumido e
+  indefinido para VCS, stack, arquitetura, local/cloud, infraestrutura, sizing,
+  orçamento e segurança; pergunta apenas o que bloqueia uma decisão.
+- **Delegação:** análise limitada por `ama`, `explore`, `spec`, `arch`, `sec` ou
+  `privacy`; nenhum agente com escrita ou delegados aninhados.
+- **Fronteira do scaffold:** após confirmação, pode criar apenas documentação,
+  metadados, manifests de build e configuração de ferramentas aprovados e novos.
+- **Nunca cria:** código-fonte ou stubs de aplicação, testes behaviorais,
+  migrations, CI/IaC/deploy, segredos, lockfiles ou saída gerada.
+- **Sem execução de comandos:** shell negado; portanto, não há generators,
+  instalação de dependências, operações VCS, mutações cloud ou builds locais.
+- **Handoff:** implementação de aplicação para `dev`, infra/CI para `sysadmin`,
+  banco para `dba` e revisão independente para `sec`/`privacy`.
+
+O comando `/start-project` fica em
+[`commands/start-project/start-project.md`](commands/start-project/start-project.md):
+
+```markdown
+---
+description: "Senior project initiation — plan from available context, then scaffold only approved non-application files after explicit confirmation"
+agent: start-project
+subagent: false
+---
+
+Use the `start-project` agent workflow for the following request. Consume the supplied context before asking questions, state the selected mode, default to Plan, and produce an exact scaffold manifest with explicit handoffs. In Scaffold mode, create only confirmed, new, non-application files with per-write approval. Never implement application code, run shell commands, mutate VCS or cloud state, or overwrite existing work.
 
 $ARGUMENTS
 ```
@@ -510,7 +559,7 @@ permissions:
   - action: shell
     resource: "*"
     effect: deny
-  # webfetch/websearch/subagent permitidos para contexto read-only
+  # webfetch/websearch permitidos; subagent negado para manter análise read-only
 ---
 ```
 
@@ -662,6 +711,7 @@ para os artefatos canônicos:
 | `.opencode/agents/privacy.md`     | `agents/privacy/privacy.md`       |
 | `.opencode/agents/sec.md`         | `agents/sec/sec.md`               |
 | `.opencode/agents/spec.md`        | `agents/spec/spec.md`             |
+| `.opencode/agents/start-project.md` | `agents/start-project/start-project.md` |
 | `.opencode/agents/sysadmin.md`    | `agents/sysadmin/sysadmin.md`     |
 | `.opencode/skills/ama`            | `skills/ama`                      |
 | `.opencode/skills/git`        | `skills/git`                  |
@@ -691,6 +741,7 @@ para os artefatos canônicos:
 | `.opencode/commands/privacy.md`   | `commands/privacy/privacy.md`     |
 | `.opencode/commands/sec.md`       | `commands/sec/sec.md`             |
 | `.opencode/commands/spec.md`      | `commands/spec/spec.md`           |
+| `.opencode/commands/start-project.md` | `commands/start-project/start-project.md` |
 | `.opencode/commands/sysadmin.md`  | `commands/sysadmin/sysadmin.md`   |
 | `opencode.jsonc`                  | `config/opencode.jsonc`           |
 
@@ -732,6 +783,11 @@ skills e maiores arquivos):
 - `/spec <pedido>` executa o agente de análise de requisitos somente leitura:
   transforma feature, mudança de regra de negócio ou pedido ambíguo em documento
   de requisitos com AC testáveis, perguntas em aberto e fatiamento sugerido.
+- `/start-project <pedido>` executa a iniciação interativa de projetos: consome o
+  contexto fornecido, adapta-se a VCS/stack/arquitetura/local-cloud/infraestrutura/
+  sizing/orçamento e usa Plan como padrão com um manifesto exato de scaffold. Com
+  confirmação explícita do manifesto, cria apenas arquivos novos que não sejam de
+  aplicação; implementação permanece com `/dev`.
 - `/dev <pedido>` executa o agente de desenvolvimento sênior: avalia risco,
   carrega skills aplicáveis, implementa, verifica e reporta evidências.
 - `/arch <pedido>` executa o agente arquiteto de software somente leitura:

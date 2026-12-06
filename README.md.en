@@ -234,7 +234,7 @@ permissions:
     effect: allow
   - action: subagent
     resource: "*"
-    effect: allow
+    effect: deny
 ---
 ```
 
@@ -247,8 +247,8 @@ Core behavior (see the canonical file for the full workflow):
   2-3 viable options, and makes tradeoffs explicit.
 - **Delivery:** proposed ADR draft, module boundaries/contracts, risks and
   mitigations, implementation slicing with verification and rollback.
-- **Read-only:** never edits files, never runs shell, never implements; records
-  inspected evidence and assumptions.
+- **Read-only:** never edits files, runs shell, launches subagents, or implements;
+  records inspected evidence and assumptions.
 
 It composes `documentation` for ADRs/specs/diagrams and loads domain skills as
 read-only context when applicable; there is no dedicated `arch` skill.
@@ -262,6 +262,55 @@ agent: arch
 ---
 
 Use the `arch` agent workflow for the following request. Inspect the current architecture, compare viable options against project constraints, and propose a decision record, module boundaries and contracts, risks, and implementation slicing. Do not implement changes.
+
+$ARGUMENTS
+```
+
+### The `start-project` agent
+
+`start-project` is an interactive primary agent for project initiation, defined
+in [`agents/start-project/start-project.md`](agents/start-project/start-project.md).
+It consumes supplied context before asking questions, defaults to **Plan**, and
+produces a decision-ready plan with an exact scaffold manifest. Physical
+scaffolding occurs only after explicit confirmation of that manifest.
+
+```markdown
+---
+name: start-project
+description: "Senior project initiation agent for greenfield and existing workspaces. Turns available request context into an adaptive plan and exact scaffold manifest; with explicit approval, creates only approved non-application scaffold files. Delegates bounded read-only requirements, architecture, and review analysis without implementing application features, infrastructure, or remote changes."
+mode: primary
+permissions:
+  # edit asks; shell and secret reads denied; only read-only delegates allowed
+---
+```
+
+Core behavior (see the canonical file for the full workflow):
+
+- **Adaptive intake:** records supplied, inspected, assumed, and undecided
+  context for VCS, stack, architecture, local/cloud model, infrastructure,
+  sizing, budget, and security; asks only blocking questions.
+- **Delegation:** bounded analysis through `ama`, `explore`, `spec`, `arch`,
+  `sec`, or `privacy`; no write-capable or nested agents.
+- **Scaffold boundary:** after confirmation, may create only new approved
+  documentation, metadata, build manifests, and tooling configuration.
+- **Never creates:** application source or stubs, behavioral tests, migrations,
+  CI/IaC/deployment implementations, secrets, lockfiles, or generated output.
+- **No command execution:** shell is denied, so there are no generators,
+  package installs, VCS operations, cloud mutations, or local builds.
+- **Handoff:** application work goes to `dev`, infrastructure/CI to `sysadmin`,
+  database work to `dba`, and independent review to `sec`/`privacy`.
+
+The `/start-project` command lives in
+[`commands/start-project/start-project.md`](commands/start-project/start-project.md):
+
+```markdown
+---
+description: "Senior project initiation — plan from available context, then scaffold only approved non-application files after explicit confirmation"
+agent: start-project
+subagent: false
+---
+
+Use the `start-project` agent workflow for the following request. Consume the supplied context before asking questions, state the selected mode, default to Plan, and produce an exact scaffold manifest with explicit handoffs. In Scaffold mode, create only confirmed, new, non-application files with per-write approval. Never implement application code, run shell commands, mutate VCS or cloud state, or overwrite existing work.
 
 $ARGUMENTS
 ```
@@ -502,7 +551,7 @@ permissions:
   - action: shell
     resource: "*"
     effect: deny
-  # webfetch/websearch/subagent allowed for read-only context
+  # webfetch/websearch allowed; subagent denied to keep analysis read-only
 ---
 ```
 
@@ -651,6 +700,7 @@ the canonical artifacts:
 | `.opencode/agents/privacy.md`     | `agents/privacy/privacy.md`       |
 | `.opencode/agents/sec.md`         | `agents/sec/sec.md`               |
 | `.opencode/agents/spec.md`        | `agents/spec/spec.md`             |
+| `.opencode/agents/start-project.md` | `agents/start-project/start-project.md` |
 | `.opencode/agents/sysadmin.md`    | `agents/sysadmin/sysadmin.md`     |
 | `.opencode/skills/ama`            | `skills/ama`                      |
 | `.opencode/skills/git`        | `skills/git`                  |
@@ -680,6 +730,7 @@ the canonical artifacts:
 | `.opencode/commands/privacy.md`   | `commands/privacy/privacy.md`     |
 | `.opencode/commands/sec.md`       | `commands/sec/sec.md`             |
 | `.opencode/commands/spec.md`      | `commands/spec/spec.md`           |
+| `.opencode/commands/start-project.md` | `commands/start-project/start-project.md` |
 | `.opencode/commands/sysadmin.md`  | `commands/sysadmin/sysadmin.md`   |
 | `opencode.jsonc`                  | `config/opencode.jsonc`           |
 
@@ -721,6 +772,11 @@ largest files):
 - `/spec <request>` runs the read-only requirements analyst: turns a feature,
   business-rule change, or ambiguous request into requirements with testable AC,
   open questions, and suggested slicing.
+- `/start-project <request>` runs interactive project initiation: consumes the
+  supplied context, adapts to VCS/stack/architecture/local-cloud/infrastructure/
+  sizing/budget input, and defaults to Plan with an exact scaffold manifest. With
+  explicit manifest confirmation, it may create only new non-application files;
+  application implementation stays with `/dev`.
 - `/dev <request>` runs the senior development agent: assesses risk, loads
   applicable skills, implements, verifies, and reports evidence.
 - `/arch <request>` runs the read-only senior software architect: compares viable

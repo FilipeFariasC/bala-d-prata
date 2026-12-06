@@ -25,6 +25,40 @@ assert_not_link() { [ ! -L "$1" ] || fail "expected not symlink: $1"; }
 assert_not_exists() { [ ! -e "$1" ] && [ ! -L "$1" ] || fail "expected absent: $1"; }
 assert_exists() { [ -e "$1" ] || [ -L "$1" ] || fail "expected exists: $1"; }
 
+# Verify an exact action/resource/effect triple in an agent's frontmatter.
+assert_permission() {
+  file=$1
+  wanted_action=$2
+  wanted_resource=$3
+  wanted_effect=$4
+  awk -v action="$wanted_action" -v resource="$wanted_resource" -v effect="$wanted_effect" '
+    /^---$/ {
+      delimiters++
+      if (delimiters == 2) exit
+      next
+    }
+    delimiters != 1 { next }
+    $1 == "-" && $2 == "action:" {
+      current_action = $3
+      current_resource = ""
+      current_effect = ""
+      next
+    }
+    $1 == "resource:" {
+      current_resource = $2
+      gsub(/"/, "", current_resource)
+      next
+    }
+    $1 == "effect:" {
+      current_effect = $2
+      gsub(/"/, "", current_effect)
+      if (current_action == action && current_resource == resource && current_effect == effect) found = 1
+      next
+    }
+    END { exit(found ? 0 : 1) }
+  ' "$file"
+}
+
 tmp_root=$(mktemp -d "${TMPDIR:-/tmp}/bala-d-prata-test.XXXXXX")
 cleanup() {
   rm -rf -- "$tmp_root"
@@ -39,6 +73,27 @@ if command -v zsh >/dev/null 2>&1; then
 fi
 sh -n "$SETUP_SH" || fail "sh -n setup/opencode.sh"
 pass "syntax checks"
+
+# --- start-project contract ---
+start_agent="$REPO_DIR/agents/start-project/start-project.md"
+start_command="$REPO_DIR/commands/start-project/start-project.md"
+assert_file "$start_agent"
+assert_file "$start_command"
+assert_permission "$start_agent" edit '*' ask || fail "start-project edit must ask"
+assert_permission "$start_agent" shell '*' deny || fail "start-project shell must be denied"
+assert_permission "$start_agent" subagent '*' deny || fail "start-project subagents must default to deny"
+for allowed_agent in ama arch explore privacy sec spec; do
+  assert_permission "$start_agent" subagent "$allowed_agent" allow || fail "missing read-only delegate: $allowed_agent"
+done
+for writer_free_agent in spec arch; do
+  assert_permission "$REPO_DIR/agents/$writer_free_agent/$writer_free_agent.md" subagent '*' deny || fail "$writer_free_agent must not launch nested agents"
+done
+grep -q '^agent: start-project$' "$start_command" || fail "command must select start-project"
+grep -q '^subagent: false$' "$start_command" || fail "command must stay in current session"
+if grep -q '!`' "$start_command"; then
+  fail "command must not contain shell interpolation blocks"
+fi
+pass "start-project contract"
 
 # --- help ---
 "$INSTALL_SH" --help >/dev/null 2>&1 || fail "install --help exit code"
@@ -85,6 +140,10 @@ assert_link "$t/.opencode/skills/spring"
 assert_file "$t/.opencode/skills/spring/SKILL.md"
 assert_link "$t/.opencode/skills/gradle"
 assert_file "$t/.opencode/skills/gradle/SKILL.md"
+assert_link "$t/.opencode/agents/start-project.md"
+assert_file "$t/.opencode/agents/start-project.md"
+assert_link "$t/.opencode/commands/start-project.md"
+assert_file "$t/.opencode/commands/start-project.md"
 assert_link "$t/.opencode/bala-d-prata/instructions"
 assert_file "$t/.opencode/opencode.jsonc"
 assert_not_link "$t/.opencode/opencode.jsonc"
@@ -104,6 +163,10 @@ mkdir -p "$t"
 (cd "$t" && BALA_D_PRATA_REPO="$REPO_DIR" sh "$INSTALL_SH" --copy >/dev/null)
 assert_file "$t/.opencode/agents/ama.md"
 assert_not_link "$t/.opencode/agents/ama.md"
+assert_file "$t/.opencode/agents/start-project.md"
+assert_not_link "$t/.opencode/agents/start-project.md"
+assert_file "$t/.opencode/commands/start-project.md"
+assert_not_link "$t/.opencode/commands/start-project.md"
 assert_dir "$t/.opencode/skills/ama"
 assert_not_link "$t/.opencode/skills/ama"
 assert_file "$t/.opencode/skills/ama/SKILL.md"
@@ -144,6 +207,8 @@ printf 'user\n' > "$t/.opencode/agents/my-custom.md"
 (cd "$t" && sh "$INSTALL_SH" --uninstall >/dev/null)
 assert_file "$t/.opencode/agents/my-custom.md"
 assert_not_exists "$t/.opencode/agents/ama.md"
+assert_not_exists "$t/.opencode/agents/start-project.md"
+assert_not_exists "$t/.opencode/commands/start-project.md"
 assert_not_exists "$t/.opencode/skills/ama"
 assert_not_exists "$t/.opencode/opencode.jsonc"
 assert_not_exists "$t/.opencode/.bala-d-prata.manifest"
@@ -234,7 +299,7 @@ pass "piped --link rejected"
 
 # --- setup --clean ---
 t="$tmp_root/setup-clean"
-mkdir -p "$t/repo/setup" "$t/repo/.opencode/agents"
+mkdir -p "$t/repo/setup" "$t/repo/.opencode/agents" "$t/repo/.opencode/commands"
 cp "$SETUP_SH" "$t/repo/setup/opencode.sh"
 chmod +x "$t/repo/setup/opencode.sh"
 ln -s ../../agents/ama/ama.md "$t/repo/.opencode/agents/ama.md"
@@ -242,8 +307,12 @@ mkdir -p "$t/repo/agents/arch"
 printf 'x\n' > "$t/repo/agents/arch/arch.md"
 ln -s ../../agents/arch/arch.md "$t/repo/.opencode/agents/arch.md"
 ln -s nowhere "$t/repo/.opencode/agents/custom.md"
+ln -s nowhere "$t/repo/.opencode/agents/start-project.md"
+ln -s nowhere "$t/repo/.opencode/commands/start-project.md"
 (cd "$t/repo" && sh setup/opencode.sh --clean >/dev/null)
 assert_not_exists "$t/repo/.opencode/agents/ama.md"
+assert_not_exists "$t/repo/.opencode/agents/start-project.md"
+assert_not_exists "$t/repo/.opencode/commands/start-project.md"
 assert_link "$t/repo/.opencode/agents/arch.md"
 assert_link "$t/repo/.opencode/agents/custom.md"
 pass "setup --clean"

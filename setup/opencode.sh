@@ -52,6 +52,7 @@ pairs='
 .opencode/agents/privacy.md|agents/privacy/privacy.md
 .opencode/agents/sec.md|agents/sec/sec.md
 .opencode/agents/spec.md|agents/spec/spec.md
+.opencode/agents/start-project.md|agents/start-project/start-project.md
 .opencode/agents/sysadmin.md|agents/sysadmin/sysadmin.md
 .opencode/skills/ama|skills/ama
 .opencode/skills/git|skills/git
@@ -95,6 +96,7 @@ pairs='
 .opencode/commands/privacy.md|commands/privacy/privacy.md
 .opencode/commands/sec.md|commands/sec/sec.md
 .opencode/commands/spec.md|commands/spec/spec.md
+.opencode/commands/start-project.md|commands/start-project/start-project.md
 .opencode/commands/sysadmin.md|commands/sysadmin/sysadmin.md
 opencode.jsonc|config/opencode.jsonc
 '
