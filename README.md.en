@@ -79,12 +79,7 @@ holds a single definition file in the corresponding native OpenCode format:
   — VCS-agnostic multi-agent orchestration: contract-first fan-out, vertical
   slice partitioning, delegation contracts, prohibited actions, evidence-based
   handoff, and sequential integration.
-- [`instructions/agent-vcs-isolation/AGENTS.md`](instructions/agent-vcs-isolation/AGENTS.md)
-  — VCS isolation for parallel agents: one workspace per mutating agent
-  (Git worktree, jj workspace), shared base, hygiene/cleanup, and safe
-  integration; Git-specific details live in the `git` skill.
-
-These eight are loaded via `instructions` in `config/opencode.jsonc`. The
+These seven are loaded via `instructions` in `config/opencode.jsonc`. The
 Git/GitLab workflow lives in the [`skills/git/SKILL.md`](skills/git/SKILL.md)
 skill, loaded on demand.
 
@@ -772,6 +767,11 @@ largest files):
 - The `git` skill provides the Git/GitLab workflow (dual remotes, GitLab
   Flow, commit conventions, serialized commits with no parallelism, and safe
   `index.lock` handling) and POSIX scripts in `skills/git/scripts/`.
+- The `agent-vcs-isolation` skill provides VCS isolation for parallel mutating
+  agents: one workspace per subagent (Git worktree, jj workspace), shared base,
+  setup/cleanup logic, naming and `.gitignore` standards, sequential integration,
+  and hygiene/anti-pattern guidance. It complements `agent-orchestration` and
+  `git`.
 - The `java-spring` skill provides senior Java/Spring guidance (Java 8 through
   current LTS, Boot 2.7/3.x/4.x), with version matrices, checklists, and guides.
 - The `golang` skill provides idiomatic, production-grade Go guidance for

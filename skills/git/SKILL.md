@@ -71,8 +71,10 @@ remotes silently.
 
 ## Parallel agent isolation (Git worktrees)
 
-Use this when `instructions/agent-orchestration/AGENTS.md` and
-`instructions/agent-vcs-isolation/AGENTS.md` require isolated mutating work.
+Use this when `instructions/agent-orchestration/AGENTS.md` and the
+`agent-vcs-isolation` skill require isolated mutating work. Detailed setup
+logic, standards, patterns, and good practices live in that skill; this
+section stays as the Git-specific command reference.
 
 - The parent checkout is the integration worktree. Each mutating subagent gets
   its own worktree and branch from the same base SHA.

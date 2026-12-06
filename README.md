@@ -81,12 +81,7 @@ OpenCode:
   — orquestração multi-agente (agnóstica de VCS): fan-out por contrato,
   particionamento em fatias verticais, contrato de delegação, ações
   proibidas, handoff com evidências e integração sequencial.
-- [`instructions/agent-vcs-isolation/AGENTS.md`](instructions/agent-vcs-isolation/AGENTS.md)
-  — isolamento VCS para agentes paralelos: workspace por agente mutante
-  (Git worktree, jj workspace), base comum, higiene/cleanup e integração
-  segura; detalhes Git ficam na skill `git`.
-
-Essas oito são carregadas via `instructions` em `config/opencode.jsonc`. O
+Essas sete são carregadas via `instructions` em `config/opencode.jsonc`. O
 fluxo Git/GitLab fica na skill [`skills/git/SKILL.md`](skills/git/SKILL.md),
 carregada sob demanda.
 
@@ -784,6 +779,10 @@ skills e maiores arquivos):
 - A skill `git` fornece o fluxo Git/GitLab (remotos duplos, GitLab Flow,
   convenções de commit, commits serializados sem paralelismo e tratamento seguro
   de `index.lock`) e scripts POSIX em `skills/git/scripts/`.
+- A skill `agent-vcs-isolation` fornece isolamento VCS para agentes mutantes
+  paralelos: um workspace por subagente (Git worktree, jj workspace), base comum,
+  lógica de setup/cleanup, padrões de nomenclatura e `.gitignore`, integração
+  sequencial e higiene/anti-padrões. Complementa `agent-orchestration` e `git`.
 - A skill `java-spring` fornece orientação sênior para Java/Spring (Java 8 até
   LTS atual, Boot 2.7/3.x/4.x), com matrizes de versão, checklists e guias.
 - A skill `golang` orienta código Go idiomático e production-grade (serviços,

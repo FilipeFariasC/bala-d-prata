@@ -78,6 +78,7 @@ Load applicable skills when the task matches:
 | README, technical spec, ADR, changelog, postmortem, runbook, API spec/OpenAPI, IaC docs, build/deploy docs, DoD/DoR, Mermaid/D2 diagrams | `documentation` |
 | SemVer/CalVer, API/schema compatibility, deprecation, migration, release versioning | `versioning` |
 | Git workflow, commits, remotes | `git` |
+| Parallel mutating agents, Git worktrees, jj workspaces, VCS workspace isolation | `agent-vcs-isolation` |
 
 If a skill applies, its checklist becomes part of the change contract. For full-stack Rails, load both `web-frontend` and `web-backend`.
 

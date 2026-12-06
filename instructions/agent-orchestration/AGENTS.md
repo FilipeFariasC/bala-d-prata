@@ -12,8 +12,7 @@ fan-out. It complements `core-design-values`, `engineering-practices`,
 `git` skill. If a repository defines stricter rules, follow the repository.
 
 For isolation mechanics (Git worktrees, JJ workspaces, or equivalent VCS
-features), apply `instructions/agent-vcs-isolation/AGENTS.md` and the
-repository's VCS skill.
+features), apply the `agent-vcs-isolation` skill and the repository's VCS skill.
 
 ## Non-negotiable invariants
 
@@ -293,5 +292,6 @@ Recommended integration order:
   and observability.
 - `local-first`: hermetic, offline-capable verification where applicable.
 - `docs`: record orchestration decisions, contracts, verification, residual risks.
-- `agent-vcs-isolation`: VCS-specific workspace/worktree isolation mechanics.
+- `agent-vcs-isolation` skill: VCS-specific workspace/worktree isolation
+  mechanics, standards, patterns, and good practices.
 - VCS skill (`git`): serialized VCS commands, remote workflow, commit conventions.
