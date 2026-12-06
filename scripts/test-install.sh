@@ -45,8 +45,9 @@ assert_permission() {
       next
     }
     $1 == "resource:" {
-      current_resource = $2
-      gsub(/"/, "", current_resource)
+      current_resource = $0
+      sub(/^[[:space:]]*resource:[[:space:]]*/, "", current_resource)
+      gsub(/^"|"$/, "", current_resource)
       next
     }
     $1 == "effect:" {
@@ -80,7 +81,15 @@ start_command="$REPO_DIR/commands/start-project/start-project.md"
 assert_file "$start_agent"
 assert_file "$start_command"
 assert_permission "$start_agent" edit '*' ask || fail "start-project edit must ask"
-assert_permission "$start_agent" shell '*' deny || fail "start-project shell must be denied"
+assert_permission "$start_agent" shell '*' deny || fail "start-project shell must deny by default"
+assert_permission "$start_agent" shell 'git status*' allow || fail "git status must be readable"
+assert_permission "$start_agent" shell 'git rev-parse*' allow || fail "git rev-parse must be readable"
+assert_permission "$start_agent" shell 'git branch --show-current*' allow || fail "git branch must be readable"
+assert_permission "$start_agent" shell 'git remote -v*' allow || fail "git remote list must be readable"
+assert_permission "$start_agent" shell 'git remote get-url*' allow || fail "git remote URL must be readable"
+assert_permission "$start_agent" shell 'git init*' ask || fail "git init must ask"
+assert_permission "$start_agent" shell 'sh *git-init-project.sh*' ask || fail "git-init-project.sh must ask"
+assert_permission "$start_agent" shell 'sh *git-setup-remotes.sh*' ask || fail "git-setup-remotes.sh must ask"
 assert_permission "$start_agent" subagent '*' deny || fail "start-project subagents must default to deny"
 for allowed_agent in ama arch explore privacy sec spec; do
   assert_permission "$start_agent" subagent "$allowed_agent" allow || fail "missing read-only delegate: $allowed_agent"
@@ -90,8 +99,16 @@ for writer_free_agent in spec arch; do
 done
 grep -q '^agent: start-project$' "$start_command" || fail "command must select start-project"
 grep -q '^subagent: false$' "$start_command" || fail "command must stay in current session"
+grep -q 'current project-empty directory' "$start_command" || fail "command must support project-empty current directory"
 if grep -q '!`' "$start_command"; then
   fail "command must not contain shell interpolation blocks"
+fi
+grep -q 'project-empty' "$start_agent" || fail "agent must define project-empty target"
+grep -q 'git-init-project.sh' "$start_agent" || fail "agent must use git-init-project.sh"
+grep -q 'git-setup-remotes.sh' "$start_agent" || fail "agent must use git-setup-remotes.sh"
+grep -q 'Never overwrite, replace, or add remotes' "$start_agent" || fail "agent must preserve existing remotes"
+if grep -q 'VCS initialization, commits, pushes, remotes, and history changes' "$start_agent"; then
+  fail "agent still forbids all VCS actions"
 fi
 pass "start-project contract"
 

@@ -278,10 +278,10 @@ scaffolding occurs only after explicit confirmation of that manifest.
 ```markdown
 ---
 name: start-project
-description: "Senior project initiation agent for greenfield and existing workspaces. Turns available request context into an adaptive plan and exact scaffold manifest; with explicit approval, creates only approved non-application scaffold files. Delegates bounded read-only requirements, architecture, and review analysis without implementing application features, infrastructure, or remote changes."
+description: "Senior project initiation agent for greenfield and existing workspaces. Turns available request context into an adaptive plan and exact scaffold manifest; with explicit approval, creates only approved non-application scaffold files in a project-empty current directory or a new child directory. Delegates bounded read-only analysis and, only after approval, can initialize local Git and configure approved GitLab/GitHub remotes using the git skill. Never implements application code, commits, pushes, or remote repository changes."
 mode: primary
 permissions:
-  # edit asks; shell and secret reads denied; only read-only delegates allowed
+  # edit asks; shell allows read-only Git inspection and approval-gated Git setup; secret reads denied; only read-only delegates allowed
 ---
 ```
 
@@ -293,11 +293,17 @@ Core behavior (see the canonical file for the full workflow):
 - **Delegation:** bounded analysis through `ama`, `explore`, `spec`, `arch`,
   `sec`, or `privacy`; no write-capable or nested agents.
 - **Scaffold boundary:** after confirmation, may create only new approved
-  documentation, metadata, build manifests, and tooling configuration.
+  documentation, metadata, build manifests, and tooling configuration in a
+  project-empty current directory or a new child directory.
 - **Never creates:** application source or stubs, behavioral tests, migrations,
   CI/IaC/deployment implementations, secrets, lockfiles, or generated output.
-- **No command execution:** shell is denied, so there are no generators,
-  package installs, VCS operations, cloud mutations, or local builds.
+- **Git workflow:** after a separate approval gate, initializes local Git and
+  uses the `git` skill scripts to configure confirmed GitLab/GitHub remotes.
+  Existing remotes are preserved; there are no commits, pushes, or remote
+  repository creations.
+- **Restricted commands:** shell is denied except read-only Git inspection,
+  approved `git init`, and approved Git skill scripts. No generators, package
+  installs, cloud mutations, or local builds.
 - **Handoff:** application work goes to `dev`, infrastructure/CI to `sysadmin`,
   database work to `dba`, and independent review to `sec`/`privacy`.
 
@@ -306,12 +312,12 @@ The `/start-project` command lives in
 
 ```markdown
 ---
-description: "Senior project initiation — plan from available context, then scaffold only approved non-application files after explicit confirmation"
+description: "Senior project initiation — scaffold approved non-application files in a project-empty folder, with optional approved local Git init and GitLab/GitHub remote setup"
 agent: start-project
 subagent: false
 ---
 
-Use the `start-project` agent workflow for the following request. Consume the supplied context before asking questions, state the selected mode, default to Plan, and produce an exact scaffold manifest with explicit handoffs. In Scaffold mode, create only confirmed, new, non-application files with per-write approval. Never implement application code, run shell commands, mutate VCS or cloud state, or overwrite existing work.
+Use the `start-project` agent workflow for the following request. Consume the supplied context before asking questions, state the selected mode, default to Plan, and produce an exact scaffold manifest with explicit handoffs. In Scaffold mode, create only confirmed, new, non-application files in the current project-empty directory or a new child directory, with per-write approval. If the user explicitly requested Git, initialize locally and configure approved GitLab/GitHub remotes through the `git` skill only after a separate approval gate; never overwrite existing remotes. Never implement application code, commit, push, mutate cloud state, or overwrite existing work.
 
 $ARGUMENTS
 ```
@@ -840,8 +846,11 @@ largest files):
 - `/start-project <request>` runs interactive project initiation: consumes the
   supplied context, adapts to VCS/stack/architecture/local-cloud/infrastructure/
   sizing/budget input, and defaults to Plan with an exact scaffold manifest. With
-  explicit manifest confirmation, it may create only new non-application files;
-  application implementation stays with `/dev`.
+  explicit confirmation, it scaffolds only approved non-application files into a
+  project-empty current directory or a new child directory. It can initialize
+  local Git and configure confirmed GitLab/GitHub remotes through the `git` skill
+  after a separate approval gate, without commits or pushes. Application
+  implementation stays with `/dev`.
 - `/dev <request>` runs the senior development agent: assesses risk, loads
   applicable skills, implements, verifies, and reports evidence.
 - `/arch <request>` runs the read-only senior software architect: compares viable
