@@ -771,6 +771,7 @@ the canonical artifacts:
 | `.opencode/skills/java`           | `skills/java`                     |
 | `.opencode/skills/spring`         | `skills/spring`                   |
 | `.opencode/skills/gradle`         | `skills/gradle`                   |
+| `.opencode/skills/node-package-manager` | `skills/node-package-manager` |
 | `.opencode/skills/devsecops`      | `skills/devsecops`                |
 | `.opencode/skills/containers`     | `skills/containers`               |
 | `.opencode/skills/kubernetes`     | `skills/kubernetes`               |
@@ -906,6 +907,11 @@ largest files):
   Version Catalogs, convention plugins/build-logic, Java toolchains, dependency
   governance, multi-project builds, custom tasks, Configuration Cache, and CI
   performance. It complements `java`, `spring`, `testing`, and `ci-cd-security`.
+- The `node-package-manager` skill provides senior pnpm/Yarn/npm guidance:
+  package-manager detection, pnpm for small projects, Yarn for larger
+  workspaces, npm only when already used, reproducible installs, dependency
+  governance, monorepo boundaries, security, lifecycle scripts, CI, migration,
+  and troubleshooting.
 - The `golang` skill provides idiomatic, production-grade Go guidance for
   services, libraries, and CLIs: Effective Go, Go Code Review Comments,
   structured concurrency, explicit error handling, modern standard library

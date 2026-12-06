@@ -785,6 +785,7 @@ para os artefatos canônicos:
 | `.opencode/skills/java`           | `skills/java`                     |
 | `.opencode/skills/spring`         | `skills/spring`                   |
 | `.opencode/skills/gradle`         | `skills/gradle`                   |
+| `.opencode/skills/node-package-manager` | `skills/node-package-manager` |
 | `.opencode/skills/devsecops`      | `skills/devsecops`                |
 | `.opencode/skills/containers`     | `skills/containers`               |
 | `.opencode/skills/kubernetes`     | `skills/kubernetes`               |
@@ -919,6 +920,11 @@ skills e maiores arquivos):
   Version Catalogs, convention plugins/build-logic, Java toolchains, governança
   de dependências, multi-projetos, custom tasks, Configuration Cache e
   performance em CI. Complementa `java`, `spring`, `testing` e `ci-cd-security`.
+- A skill `node-package-manager` fornece orientação sênior para pnpm/Yarn/npm:
+  detecção do gerenciador, pnpm para projetos pequenos, Yarn para workspaces
+  maiores, npm apenas quando já utilizado, instalações reproduzíveis, governança
+  de dependências, fronteiras de monorepo, segurança, scripts de ciclo de vida,
+  CI, migração e troubleshooting.
 - A skill `golang` orienta código Go idiomático e production-grade (serviços,
   bibliotecas e CLIs): Effective Go, Go Code Review Comments, concorrência
   estruturada, tratamento explícito de erros, stdlib moderna e dependências
