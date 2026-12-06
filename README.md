@@ -9,7 +9,8 @@ ferramenta.
 O projeto mantém uma única fonte de verdade no repositório e a expõe ao OpenCode
 por pontos de entrada finos. Em checkout local, os entry points são symlinks:
 editar o artefato canônico atualiza imediatamente. Em instalação sem checkout
-persistente (pipe), os artefatos são copiados para o projeto.
+persistente (pipe), os artefatos são copiados para o diretório OpenCode
+selecionado: global por padrão ou local ao projeto com `--project`.
 
 ## Princípios de design
 
@@ -17,12 +18,12 @@ persistente (pipe), os artefatos são copiados para o projeto.
   agentes, comandos, skills, instruções e configuração.
 - **Fonte de verdade única.** Os arquivos canônicos ficam nas pastas do
   repositório; os entry points apontam para eles (symlinks no checkout local,
-  cópias em instalação por pipe).
+  cópias em instalação por pipe no diretório selecionado).
 - **Agnóstico de usuário.** O projeto não contém suposições sobre nomes de
   usuário, e-mails, hosts ou configuração pessoal de ambiente.
 - **Symlink por padrão; cópia quando necessário.** Em checkout local, os entry
   points são symlinks relativos. Em instalação sem checkout persistente (pipe),
-  os arquivos são copiados para `.opencode/`.
+  os arquivos são copiados para o diretório global ou para `.opencode/`.
 - **Segurança da operação inteira.** Ao reaplicar, o `setup/opencode.sh` pergunta
   uma única vez para toda a operação, evitando mudanças parciais.
 
@@ -37,7 +38,7 @@ persistente (pipe), os artefatos são copiados para o projeto.
 ├── scripts/        # scripts utilitários do repo -> scripts/<nome>.sh
 ├── skills/         # uma subpasta por skill    -> skills/<nome>/SKILL.md
 ├── setup/          # setup/opencode.sh
-├── install.sh      # instalador para projetos (symlink/cópia)
+├── install.sh      # instalador OpenCode (global/projeto, symlink/cópia)
 ├── LICENSE
 ├── README.md       # Português (Brasil)
 └── README.md.en    # Inglês
@@ -588,18 +589,21 @@ $ARGUMENTS
 
 ## Instalação
 
-Instala os artefatos no projeto atual (`./.opencode`).
+Instala os artefatos no diretório OpenCode selecionado. O padrão é
+**global**: `$XDG_CONFIG_HOME/opencode`, ou `~/.config/opencode` quando
+`XDG_CONFIG_HOME` não está definido. Use `--project` para instalar no
+`./.opencode` do projeto atual.
 
-### Via curl
+### Instalação global padrão
 
 ```sh
 curl -fsSL https://ai.filipefariasc.dev/install | "$SHELL"
 ```
 
 O instalador clona o repositório em um diretório temporário em `${TMPDIR:-/tmp}`,
-copia os artefatos para `./.opencode` e remove o clone temporário. Não cria
-symlinks. Use um shell POSIX (`sh`, `bash`, `dash`, `ksh`, `zsh`); se `$SHELL`
-for `fish` ou não estiver definido, use `sh`.
+copia os artefatos para o diretório global selecionado e remove o clone
+temporário. No modo pipe, não cria symlinks. Use um shell POSIX (`sh`, `bash`,
+`dash`, `ksh`, `zsh`); se `$SHELL` for `fish` ou não estiver definido, use `sh`.
 
 Para revisar antes de executar:
 
@@ -609,10 +613,10 @@ less /tmp/bala-d-prata-install.sh
 sh < /tmp/bala-d-prata-install.sh
 ```
 
-Para passar opções no modo pipe:
+Para passar opções no modo pipe (por exemplo, escopo de projeto):
 
 ```sh
-curl -fsSL https://ai.filipefariasc.dev/install | "$SHELL" -s -- --no-instructions
+curl -fsSL https://ai.filipefariasc.dev/install | "$SHELL" -s -- --project
 ```
 
 ### Via clone
@@ -621,52 +625,92 @@ Ideal se você quer fazer alterações nos artefatos e/ou mantê-los atualizados
 
 ```sh
 git clone https://github.com/FilipeFariasC/bala-d-prata.git ~/bala-d-prata
-cd /caminho/do/projeto
 ~/bala-d-prata/install.sh
 ```
 
-O clone local usa symlinks relativos por padrão: edições em `~/bala-d-prata`
-aparecem imediatamente no `.opencode` do projeto.
+O clone local usa symlinks relativos por padrão e instala globalmente. Edições em
+`~/bala-d-prata` aparecem imediatamente no diretório global do OpenCode.
 
 Para atualizar:
 
 ```sh
 cd ~/bala-d-prata
 git pull
-cd /caminho/do/projeto
 ~/bala-d-prata/install.sh
 ```
 
 O `git pull` atualiza os arquivos já linkados; execute o instalador novamente
 para criar/remover entry points quando a estrutura mudar.
 
+Para escopo de projeto:
+
+```sh
+cd /caminho/do/projeto
+~/bala-d-prata/install.sh --project
+```
+
 Para configurar o próprio checkout desta coleção, use
-[`./setup/opencode.sh`](#setup).
+[`./setup/opencode.sh`](#setup). O setup do próprio repositório continua local
+ao projeto.
 
 #### Argumentos
 
 | Argumento | Efeito |
 |---|---|
+| `--global` | Instala no diretório global XDG do OpenCode (padrão) |
+| `--project` | Instala em `./.opencode` no diretório atual |
 | `--link` | Cria symlinks relativos para o checkout (padrão local) |
-| `--copy` | Copia arquivos para `./.opencode` |
-| `--no-instructions` | Não instala instruções nem o `opencode.jsonc` gerado |
-| `--force` | Faz backup de conflitos em `.opencode/.bala-d-prata-backups/` e substitui |
-| `--uninstall` | Remove apenas artefatos do manifest do instalador |
-| `--clean` | Remove apenas symlinks quebrados que pertencem ao manifest |
+| `--copy` | Copia arquivos para o diretório OpenCode selecionado |
+| `--no-instructions` | Não instala instruções nem config gerado |
+| `--force` | Faz backup de conflitos na raiz selecionada e substitui |
+| `--uninstall` | Remove apenas artefatos do manifest do escopo selecionado |
+| `--clean` | Remove apenas symlinks quebrados pertencentes a esse manifest |
 | `--help` | Mostra ajuda |
 
-No modo pipe, `--link` não está disponível (não há checkout persistente).
+`--global` e `--project` são mutuamente exclusivos. No modo pipe, `--link` não
+está disponível (não há checkout persistente).
+
+#### Configuração global
+
+Quando a raiz global selecionada não tem `opencode.jsonc`, o instalador gera um
+com caminhos absolutos para os arquivos de instrução instalados.
+
+Um `opencode.json` ou `opencode.jsonc` global existente e não gerenciado é
+preservado byte a byte, mesmo com `--force`. O instalador gera um snippet de
+mesclagem em:
+
+```text
+<global-root>/bala-d-prata/opencode.instructions.jsonc
+```
+
+Esse snippet não é descoberto automaticamente. Copie as entradas `instructions`
+para sua configuração global existente para ativar as instruções do repositório.
+O relatório da instalação indica o snippet quando a mesclagem manual é necessária.
+
+Instalações global e de projeto podem coexistir. O OpenCode dá precedência às
+definições de projeto sobre definições globais com o mesmo ID.
 
 #### Variáveis de ambiente
 
 | Variável | Padrão | Descrição |
 |---|---|---|
+| `XDG_CONFIG_HOME` | não definido | Base absoluta para instalação global |
+| `HOME` | obrigatório sem XDG | Base alternativa: `$HOME/.config/opencode` |
 | `BALA_D_PRATA_REPO` | URL Git do GitHub (fallback: GitLab) | Origem do clone no modo pipe |
 | `BALA_D_PRATA_REF` | `main` | Branch/tag/commit a instalar no modo pipe |
 
 #### Exemplos
 
 ```sh
+# instalação global (padrão)
+./install.sh
+
+# instalação global explícita
+./install.sh --global
+
+# instalação local ao projeto
+./install.sh --project
+
 # copiar explicitamente (sem symlinks)
 ./install.sh --copy
 
@@ -679,11 +723,20 @@ No modo pipe, `--link` não está disponível (não há checkout persistente).
 # remover symlinks quebrados gerenciados
 ./install.sh --clean
 
-# desinstalar artefatos gerenciados
+# desinstalar artefatos gerenciados do escopo selecionado
 ./install.sh --uninstall
 ```
 
-O instalador não usa `sudo` e não altera `~/.config/opencode/opencode.jsonc`.
+Para mover uma instalação local de projeto para o escopo global:
+
+```sh
+cd /caminho/do/projeto
+~/bala-d-prata/install.sh --project --uninstall
+~/bala-d-prata/install.sh --global
+```
+
+O instalador não usa `sudo` e nunca substitui uma configuração global não
+gerenciada.
 
 ## Setup
 

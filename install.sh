@@ -1,14 +1,17 @@
 #!/bin/sh
 # Bala D. Prata - OpenCode installer (POSIX sh).
 #
-# Installs agents, commands, skills, and instructions into ./.opencode.
+# Installs agents, commands, skills, and instructions into a selected OpenCode
+# directory. Default scope is global: $XDG_CONFIG_HOME/opencode, or
+# $HOME/.config/opencode when XDG_CONFIG_HOME is unset. --project selects
+# ./.opencode in the current directory.
 # Default mode: symlinks to a persistent local checkout.
 # Piped mode (curl ... | sh): clones to a temp dir, copies files, then cleans up.
 #
 # Usage:
-#   sh install.sh [--copy|--link] [--no-instructions] [--force] [--uninstall|--clean] [--help]
+#   sh install.sh [--global|--project] [--copy|--link] [--no-instructions] [--force] [--uninstall|--clean] [--help]
 #   curl -fsSL https://ai.filipefariasc.dev/install | "$SHELL"
-#   curl -fsSL https://ai.filipefariasc.dev/install | sh -s -- --no-instructions
+#   curl -fsSL https://ai.filipefariasc.dev/install | sh -s -- --project
 
 set -eu
 
@@ -29,25 +32,37 @@ usage() {
   cat <<'USAGE'
 Usage: install.sh [options]
 
-Install Bala D. Prata OpenCode artifacts into ./.opencode in the current directory.
+Install Bala D. Prata OpenCode artifacts into the selected OpenCode directory.
+Default scope is global: $XDG_CONFIG_HOME/opencode, or $HOME/.config/opencode
+when XDG_CONFIG_HOME is unset. Use --project for ./.opencode in the current
+directory.
 
 Options:
+  --global           Install into the global XDG OpenCode directory (default)
+  --project          Install into ./.opencode in the current directory
   --copy             Copy files instead of creating symlinks
   --link             Create symlinks (default; requires a persistent checkout)
   --no-instructions  Skip instructions and generated opencode.jsonc
   --force            Back up conflicting paths and replace them
-  --uninstall        Remove only manifest-owned artifacts from ./.opencode
+  --uninstall        Remove only manifest-owned artifacts from the selected scope
   --clean            Remove only dangling manifest-owned symlinks
   --help             Show this help
 
 Environment:
+  XDG_CONFIG_HOME    Base directory for the global install (default: $HOME/.config)
+  HOME               Used for the global fallback when XDG_CONFIG_HOME is unset
   BALA_D_PRATA_REPO  Git clone URL (default: GitHub; GitLab fallback)
   BALA_D_PRATA_REF   Git branch/tag/commit to install (default: main)
 
+Global config:
+  An existing unmanaged global opencode.json or opencode.jsonc is never replaced,
+  even with --force. A merge snippet is generated instead.
+
 Piped mode:
   When run as: curl -fsSL https://ai.filipefariasc.dev/install | "$SHELL"
-  the script clones to a temporary directory, copies files into ./.opencode,
-  and deletes the temporary clone. Symlink mode is not available in piped mode.
+  the script clones to a temporary directory, copies files into the selected
+  OpenCode directory, and deletes the temporary clone. Symlink mode is not
+  available in piped mode.
 USAGE
 }
 
@@ -181,6 +196,9 @@ timestamp() {
 
 # --- argument parsing ---
 MODE=''            # link | copy
+SCOPE=''           # global | project
+SCOPE_GLOBAL=0
+SCOPE_PROJECT=0
 FORCE=0
 UNINSTALL=0
 CLEAN=0
@@ -189,6 +207,16 @@ SHOW_HELP=0
 
 while [ $# -gt 0 ]; do
   case "$1" in
+    --global)
+      [ "$SCOPE_PROJECT" -eq 0 ] || die "--global and --project cannot be used together"
+      SCOPE='global'
+      SCOPE_GLOBAL=1
+      ;;
+    --project)
+      [ "$SCOPE_GLOBAL" -eq 0 ] || die "--global and --project cannot be used together"
+      SCOPE='project'
+      SCOPE_PROJECT=1
+      ;;
     --copy) MODE='copy' ;;
     --link) MODE='link' ;;
     --force) FORCE=1 ;;
@@ -212,6 +240,10 @@ if [ "$SHOW_HELP" -eq 1 ]; then
   exit 0
 fi
 
+if [ -z "$SCOPE" ]; then
+  SCOPE='global'
+fi
+
 if [ "$UNINSTALL" -eq 1 ] && [ "$CLEAN" -eq 1 ]; then
   die "--uninstall and --clean cannot be used together"
 fi
@@ -233,8 +265,30 @@ if [ "$PIPED" -eq 1 ] && [ "$MODE" = 'link' ] && [ "$UNINSTALL" -eq 0 ] && [ "$C
   die "symlink mode requires a persistent checkout; rerun with --copy or run from a local clone"
 fi
 
-TARGET_ROOT=$(pwd)
-OPENCODE_DIR="$TARGET_ROOT/.opencode"
+case "$SCOPE" in
+  project)
+    TARGET_ROOT=$(pwd)
+    OPENCODE_DIR="$TARGET_ROOT/.opencode"
+    ;;
+  global)
+    if [ -n "${XDG_CONFIG_HOME:-}" ]; then
+      case "$XDG_CONFIG_HOME" in
+        /*) CONFIG_HOME=$XDG_CONFIG_HOME ;;
+        *) die "XDG_CONFIG_HOME must be an absolute path: $XDG_CONFIG_HOME" ;;
+      esac
+    else
+      [ -n "${HOME:-}" ] || die "HOME or XDG_CONFIG_HOME must be set for a global install"
+      CONFIG_HOME="$HOME/.config"
+    fi
+    OPENCODE_DIR="$CONFIG_HOME/opencode"
+    ;;
+  *)
+    die "unknown install scope: $SCOPE"
+    ;;
+esac
+
+GLOBAL_CONFIG_PATH="$OPENCODE_DIR/opencode.jsonc"
+GLOBAL_LEGACY_CONFIG_PATH="$OPENCODE_DIR/opencode.json"
 MANIFEST_PATH="$OPENCODE_DIR/$MANIFEST_NAME"
 BACKUP_ROOT="$OPENCODE_DIR/$BACKUP_DIR_NAME"
 
@@ -274,6 +328,21 @@ manifest_type_for() {
   done | sed -n '1p'
 }
 
+# An unmanaged global config must be preserved. --force intentionally does not
+# override this: replacing a user's config is never a safe default.
+global_config_unmanaged() {
+  [ "$SCOPE" = 'global' ] || return 1
+  [ "$NO_INSTRUCTIONS" -eq 0 ] || return 1
+  manifest_has_path 'opencode.jsonc' && return 1
+  if [ -e "$GLOBAL_CONFIG_PATH" ] || [ -L "$GLOBAL_CONFIG_PATH" ]; then
+    return 0
+  fi
+  if [ -e "$GLOBAL_LEGACY_CONFIG_PATH" ] || [ -L "$GLOBAL_LEGACY_CONFIG_PATH" ]; then
+    return 0
+  fi
+  return 1
+}
+
 MANIFEST_TMP=''
 manifest_begin() {
   MANIFEST_TMP="$OPENCODE_DIR/.${MANIFEST_NAME}.tmp.$$"
@@ -295,6 +364,7 @@ manifest_commit() {
 
 # --- backup / removal helpers ---
 BACKUP_SESSION=''
+CONFIG_SNIPPET_CREATED=0
 ensure_backup_session() {
   if [ -z "$BACKUP_SESSION" ]; then
     BACKUP_SESSION="$BACKUP_ROOT/$(timestamp)-$$"
@@ -608,7 +678,11 @@ build_plan() {
     else
       plan_add "copydir" "bala-d-prata/instructions" "instructions"
     fi
-    plan_add "configfile" "opencode.jsonc" "config/opencode.jsonc"
+    if global_config_unmanaged; then
+      plan_add "configsnippet" "bala-d-prata/opencode.instructions.jsonc" "config/opencode.jsonc"
+    else
+      plan_add "configfile" "opencode.jsonc" "config/opencode.jsonc"
+    fi
   fi
 }
 # --- preflight ---
@@ -811,6 +885,25 @@ apply_plan() {
         info "Generated: $dest_rel"
         ;;
 
+      configsnippet)
+        if [ -e "$dest" ] || [ -L "$dest" ]; then
+          if manifest_has_path "$dest_rel" || [ "$FORCE" -eq 1 ]; then
+            if [ "$FORCE" -eq 1 ] && ! manifest_has_path "$dest_rel"; then
+              backup_path "$dest"
+            else
+              remove_path "$dest"
+            fi
+          else
+            die "conflict (not managed): $dest_rel (use --force)"
+          fi
+        fi
+        mkdir -p "$(dirname -- "$dest")"
+        generate_config_snippet "$src" > "$dest"
+        manifest_add "file" "$dest_rel"
+        CONFIG_SNIPPET_CREATED=1
+        info "Generated config snippet: $dest_rel"
+        ;;
+
       *)
         die "unknown plan entry: $kind"
         ;;
@@ -821,7 +914,57 @@ apply_plan() {
 }
 generate_config() {
   _gc_src=$1
-  sed 's|"instructions/|".opencode/bala-d-prata/instructions/|g' "$_gc_src"
+  if [ "$SCOPE" = 'global' ]; then
+    _gc_prefix="$OPENCODE_DIR/bala-d-prata/instructions/"
+  else
+    _gc_prefix=".opencode/bala-d-prata/instructions/"
+  fi
+  awk -v prefix="$_gc_prefix" '
+    {
+      needle = "\"instructions/"
+      rest = $0
+      output = ""
+      while ((pos = index(rest, needle)) > 0) {
+        output = output substr(rest, 1, pos - 1) "\"" prefix
+        rest = substr(rest, pos + length(needle))
+      }
+      print output rest
+    }
+  ' "$_gc_src"
+}
+
+generate_config_snippet() {
+  _gcs_src=$1
+  _gcs_target="$GLOBAL_CONFIG_PATH"
+  if [ ! -e "$GLOBAL_CONFIG_PATH" ] && [ ! -L "$GLOBAL_CONFIG_PATH" ]; then
+    if [ -e "$GLOBAL_LEGACY_CONFIG_PATH" ] || [ -L "$GLOBAL_LEGACY_CONFIG_PATH" ]; then
+      _gcs_target="$GLOBAL_LEGACY_CONFIG_PATH"
+    fi
+  fi
+  printf '# Merge these instructions entries into %s\n' "$_gcs_target"
+  printf '{\n  "instructions": [\n'
+  awk -v prefix="$OPENCODE_DIR/bala-d-prata/instructions/" '
+    function json_escape(value) {
+      gsub(/\\/, "\\\\", value)
+      gsub(/"/, "\\\"", value)
+      return value
+    }
+    {
+      needle = "\"instructions/"
+      rest = $0
+      while ((pos = index(rest, needle)) > 0) {
+        rest = substr(rest, pos + length(needle))
+        end = index(rest, "\"")
+        if (end == 0) break
+        item = substr(rest, 1, end - 1)
+        if (count++) printf ",\n"
+        printf "    \"%s\"", json_escape(prefix item)
+        rest = substr(rest, end + 1)
+      }
+    }
+    END { if (count) printf "\n" }
+  ' "$_gcs_src"
+  printf '  ]\n}\n'
 }
 
 # --- main install flow ---
@@ -850,11 +993,14 @@ if [ "$NO_INSTRUCTIONS" -eq 0 ]; then
 fi
 
 info ""
-info "Bala D. Prata installed to $OPENCODE_DIR ($MODE mode)."
+info "Bala D. Prata installed to $OPENCODE_DIR ($MODE mode, $SCOPE scope)."
 info "  agents:       $agent_count"
 info "  commands:     $command_count"
 info "  skills:       $skill_count"
 info "  instructions: $inst_count"
+if [ "$CONFIG_SNIPPET_CREATED" -eq 1 ]; then
+  info "  config:       existing global config preserved; merge entries from $OPENCODE_DIR/bala-d-prata/opencode.instructions.jsonc"
+fi
 if [ "$PIPED" -eq 1 ]; then
   info "  source:       temporary clone (removed)"
 else

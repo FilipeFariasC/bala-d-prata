@@ -8,7 +8,8 @@ A collection of **agents**, **commands**, **instructions**, and **skills** for
 The project keeps a single source of truth in the repository and exposes it to
 OpenCode through thin entry points. In a local checkout, entry points are
 symlinks: editing the canonical artifact updates them immediately. When there is
-no persistent checkout (piped install), artifacts are copied into the project.
+no persistent checkout (piped install), artifacts are copied into the selected
+OpenCode directory: global by default, or project-local with `--project`.
 
 ## Design principles
 
@@ -16,12 +17,12 @@ no persistent checkout (piped install), artifacts are copied into the project.
   commands, skills, instructions, and configuration.
 - **Single source of truth.** Canonical files live in the repository folders;
   entry points point to them (symlinks in a local checkout, copies in a piped
-  install).
+  install to the selected directory).
 - **User-agnostic.** The project contains no assumptions about usernames,
   emails, hosts, or personal environment configuration.
 - **Symlinks by default; copies when needed.** In a local checkout, entry points
   are relative symlinks. When there is no persistent checkout (piped install),
-  files are copied into `.opencode/`.
+  files are copied into the global directory or into `.opencode/`.
 - **Whole-operation safety.** When re-applying, `setup/opencode.sh` asks once for
   the entire operation, preventing partial changes.
 
@@ -36,7 +37,7 @@ no persistent checkout (piped install), artifacts are copied into the project.
 ├── scripts/        # repository utility scripts -> scripts/<name>.sh
 ├── skills/         # one subfolder per skill   -> skills/<name>/SKILL.md
 ├── setup/          # setup/opencode.sh
-├── install.sh      # project installer (symlink/copy)
+├── install.sh      # OpenCode installer (global/project, symlink/copy)
 ├── LICENSE
 ├── README.md       # Portuguese (Brazil)
 └── README.md.en    # English
@@ -577,18 +578,22 @@ $ARGUMENTS
 
 ## Installation
 
-Installs the artifacts into the current project (`./.opencode`).
+Installs artifacts into the selected OpenCode directory. The default is
+**global**: `$XDG_CONFIG_HOME/opencode`, or `~/.config/opencode` when
+`XDG_CONFIG_HOME` is unset. Use `--project` to install into the current
+project's `./.opencode`.
 
-### Via curl
+### Default global installation
 
 ```sh
 curl -fsSL https://ai.filipefariasc.dev/install | "$SHELL"
 ```
 
 The installer clones the repository to a temporary directory under
-`${TMPDIR:-/tmp}`, copies artifacts into `./.opencode`, and removes the
-temporary clone. It does not create symlinks. Use a POSIX-compatible shell
-(`sh`, `bash`, `dash`, `ksh`, `zsh`); if `$SHELL` is `fish` or unset, use `sh`.
+`${TMPDIR:-/tmp}`, copies artifacts into the selected global directory, and
+removes the temporary clone. It does not create symlinks in piped mode. Use a
+POSIX-compatible shell (`sh`, `bash`, `dash`, `ksh`, `zsh`); if `$SHELL` is
+`fish` or unset, use `sh`.
 
 To review before running:
 
@@ -598,10 +603,10 @@ less /tmp/bala-d-prata-install.sh
 sh < /tmp/bala-d-prata-install.sh
 ```
 
-To pass options in piped mode:
+To pass options in piped mode (for example, project scope):
 
 ```sh
-curl -fsSL https://ai.filipefariasc.dev/install | "$SHELL" -s -- --no-instructions
+curl -fsSL https://ai.filipefariasc.dev/install | "$SHELL" -s -- --project
 ```
 
 ### Via clone
@@ -610,52 +615,91 @@ Ideal if you want to make changes to the artifacts and/or keep them up to date.
 
 ```sh
 git clone https://github.com/FilipeFariasC/bala-d-prata.git ~/bala-d-prata
-cd /path/to/project
 ~/bala-d-prata/install.sh
 ```
 
-A local clone uses relative symlinks by default: edits in `~/bala-d-prata` show
-up immediately in the project's `.opencode`.
+A local clone uses relative symlinks by default and installs globally. Edits in
+`~/bala-d-prata` show up immediately in the global OpenCode directory.
 
 To update:
 
 ```sh
 cd ~/bala-d-prata
 git pull
-cd /path/to/project
 ~/bala-d-prata/install.sh
 ```
 
 `git pull` updates files that are already linked; run the installer again to
 create/remove entry points when the layout changes.
 
+For project scope:
+
+```sh
+cd /path/to/project
+~/bala-d-prata/install.sh --project
+```
+
 To configure this collection's own checkout, use
-[`./setup/opencode.sh`](#setup).
+[`./setup/opencode.sh`](#setup). Repository self-setup remains project-local.
 
 #### Arguments
 
 | Argument | Effect |
 |---|---|
+| `--global` | Install into the global XDG OpenCode directory (default) |
+| `--project` | Install into `./.opencode` in the current directory |
 | `--link` | Create relative symlinks to the checkout (local default) |
-| `--copy` | Copy files into `./.opencode` |
-| `--no-instructions` | Skip instructions and the generated `opencode.jsonc` |
-| `--force` | Back up conflicts to `.opencode/.bala-d-prata-backups/` and replace them |
-| `--uninstall` | Remove only artifacts owned by the installer manifest |
-| `--clean` | Remove only dangling symlinks owned by the manifest |
+| `--copy` | Copy files into the selected OpenCode directory |
+| `--no-instructions` | Skip instructions and generated config |
+| `--force` | Back up conflicting paths in the selected root and replace them |
+| `--uninstall` | Remove only artifacts owned by the selected scope's manifest |
+| `--clean` | Remove only dangling symlinks owned by that manifest |
 | `--help` | Show help |
 
-In piped mode, `--link` is unavailable (there is no persistent checkout).
+`--global` and `--project` are mutually exclusive. In piped mode, `--link` is
+unavailable (there is no persistent checkout).
+
+#### Global configuration
+
+When the selected global root has no `opencode.jsonc`, the installer generates
+one with absolute paths to the installed instruction files.
+
+An existing unmanaged global `opencode.json` or `opencode.jsonc` is preserved
+byte-for-byte, even with `--force`. The installer instead generates a merge
+snippet at:
+
+```text
+<global-root>/bala-d-prata/opencode.instructions.jsonc
+```
+
+That snippet is not discovered automatically. Copy its `instructions` entries
+into your existing global config to activate the repository instructions. The
+installation report identifies the snippet when manual merging is required.
+
+Both global and project installs may coexist. OpenCode gives project definitions
+precedence over global definitions with the same ID.
 
 #### Environment variables
 
 | Variable | Default | Description |
 |---|---|---|
+| `XDG_CONFIG_HOME` | unset | Absolute base directory for global installation |
+| `HOME` | required when XDG is unset | Fallback base: `$HOME/.config/opencode` |
 | `BALA_D_PRATA_REPO` | GitHub Git URL (fallback: GitLab) | Clone source used in piped mode |
 | `BALA_D_PRATA_REF` | `main` | Branch/tag/commit to install in piped mode |
 
 #### Examples
 
 ```sh
+# global install (default)
+./install.sh
+
+# explicit global install
+./install.sh --global
+
+# project-local install
+./install.sh --project
+
 # copy explicitly (no symlinks)
 ./install.sh --copy
 
@@ -668,11 +712,19 @@ In piped mode, `--link` is unavailable (there is no persistent checkout).
 # remove managed dangling symlinks
 ./install.sh --clean
 
-# uninstall managed artifacts
+# uninstall managed artifacts from the selected scope
 ./install.sh --uninstall
 ```
 
-The installer does not use `sudo` and does not edit `~/.config/opencode/opencode.jsonc`.
+To move an existing project-local installation to global scope:
+
+```sh
+cd /path/to/project
+~/bala-d-prata/install.sh --project --uninstall
+~/bala-d-prata/install.sh --global
+```
+
+The installer does not use `sudo` and never replaces an unmanaged global config.
 
 ## Setup
 
