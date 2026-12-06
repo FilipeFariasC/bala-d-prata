@@ -54,6 +54,35 @@ and changed code; they are not a license to rewrite code that already works.
   structures owned by the inner layer. Never pass raw external payloads,
   serialization models, or platform-specific objects into core layers.
 
+### Separation of concerns
+
+Enforces clean architectural boundaries, single-responsibility module design,
+dependency inversion, and decoupling between domain logic, I/O adapters,
+persistence, and presentation. Use when designing new features, decomposing
+monolithic classes/functions, reviewing pull requests for layer leakage, or
+structuring modules and packages.
+
+- **Relationship to Single Responsibility.** No conflict: SRP is the local rule
+  for what belongs in one class/module/function; separation of concerns is the
+  system-level application of the same idea across layers and concerns. Use SRP
+  to decide whether a unit has one reason to change; use separation of concerns
+  to decide which layer or module owns a concern. If both seem to point in
+  different directions, keep the boundary contract and state the tradeoff.
+- Keep domain logic/policy free of delivery, persistence, and framework details.
+- Put I/O at the outer edges; adapters translate external inputs/outputs into
+  inner formats and back.
+- Prevent layer leakage: no persistence entities in domain or API contracts,
+  no HTTP/Web payloads in domain rules, no business rules hidden in controllers,
+  repositories, or infra adapters.
+- Use cases orchestrate one application task; split by reason to change, not
+  only by technology tier.
+- Co-locate behavior with the concern/data that owns it; avoid scattering one
+  concern across layers.
+- Cross boundaries through contracts/events owned by the inner layer; do not
+  traverse object graphs or reach into another layer's implementation.
+- Apply to new/changed code; do not rewrite untouched code solely for
+  theoretical purity.
+
 ### SOLID
 
 - **Single Responsibility.** Each class/module/function/enum/structure has one
