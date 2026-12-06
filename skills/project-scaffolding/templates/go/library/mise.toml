@@ -1,0 +1,31 @@
+[settings]
+lockfile = true
+
+[tools]
+go = "__VERSION__"
+
+[tasks.setup]
+description = "Download Go module dependencies"
+run = "go mod download"
+
+[tasks.lint]
+description = "Run Go vet"
+run = "go vet ./..."
+deny_net = true
+allow_write = ["."]
+
+[tasks.test]
+description = "Run Go tests"
+run = "go test ./..."
+deny_net = true
+allow_write = ["."]
+
+[tasks.build]
+description = "Build all Go packages"
+run = "go build ./..."
+deny_net = true
+allow_write = ["."]
+
+[tasks.ci]
+description = "Run local verification"
+depends = ["lint", "test", "build"]

@@ -1,0 +1,30 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Tooling and local state
+.mise/
+!mise.lock
+!.mise/locks/
+mise.local.toml
+mise.*.local.toml
+mise.local.lock
+mise.*.local.lock
+
+# Secrets and env
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db

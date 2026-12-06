@@ -1,0 +1,22 @@
+# Java/Maven
+target/
+*.class
+
+# Tooling and local state
+.venv/
+.mise/
+!mise.lock
+!.mise/locks/
+mise.local.toml
+mise.*.local.toml
+mise.local.lock
+mise.*.local.lock
+
+# Secrets and env
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db

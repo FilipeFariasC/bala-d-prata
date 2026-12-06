@@ -1,0 +1,31 @@
+[settings]
+lockfile = true
+
+[tools]
+java = "__VERSION__"
+
+[tasks.setup]
+description = "Resolve Maven dependencies"
+run = "mvn dependency:resolve"
+
+[tasks.lint]
+description = "Run Maven verification checks"
+run = "mvn verify -DskipTests"
+deny_net = true
+allow_write = ["."]
+
+[tasks.test]
+description = "Run Maven tests"
+run = "mvn test"
+deny_net = true
+allow_write = ["."]
+
+[tasks.build]
+description = "Build Maven artifacts"
+run = "mvn package -DskipTests"
+deny_net = true
+allow_write = ["."]
+
+[tasks.ci]
+description = "Run local verification"
+depends = ["lint", "test", "build"]

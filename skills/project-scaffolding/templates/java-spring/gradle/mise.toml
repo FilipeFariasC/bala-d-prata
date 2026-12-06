@@ -1,0 +1,31 @@
+[settings]
+lockfile = true
+
+[tools]
+java = "__VERSION__"
+
+[tasks.setup]
+description = "Resolve Gradle dependencies"
+run = "gradle --no-daemon dependencies"
+
+[tasks.lint]
+description = "Run Gradle checks"
+run = "gradle --no-daemon check"
+deny_net = true
+allow_write = ["."]
+
+[tasks.test]
+description = "Run Gradle tests"
+run = "gradle --no-daemon test"
+deny_net = true
+allow_write = ["."]
+
+[tasks.build]
+description = "Build Gradle artifacts"
+run = "gradle --no-daemon build"
+deny_net = true
+allow_write = ["."]
+
+[tasks.ci]
+description = "Run local verification"
+depends = ["lint", "test", "build"]

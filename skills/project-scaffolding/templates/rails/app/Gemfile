@@ -1,0 +1,6 @@
+source "https://rubygems.org"
+
+ruby "__VERSION__"
+
+# Add confirmed gem versions and groups during implementation.
+gem "rails"

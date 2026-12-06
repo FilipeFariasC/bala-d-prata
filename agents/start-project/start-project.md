@@ -96,15 +96,18 @@ Always apply:
 Load skills on demand; do not load the whole catalog:
 
 - Stack: `web-frontend`, `web-backend`, `web-components`, `pwa`, `java`, `spring`,
-  `gradle`, `node-package-manager`, `golang`, `godot`, `reactive`, `rpc`.
+  `gradle`, `node-package-manager`, `golang`, `godot`, `reactive`, `rpc`,
+  `shell`.
 - Platform: `containers`, `kubernetes`, `infrastructure-as-code`, `aws`,
   `cloudflare`, `gcp`, `digitalocean`, `cloud-security`, `ci-cd-security`,
   `zero-trust-access`, `identity-auth-architect`, `network`, `devsecops`.
 - Cross-cutting: `documentation`, `testing`, `versioning`, `dba`, `git`, `mise`,
-  `agent-vcs-isolation`.
+  `project-scaffolding`, `agent-vcs-isolation`.
 
-There is no dedicated `start-project` skill. Use retained skills as read-only
-context; never let a skill turn planning into implementation.
+Use the `project-scaffolding` skill as the canonical layout, manifest, and
+materialization contract. This agent remains the interactive orchestrator; the
+skill is read-only context until its approved scripts are invoked through the
+Scaffold mode gate.
 
 ## Mode selection
 

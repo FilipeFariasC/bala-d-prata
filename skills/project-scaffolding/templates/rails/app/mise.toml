@@ -1,0 +1,31 @@
+[settings]
+lockfile = true
+
+[tools]
+ruby = "__VERSION__"
+
+[tasks.setup]
+description = "Install Ruby dependencies"
+run = "bundle install"
+
+[tasks.lint]
+description = "Run Ruby static checks"
+run = "bundle exec rubocop"
+deny_net = true
+allow_write = ["."]
+
+[tasks.test]
+description = "Run Rails tests"
+run = "bin/rails test"
+deny_net = true
+allow_write = ["."]
+
+[tasks.build]
+description = "Precompile Rails assets"
+run = "bin/rails assets:precompile"
+deny_net = true
+allow_write = ["."]
+
+[tasks.ci]
+description = "Run local verification"
+depends = ["lint", "test", "build"]

@@ -1,0 +1,15 @@
+[settings]
+lockfile = true
+
+# Add confirmed external tools here; POSIX sh itself needs no managed tool.
+[tools]
+
+[tasks.lint]
+description = "Check POSIX shell syntax"
+run = "sh -n scripts/*.sh"
+deny_net = true
+allow_write = ["."]
+
+[tasks.ci]
+description = "Run local verification"
+depends = ["lint"]

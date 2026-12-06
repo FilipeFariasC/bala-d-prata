@@ -292,6 +292,8 @@ Core behavior (see the canonical file for the full workflow):
   sizing, budget, and security; asks only blocking questions.
 - **Delegation:** bounded analysis through `ama`, `explore`, `spec`, `arch`,
   `sec`, or `privacy`; no write-capable or nested agents.
+- **Canonical scaffolding:** loads `project-scaffolding` for layouts, manifests,
+  defensive scripts, and structural validation.
 - **Scaffold boundary:** after confirmation, may create only new approved
   documentation, metadata, build manifests, and tooling configuration in a
   project-empty current directory or a new child directory.
@@ -321,7 +323,7 @@ agent: start-project
 subagent: false
 ---
 
-Use the `start-project` agent workflow for the following request. Consume the supplied context before asking questions, state the selected mode, default to Plan, and produce an exact scaffold manifest with explicit handoffs. For new projects, use `mise` as the default tooling manager and include `mise.toml` plus lockfile generation only through approved `mise lock`. In Scaffold mode, create only confirmed, new, non-application files in the current project-empty directory or a new child directory, with per-write approval. Never run `mise install`, task execution, or `mise trust`. If the user explicitly requested Git, initialize locally and configure approved GitLab/GitHub remotes through the `git` skill only after a separate approval gate; never overwrite existing remotes. Never implement application code, commit, push, mutate cloud state, or overwrite existing work.
+Use the `start-project` agent workflow for the following request. Load `project-scaffolding` as the canonical layout/manifest/safety contract. Consume the supplied context before asking questions, state the selected mode, default to Plan, and produce an exact scaffold manifest with explicit handoffs. For new projects, use `mise` as the default tooling manager and include `mise.toml` plus lockfile generation only through approved `mise lock`. In Scaffold mode, create only confirmed, new, non-application files in the current project-empty directory or a new child directory, with per-write approval. Never run `mise install`, task execution, or `mise trust`. If the user explicitly requested Git, initialize locally and configure approved GitLab/GitHub remotes through the `git` skill only after a separate approval gate; never overwrite existing remotes. Never implement application code, commit, push, mutate cloud state, or overwrite existing work.
 
 $ARGUMENTS
 ```
@@ -783,6 +785,7 @@ the canonical artifacts:
 | `.opencode/skills/gradle`         | `skills/gradle`                   |
 | `.opencode/skills/mise`           | `skills/mise`                     |
 | `.opencode/skills/node-package-manager` | `skills/node-package-manager` |
+| `.opencode/skills/project-scaffolding` | `skills/project-scaffolding` |
 | `.opencode/skills/devsecops`      | `skills/devsecops`                |
 | `.opencode/skills/containers`     | `skills/containers`               |
 | `.opencode/skills/kubernetes`     | `skills/kubernetes`               |
@@ -931,6 +934,11 @@ largest files):
   workspaces, npm only when already used, reproducible installs, dependency
   governance, monorepo boundaries, security, lifecycle scripts, CI, migration,
   and troubleshooting.
+- The `project-scaffolding` skill provides senior multi-language repository
+  bootstrapping for Java/Spring, Go, Python, POSIX Shell, Ruby/Rails, and
+  Godot/GDScript: clean layouts, exact manifests, defensive POSIX scripts,
+  per-stack templates, reproducible lockfile policy, starter configs, structural
+  validation, and safe restructuring.
 - The `golang` skill provides idiomatic, production-grade Go guidance for
   services, libraries, and CLIs: Effective Go, Go Code Review Comments,
   structured concurrency, explicit error handling, modern standard library

@@ -1,0 +1,8 @@
+[versions]
+# Add reviewed version aliases for shared dependencies.
+
+[libraries]
+# Add type-safe dependency coordinates.
+
+[plugins]
+# Add reviewed plugin coordinates.

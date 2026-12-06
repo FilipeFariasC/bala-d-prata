@@ -1,0 +1,26 @@
+# Ruby/Rails
+/.bundle/
+/log/
+/tmp/
+/public/assets/
+/coverage/
+/vendor/bundle/
+
+# Tooling and local state
+.venv/
+.mise/
+!mise.lock
+!.mise/locks/
+mise.local.toml
+mise.*.local.toml
+
+# Secrets and env
+.env
+.env.*
+!.env.example
+/config/master.key
+/config/credentials/*.key
+
+# OS
+.DS_Store
+Thumbs.db

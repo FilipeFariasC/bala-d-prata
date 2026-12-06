@@ -1,0 +1,21 @@
+# Shell/test artifacts
+*.log
+.tmp/
+coverage/
+
+# Tooling and local state
+.venv/
+.mise/
+!mise.lock
+!.mise/locks/
+mise.local.toml
+mise.*.local.toml
+
+# Secrets and env
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db

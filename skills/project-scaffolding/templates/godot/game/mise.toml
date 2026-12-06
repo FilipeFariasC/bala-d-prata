@@ -1,0 +1,15 @@
+[settings]
+lockfile = true
+
+[tools]
+godot = "__VERSION__"
+
+[tasks.lint]
+description = "Validate the Godot project imports"
+run = "godot --headless --editor --quit"
+deny_net = true
+allow_write = ["."]
+
+[tasks.ci]
+description = "Run local verification"
+depends = ["lint"]

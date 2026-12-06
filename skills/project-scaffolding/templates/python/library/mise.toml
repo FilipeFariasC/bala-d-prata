@@ -1,0 +1,31 @@
+[settings]
+lockfile = true
+
+[tools]
+python = "__VERSION__"
+
+[tasks.setup]
+description = "Sync Python dependencies"
+run = "uv sync --locked"
+
+[tasks.lint]
+description = "Run Ruff checks"
+run = "uv run ruff check ."
+deny_net = true
+allow_write = ["."]
+
+[tasks.test]
+description = "Run pytest"
+run = "uv run pytest"
+deny_net = true
+allow_write = ["."]
+
+[tasks.build]
+description = "Build Python distributions"
+run = "uv build"
+deny_net = true
+allow_write = ["."]
+
+[tasks.ci]
+description = "Run local verification"
+depends = ["lint", "test", "build"]

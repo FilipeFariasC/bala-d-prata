@@ -101,6 +101,8 @@ done
 grep -q '^agent: start-project$' "$start_command" || fail "command must select start-project"
 grep -q '^subagent: false$' "$start_command" || fail "command must stay in current session"
 grep -q 'current project-empty directory' "$start_command" || fail "command must support project-empty current directory"
+grep -q 'project-scaffolding' "$start_command" || fail "command must load project-scaffolding"
+grep -q 'project-scaffolding' "$start_agent" || fail "agent must load project-scaffolding"
 if grep -q '!`' "$start_command"; then
   fail "command must not contain shell interpolation blocks"
 fi
@@ -166,6 +168,8 @@ assert_link "$t/.opencode/skills/mise"
 assert_file "$t/.opencode/skills/mise/SKILL.md"
 assert_link "$t/.opencode/skills/node-package-manager"
 assert_file "$t/.opencode/skills/node-package-manager/SKILL.md"
+assert_link "$t/.opencode/skills/project-scaffolding"
+assert_file "$t/.opencode/skills/project-scaffolding/SKILL.md"
 assert_link "$t/.opencode/agents/start-project.md"
 assert_file "$t/.opencode/agents/start-project.md"
 assert_link "$t/.opencode/commands/start-project.md"
@@ -564,5 +568,9 @@ if command -v jq >/dev/null 2>&1; then
 else
   pass "jq merge tests skipped (jq not installed)"
 fi
+
+# --- project scaffolding scripts ---
+sh "$REPO_DIR/skills/project-scaffolding/scripts/test-scaffold-scripts.sh" >/dev/null || fail "project scaffolding script tests"
+pass "project scaffolding scripts"
 
 printf '\nAll tests passed.\n'

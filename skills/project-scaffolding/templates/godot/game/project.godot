@@ -1,0 +1,9 @@
+[application]
+
+config/name="__PROJECT_TITLE__"
+config/version="0.1.0"
+run/main_scene=""
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
