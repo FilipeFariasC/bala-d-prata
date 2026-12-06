@@ -191,7 +191,7 @@ Core behavior (see the canonical file for the full workflow):
   written, questions, checks run, and checks not run.
 
 The agent composes existing skills (`web-frontend`, `web-components`, `web-backend`,
-`java-spring`, the `devsecops` family, `git`) when applicable; there is no
+`java`, `spring`, the `devsecops` family, `git`) when applicable; there is no
 dedicated `dev` skill to avoid duplication.
 
 The `/dev` command lives in [`commands/dev/dev.md`](commands/dev/dev.md):
@@ -654,7 +654,8 @@ the canonical artifacts:
 | `.opencode/agents/sysadmin.md`    | `agents/sysadmin/sysadmin.md`     |
 | `.opencode/skills/ama`            | `skills/ama`                      |
 | `.opencode/skills/git`        | `skills/git`                  |
-| `.opencode/skills/java-spring`    | `skills/java-spring`              |
+| `.opencode/skills/java`           | `skills/java`                     |
+| `.opencode/skills/spring`         | `skills/spring`                   |
 | `.opencode/skills/devsecops`      | `skills/devsecops`                |
 | `.opencode/skills/containers`     | `skills/containers`               |
 | `.opencode/skills/kubernetes`     | `skills/kubernetes`               |
@@ -772,8 +773,14 @@ largest files):
   setup/cleanup logic, naming and `.gitignore` standards, sequential integration,
   and hygiene/anti-pattern guidance. It complements `agent-orchestration` and
   `git`.
-- The `java-spring` skill provides senior Java/Spring guidance (Java 8 through
-  current LTS, Boot 2.7/3.x/4.x), with version matrices, checklists, and guides.
+- The `java` skill provides vanilla Java engineering (Java 8 through 25 LTS):
+  version-gated language idioms, core JDK patterns, concurrency primitives, and
+  JVM memory/GC/thread diagnostics using standard Java APIs. It complements
+  `spring`, `testing`, and `versioning`.
+- The `spring` skill provides senior Spring Framework 5/6/7 and Spring Boot
+  2/3/4 guidance: beans, Web/REST/reactive, Data/JPA, Security/OAuth2, Cloud,
+  Batch, messaging, testing, and JVM/virtual-thread tuning. It complements
+  `java`, `web-backend`, `testing`, `dba`, and `devsecops`.
 - The `golang` skill provides idiomatic, production-grade Go guidance for
   services, libraries, and CLIs: Effective Go, Go Code Review Comments,
   structured concurrency, explicit error handling, modern standard library
@@ -828,7 +835,7 @@ largest files):
 - The `reactive` skill provides senior reactive programming guidance for
   asynchronous event-driven systems with RxJS and Spring WebFlux/Project
   Reactor: streams, backpressure, concurrency operators, schedulers, resource
-  safety, testing, and refactoring. It complements `java-spring`,
+  safety, testing, and refactoring. It complements `spring`, `java`,
   `web-frontend`, `web-backend`, and `testing`.
 - The `rpc` skill provides guidance for designing, reviewing, and optimizing
   RPC and gRPC services: Protocol Buffers contracts, streaming pipelines,

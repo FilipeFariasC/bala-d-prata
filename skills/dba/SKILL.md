@@ -101,7 +101,7 @@ Guidance: `references/development-mode.md`.
 ## Cross-references
 
 - `web-backend/references/data-access.md` - app data access patterns.
-- `java-spring/references/persistence-checklist.md` - JPA/Hibernate persistence.
+- `spring/references/persistence-checklist.md` - Spring Data/JPA/Hibernate persistence.
 - `infrastructure-as-code`, `cloud-security` - managed DB provisioning, encryption, backups.
 - `testing` - test data isolation, migration/contract tests.
 - `versioning` - schema/API compatibility and deprecation.

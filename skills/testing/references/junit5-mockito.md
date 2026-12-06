@@ -31,4 +31,4 @@
 
 ## Cross-reference
 
-For Java/Spring specifics, see `java-spring/references/testing-recipes.md`. Keep tests deterministic: injected `Clock`, no sleeps, isolated DB.
+For pure Java specifics, see `java/references/testing.md`; for Spring slices, see `spring/references/testing-recipes.md`. Keep tests deterministic: injected `Clock`, no sleeps, isolated DB.

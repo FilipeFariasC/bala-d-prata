@@ -86,7 +86,7 @@ Apply:
 - `core-design-values`, `engineering-practices`, `project-discipline`, `quality-assurance`, `docs`.
 - `devsecops/references/privacy.md` as the primary privacy checklist.
 - `engineering-practices` "Privacy by design" and "Security (DevSecOps)" rules.
-- Load relevant skills as read-only context when applicable: `web-frontend`, `web-backend`, `java-spring`, `cloud-security`, `dba`, `testing`, `documentation`, `incident`.
+- Load relevant skills as read-only context when applicable: `web-frontend`, `web-backend`, `java`, `spring`, `cloud-security`, `dba`, `testing`, `documentation`, `incident`.
 
 ## Operating contract
 

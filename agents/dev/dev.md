@@ -53,7 +53,8 @@ Load applicable skills when the task matches:
 | Custom elements, Shadow DOM, slots, CSS parts, Web Components, design-system components | `web-components` |
 | PWA, service worker, manifest, installability, offline, push, background sync | `pwa` |
 | Express, NestJS, Rails server, HTTP API | `web-backend` |
-| Java, Spring Boot, Maven/Gradle | `java-spring` |
+| Pure Java, JDK, JVM diagnostics, Java 8/11/17/21/25 | `java` |
+| Spring Framework/Boot, Spring Web/Data/Security/Cloud/Batch/messaging | `spring` |
 | Go (Golang), go.mod, services/CLIs/libraries | `golang` |
 | Godot 4.x, GDScript, scenes, game architecture, gameplay/performance | `godot` |
 | RxJS, Reactor, Spring WebFlux, reactive streams, backpressure, schedulers | `reactive` |

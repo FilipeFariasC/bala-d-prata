@@ -56,7 +56,8 @@ pairs='
 .opencode/skills/ama|skills/ama
 .opencode/skills/git|skills/git
 .opencode/skills/agent-vcs-isolation|skills/agent-vcs-isolation
-.opencode/skills/java-spring|skills/java-spring
+.opencode/skills/java|skills/java
+.opencode/skills/spring|skills/spring
 .opencode/skills/devsecops|skills/devsecops
 .opencode/skills/containers|skills/containers
 .opencode/skills/kubernetes|skills/kubernetes

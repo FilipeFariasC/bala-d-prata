@@ -89,7 +89,7 @@ Default to pyramid/trophy shape: many fast tests, fewer integration, minimal E2E
 | Pytest | `references/pytest.md` | Python unit/integration/API tests |
 | API integration/contract | `references/api-contracts.md` | HTTP/API/schema/consumer-provider contracts |
 
-Cross-references: `web-frontend/references/testing-playwright.md`, `web-backend/references/testing.md`, `java-spring/references/testing-recipes.md`, `quality-assurance`, `local-first`.
+Cross-references: `web-frontend/references/testing-playwright.md`, `web-backend/references/testing.md`, `java/references/testing.md`, `spring/references/testing-recipes.md`, `quality-assurance`, `local-first`.
 
 ## Review checklist
 

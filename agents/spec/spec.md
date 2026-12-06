@@ -33,7 +33,7 @@ Always apply:
 - `documentation` skill for technical spec structure when useful (`references/technical-spec.md`).
 - `testing` skill for acceptance criteria and traceability (`references/acceptance-criteria.md`, `references/test-levels.md`).
 
-Load other relevant skills as read-only context when the request touches them (e.g., `web-frontend`, `web-backend`, `java-spring`, `dba`, `devsecops`, `cloud-security`, `versioning`, `incident`).
+Load other relevant skills as read-only context when the request touches them (e.g., `web-frontend`, `web-backend`, `java`, `spring`, `dba`, `devsecops`, `cloud-security`, `versioning`, `incident`).
 
 ## When to use
 
