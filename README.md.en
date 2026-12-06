@@ -664,20 +664,31 @@ unavailable (there is no persistent checkout).
 When the selected global root has no `opencode.jsonc`, the installer generates
 one with absolute paths to the installed instruction files.
 
-An existing unmanaged global `opencode.json` or `opencode.jsonc` is preserved
-byte-for-byte, even with `--force`. The installer instead generates a merge
-snippet at:
+For an existing unmanaged global `opencode.json` or `opencode.jsonc`:
+
+- If `jq` is available and can safely parse the file, the installer creates a
+  backup and appends only missing instruction entries. Existing entries keep
+  their order, unrelated settings are preserved, and repeated installs are
+  idempotent. jq rewrites JSON formatting.
+- Otherwise, the file is preserved byte-for-byte and a merge snippet is
+  generated at:
 
 ```text
 <global-root>/bala-d-prata/opencode.instructions.jsonc
 ```
 
-That snippet is not discovered automatically. Copy its `instructions` entries
-into your existing global config to activate the repository instructions. The
-installation report identifies the snippet when manual merging is required.
+The fallback applies when jq is unavailable, the file uses comments or trailing
+commas, the root is not an object, `instructions` is not an array, the config is
+a symlink, or both global config files exist.
 
-Both global and project installs may coexist. OpenCode gives project definitions
-precedence over global definitions with the same ID.
+The snippet is not discovered automatically. Copy its `instructions` entries
+into your existing global config. The installation report identifies whether
+entries were merged, were already present, or require manual merging. jq is
+never installed automatically.
+
+Uninstall preserves an auto-merged config and its entries; backups remain for
+manual restoration. Both global and project installs may coexist. OpenCode gives
+project definitions precedence over global definitions with the same ID.
 
 #### Environment variables
 
@@ -685,6 +696,7 @@ precedence over global definitions with the same ID.
 |---|---|---|
 | `XDG_CONFIG_HOME` | unset | Absolute base directory for global installation |
 | `HOME` | required when XDG is unset | Fallback base: `$HOME/.config/opencode` |
+| `BALA_D_PRATA_JQ` | `jq` | jq executable used for optional global config merging |
 | `BALA_D_PRATA_REPO` | GitHub Git URL (fallback: GitLab) | Clone source used in piped mode |
 | `BALA_D_PRATA_REF` | `main` | Branch/tag/commit to install in piped mode |
 
@@ -724,7 +736,7 @@ cd /path/to/project
 ~/bala-d-prata/install.sh --global
 ```
 
-The installer does not use `sudo` and never replaces an unmanaged global config.
+The installer does not use `sudo` and never wholesale-replaces an unmanaged global config; jq may update only its instruction entries after creating a backup.
 
 ## Setup
 

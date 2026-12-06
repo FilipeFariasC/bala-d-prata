@@ -382,7 +382,7 @@ pass "invalid scope arguments"
 # --- existing global config is preserved with a merge snippet ---
 t="$tmp_root/global-existing-config"
 mkdir -p "$t/home" "$t/xdg/opencode" "$t/project"
-printf '{\n  "$schema": "https://opencode.ai/config.json",\n  "model": "user/model"\n}\n' > "$t/xdg/opencode/opencode.jsonc"
+printf '{\n  // user settings\n  "$schema": "https://opencode.ai/config.json",\n  "model": "user/model",\n}\n' > "$t/xdg/opencode/opencode.jsonc"
 cp "$t/xdg/opencode/opencode.jsonc" "$t/expected.jsonc"
 g="$t/xdg/opencode"
 (cd "$t/project" && HOME="$t/home" XDG_CONFIG_HOME="$t/xdg" BALA_D_PRATA_REPO="$REPO_DIR" sh "$INSTALL_SH" >"$t/first.out")
@@ -398,7 +398,7 @@ pass "existing global config preserved"
 # --- legacy global config is preserved and removed snippet is managed ---
 t="$tmp_root/global-legacy-config"
 mkdir -p "$t/home" "$t/xdg/opencode" "$t/project"
-printf '{"model":"legacy"}\n' > "$t/xdg/opencode/opencode.json"
+printf '{\n  // legacy settings\n  "model": "legacy"\n}\n' > "$t/xdg/opencode/opencode.json"
 g="$t/xdg/opencode"
 (cd "$t/project" && HOME="$t/home" XDG_CONFIG_HOME="$t/xdg" BALA_D_PRATA_REPO="$REPO_DIR" sh "$INSTALL_SH" >/dev/null)
 cmp "$t/xdg/opencode/opencode.json" "$g/opencode.json" || fail "legacy global config was modified"
@@ -431,5 +431,111 @@ assert_link "$p/agents/ama.md"
 (cd "$t/project" && HOME="$t/home" XDG_CONFIG_HOME="$t/xdg" sh "$INSTALL_SH" --project --uninstall >/dev/null)
 assert_not_exists "$p/agents/ama.md"
 pass "scope isolation"
+
+# --- jq merges an existing global JSON config ---
+if command -v jq >/dev/null 2>&1; then
+  t="$tmp_root/jq-merge"
+  mkdir -p "$t/home" "$t/xdg/opencode" "$t/project"
+  printf '{\n  "$schema": "https://opencode.ai/config.json",\n  "model": "user/model",\n  "instructions": ["/keep.md"]\n}\n' > "$t/xdg/opencode/opencode.jsonc"
+  g="$t/xdg/opencode"
+  (cd "$t/project" && HOME="$t/home" XDG_CONFIG_HOME="$t/xdg" BALA_D_PRATA_REPO="$REPO_DIR" sh "$INSTALL_SH" >"$t/first.out")
+  jq -e --arg canonical "$g/bala-d-prata/instructions/core-design-values/AGENTS.md" '
+    .model == "user/model"
+    and .instructions[0] == "/keep.md"
+    and (.instructions | index($canonical)) != null
+  ' "$g/opencode.jsonc" >/dev/null || fail "jq merge lost settings or instruction order"
+  assert_not_exists "$g/bala-d-prata/opencode.instructions.jsonc"
+  backup_count=$(find "$g/.bala-d-prata-backups" -type f 2>/dev/null | wc -l | tr -d ' ')
+  [ "$backup_count" -ge 1 ] || fail "jq merge did not create a backup"
+  (cd "$t/project" && HOME="$t/home" XDG_CONFIG_HOME="$t/xdg" BALA_D_PRATA_REPO="$REPO_DIR" sh "$INSTALL_SH" >"$t/second.out")
+  grep -q 'instruction entries already present' "$t/second.out" || fail "jq merge is not idempotent"
+  second_count=$(find "$g/.bala-d-prata-backups" -type f 2>/dev/null | wc -l | tr -d ' ')
+  [ "$second_count" -eq "$backup_count" ] || fail "idempotent merge created another backup"
+  (cd "$t/project" && HOME="$t/home" XDG_CONFIG_HOME="$t/xdg" sh "$INSTALL_SH" --global --uninstall >/dev/null)
+  assert_file "$g/opencode.jsonc"
+  grep -q '/keep.md' "$g/opencode.jsonc" || fail "uninstall removed merged user instruction"
+  pass "jq auto merge"
+
+  t="$tmp_root/jq-merge-missing-instructions"
+  mkdir -p "$t/home" "$t/xdg/opencode" "$t/project"
+  printf '{"model":"user/model"}\n' > "$t/xdg/opencode/opencode.jsonc"
+  g="$t/xdg/opencode"
+  (cd "$t/project" && HOME="$t/home" XDG_CONFIG_HOME="$t/xdg" BALA_D_PRATA_REPO="$REPO_DIR" sh "$INSTALL_SH" >/dev/null)
+  jq -e '.model == "user/model" and ((.instructions // []) | length) == 7' "$g/opencode.jsonc" >/dev/null || fail "jq merge did not add missing instructions"
+  pass "jq adds missing instructions array"
+
+  # --- unsafe jq targets fall back to a snippet ---
+  t="$tmp_root/jq-fallback-shape"
+  mkdir -p "$t/home" "$t/xdg/opencode" "$t/project"
+  printf '[]\n' > "$t/xdg/opencode/opencode.jsonc"
+  cp "$t/xdg/opencode/opencode.jsonc" "$t/expected.jsonc"
+  g="$t/xdg/opencode"
+  (cd "$t/project" && HOME="$t/home" XDG_CONFIG_HOME="$t/xdg" BALA_D_PRATA_REPO="$REPO_DIR" sh "$INSTALL_SH" >/dev/null)
+  cmp "$t/expected.jsonc" "$g/opencode.jsonc" || fail "non-object config was modified"
+  assert_file "$g/bala-d-prata/opencode.instructions.jsonc"
+  pass "jq fallback for invalid config shape"
+
+  t="$tmp_root/jq-fallback-array"
+  mkdir -p "$t/home" "$t/xdg/opencode" "$t/project"
+  printf '{"instructions":"not-an-array"}\n' > "$t/xdg/opencode/opencode.jsonc"
+  cp "$t/xdg/opencode/opencode.jsonc" "$t/expected.jsonc"
+  g="$t/xdg/opencode"
+  (cd "$t/project" && HOME="$t/home" XDG_CONFIG_HOME="$t/xdg" BALA_D_PRATA_REPO="$REPO_DIR" sh "$INSTALL_SH" >/dev/null)
+  cmp "$t/expected.jsonc" "$g/opencode.jsonc" || fail "non-array instructions were modified"
+  assert_file "$g/bala-d-prata/opencode.instructions.jsonc"
+  pass "jq fallback for non-array instructions"
+
+  t="$tmp_root/jq-fallback-symlink"
+  mkdir -p "$t/home" "$t/xdg/opencode" "$t/project"
+  printf '{"model":"linked"}\n' > "$t/user.jsonc"
+  cp "$t/user.jsonc" "$t/expected.jsonc"
+  ln -s "$t/user.jsonc" "$t/xdg/opencode/opencode.jsonc"
+  g="$t/xdg/opencode"
+  (cd "$t/project" && HOME="$t/home" XDG_CONFIG_HOME="$t/xdg" BALA_D_PRATA_REPO="$REPO_DIR" sh "$INSTALL_SH" >/dev/null)
+  assert_link "$g/opencode.jsonc"
+  cmp "$t/expected.jsonc" "$t/user.jsonc" || fail "symlinked config target was modified"
+  assert_file "$g/bala-d-prata/opencode.instructions.jsonc"
+  pass "jq fallback for symlinked config"
+
+  t="$tmp_root/jq-fallback-ambiguous"
+  mkdir -p "$t/home" "$t/xdg/opencode" "$t/project"
+  printf '{"model":"jsonc"}\n' > "$t/xdg/opencode/opencode.jsonc"
+  printf '{"model":"json"}\n' > "$t/xdg/opencode/opencode.json"
+  cp "$t/xdg/opencode/opencode.jsonc" "$t/expected.jsonc"
+  cp "$t/xdg/opencode/opencode.json" "$t/expected.json"
+  g="$t/xdg/opencode"
+  (cd "$t/project" && HOME="$t/home" XDG_CONFIG_HOME="$t/xdg" BALA_D_PRATA_REPO="$REPO_DIR" sh "$INSTALL_SH" >/dev/null)
+  cmp "$t/expected.jsonc" "$g/opencode.jsonc" || fail "ambiguous jsonc config was modified"
+  cmp "$t/expected.json" "$g/opencode.json" || fail "ambiguous json config was modified"
+  assert_file "$g/bala-d-prata/opencode.instructions.jsonc"
+  pass "jq fallback for ambiguous configs"
+
+  # --- jq unavailable keeps the snippet path ---
+  t="$tmp_root/jq-unavailable"
+  mkdir -p "$t/home" "$t/xdg/opencode" "$t/project"
+  printf '{"model":"user/model"}\n' > "$t/xdg/opencode/opencode.jsonc"
+  cp "$t/xdg/opencode/opencode.jsonc" "$t/expected.jsonc"
+  g="$t/xdg/opencode"
+  (cd "$t/project" && HOME="$t/home" XDG_CONFIG_HOME="$t/xdg" BALA_D_PRATA_JQ=/nonexistent/jq BALA_D_PRATA_REPO="$REPO_DIR" sh "$INSTALL_SH" >/dev/null)
+  cmp "$t/expected.jsonc" "$g/opencode.jsonc" || fail "config changed when jq was unavailable"
+  assert_file "$g/bala-d-prata/opencode.instructions.jsonc"
+  pass "jq unavailable fallback"
+
+  # --- a successful merge removes an obsolete snippet ---
+  t="$tmp_root/jq-snippet-upgrade"
+  mkdir -p "$t/home" "$t/xdg/opencode" "$t/project"
+  printf '{"model":"user/model"}\n' > "$t/xdg/opencode/opencode.jsonc"
+  g="$t/xdg/opencode"
+  (cd "$t/project" && HOME="$t/home" XDG_CONFIG_HOME="$t/xdg" BALA_D_PRATA_JQ=/nonexistent/jq BALA_D_PRATA_REPO="$REPO_DIR" sh "$INSTALL_SH" >/dev/null)
+  assert_file "$g/bala-d-prata/opencode.instructions.jsonc"
+  (cd "$t/project" && HOME="$t/home" XDG_CONFIG_HOME="$t/xdg" BALA_D_PRATA_REPO="$REPO_DIR" sh "$INSTALL_SH" >/dev/null)
+  jq -e --arg canonical "$g/bala-d-prata/instructions/core-design-values/AGENTS.md" '
+    (.instructions | index($canonical)) != null
+  ' "$g/opencode.jsonc" >/dev/null || fail "snippet upgrade did not merge entries"
+  assert_not_exists "$g/bala-d-prata/opencode.instructions.jsonc"
+  pass "snippet replaced by jq merge"
+else
+  pass "jq merge tests skipped (jq not installed)"
+fi
 
 printf '\nAll tests passed.\n'

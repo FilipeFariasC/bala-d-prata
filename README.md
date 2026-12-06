@@ -675,20 +675,32 @@ está disponível (não há checkout persistente).
 Quando a raiz global selecionada não tem `opencode.jsonc`, o instalador gera um
 com caminhos absolutos para os arquivos de instrução instalados.
 
-Um `opencode.json` ou `opencode.jsonc` global existente e não gerenciado é
-preservado byte a byte, mesmo com `--force`. O instalador gera um snippet de
-mesclagem em:
+Para um `opencode.json` ou `opencode.jsonc` global existente e não gerenciado:
+
+- Se `jq` estiver disponível e puder analisar o arquivo com segurança, o
+  instalador cria um backup e acrescenta apenas as entradas de instrução
+  ausentes. As entradas existentes mantêm a ordem, outras configurações são
+  preservadas e reinstalações são idempotentes. O jq normaliza a formatação JSON.
+- Caso contrário, o arquivo é preservado byte a byte e um snippet de mesclagem
+  é gerado em:
 
 ```text
 <global-root>/bala-d-prata/opencode.instructions.jsonc
 ```
 
-Esse snippet não é descoberto automaticamente. Copie as entradas `instructions`
-para sua configuração global existente para ativar as instruções do repositório.
-O relatório da instalação indica o snippet quando a mesclagem manual é necessária.
+O fallback ocorre quando jq não está disponível, o arquivo usa comentários ou
+vírgulas finais, a raiz não é objeto, `instructions` não é array, a config é
+symlink ou ambos os arquivos globais existem.
 
-Instalações global e de projeto podem coexistir. O OpenCode dá precedência às
-definições de projeto sobre definições globais com o mesmo ID.
+O snippet não é descoberto automaticamente. Copie as entradas `instructions`
+para sua configuração global existente. O relatório indica se as entradas foram
+mescladas, já estavam presentes ou exigem mesclagem manual. O jq nunca é
+instalado automaticamente.
+
+A desinstalação preserva uma config mesclada automaticamente e suas entradas;
+backups permanecem para restauração manual. Instalações global e de projeto
+podem coexistir. O OpenCode dá precedência às definições de projeto sobre
+definições globais com o mesmo ID.
 
 #### Variáveis de ambiente
 
@@ -696,6 +708,7 @@ definições de projeto sobre definições globais com o mesmo ID.
 |---|---|---|
 | `XDG_CONFIG_HOME` | não definido | Base absoluta para instalação global |
 | `HOME` | obrigatório sem XDG | Base alternativa: `$HOME/.config/opencode` |
+| `BALA_D_PRATA_JQ` | `jq` | Executável jq usado na mesclagem opcional da config global |
 | `BALA_D_PRATA_REPO` | URL Git do GitHub (fallback: GitLab) | Origem do clone no modo pipe |
 | `BALA_D_PRATA_REF` | `main` | Branch/tag/commit a instalar no modo pipe |
 
@@ -735,8 +748,9 @@ cd /caminho/do/projeto
 ~/bala-d-prata/install.sh --global
 ```
 
-O instalador não usa `sudo` e nunca substitui uma configuração global não
-gerenciada.
+O instalador não usa `sudo` e nunca substitui integralmente uma configuração
+global não gerenciada; o jq pode atualizar apenas suas entradas de instrução
+após criar backup.
 
 ## Setup
 
