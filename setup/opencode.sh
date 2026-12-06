@@ -58,6 +58,7 @@ pairs='
 .opencode/skills/agent-vcs-isolation|skills/agent-vcs-isolation
 .opencode/skills/java|skills/java
 .opencode/skills/spring|skills/spring
+.opencode/skills/gradle|skills/gradle
 .opencode/skills/devsecops|skills/devsecops
 .opencode/skills/containers|skills/containers
 .opencode/skills/kubernetes|skills/kubernetes

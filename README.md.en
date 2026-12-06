@@ -656,6 +656,7 @@ the canonical artifacts:
 | `.opencode/skills/git`        | `skills/git`                  |
 | `.opencode/skills/java`           | `skills/java`                     |
 | `.opencode/skills/spring`         | `skills/spring`                   |
+| `.opencode/skills/gradle`         | `skills/gradle`                   |
 | `.opencode/skills/devsecops`      | `skills/devsecops`                |
 | `.opencode/skills/containers`     | `skills/containers`               |
 | `.opencode/skills/kubernetes`     | `skills/kubernetes`               |
@@ -781,6 +782,10 @@ largest files):
   2/3/4 guidance: beans, Web/REST/reactive, Data/JPA, Security/OAuth2, Cloud,
   Batch, messaging, testing, and JVM/virtual-thread tuning. It complements
   `java`, `web-backend`, `testing`, `dba`, and `devsecops`.
+- The `gradle` skill provides Gradle 8.x/9.x build engineering: Kotlin DSL,
+  Version Catalogs, convention plugins/build-logic, Java toolchains, dependency
+  governance, multi-project builds, custom tasks, Configuration Cache, and CI
+  performance. It complements `java`, `spring`, `testing`, and `ci-cd-security`.
 - The `golang` skill provides idiomatic, production-grade Go guidance for
   services, libraries, and CLIs: Effective Go, Go Code Review Comments,
   structured concurrency, explicit error handling, modern standard library

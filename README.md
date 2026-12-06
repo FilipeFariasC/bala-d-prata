@@ -667,6 +667,7 @@ para os artefatos canônicos:
 | `.opencode/skills/git`        | `skills/git`                  |
 | `.opencode/skills/java`           | `skills/java`                     |
 | `.opencode/skills/spring`         | `skills/spring`                   |
+| `.opencode/skills/gradle`         | `skills/gradle`                   |
 | `.opencode/skills/devsecops`      | `skills/devsecops`                |
 | `.opencode/skills/containers`     | `skills/containers`               |
 | `.opencode/skills/kubernetes`     | `skills/kubernetes`               |
@@ -791,6 +792,10 @@ skills e maiores arquivos):
   Spring Boot 2/3/4: beans, Web/REST/reativo, Data/JPA, Security/OAuth2, Cloud,
   Batch, messaging, testes e tuning de JVM/virtual threads. Complementa `java`,
   `web-backend`, `testing`, `dba` e `devsecops`.
+- A skill `gradle` fornece engenharia de build Gradle 8.x/9.x: Kotlin DSL,
+  Version Catalogs, convention plugins/build-logic, Java toolchains, governança
+  de dependências, multi-projetos, custom tasks, Configuration Cache e
+  performance em CI. Complementa `java`, `spring`, `testing` e `ci-cd-security`.
 - A skill `golang` orienta código Go idiomático e production-grade (serviços,
   bibliotecas e CLIs): Effective Go, Go Code Review Comments, concorrência
   estruturada, tratamento explícito de erros, stdlib moderna e dependências
