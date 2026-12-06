@@ -60,6 +60,7 @@ pairs='
 .opencode/skills/java|skills/java
 .opencode/skills/spring|skills/spring
 .opencode/skills/gradle|skills/gradle
+.opencode/skills/mise|skills/mise
 .opencode/skills/node-package-manager|skills/node-package-manager
 .opencode/skills/devsecops|skills/devsecops
 .opencode/skills/containers|skills/containers

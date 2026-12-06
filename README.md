@@ -281,10 +281,10 @@ física ocorre somente após confirmação explícita desse manifesto.
 ```markdown
 ---
 name: start-project
-description: "Senior project initiation agent for greenfield and existing workspaces. Turns available request context into an adaptive plan and exact scaffold manifest; with explicit approval, creates only approved non-application scaffold files in a project-empty current directory or a new child directory. Delegates bounded read-only analysis and, only after approval, can initialize local Git and configure approved GitLab/GitHub remotes using the git skill. Never implements application code, commits, pushes, or remote repository changes."
+description: "Senior project initiation agent for greenfield and existing workspaces. Turns available request context into an adaptive plan and exact scaffold manifest; mise is the default tooling manager for new projects. With explicit approval, creates only approved non-application scaffold files in a project-empty current directory or a new child directory, including mise.toml and lockfile generation. Delegates bounded read-only analysis and, only after approval, can initialize local Git and configure approved GitLab/GitHub remotes using the git skill. Never implements application code, installs tools/tasks, trusts project config, commits, pushes, or changes remote repositories."
 mode: primary
 permissions:
-  # edit pede aprovação; shell permite inspeção Git read-only e setup Git aprovado; segredos negados; apenas delegados read-only
+  # edit pede aprovação; shell permite inspeção Git read-only plus approval-gated Git/mise lock setup; segredos negados; apenas delegados read-only
 ---
 ```
 
@@ -298,15 +298,18 @@ Comportamento principal (veja o arquivo canônico para o fluxo completo):
 - **Fronteira do scaffold:** após confirmação, pode criar apenas documentação,
   metadados, manifests de build e configuração de ferramentas aprovados e novos
   no diretório atual project-empty ou em um novo diretório filho.
+- **Mise padrão:** para novos projetos, cria `mise.toml`; gera `mise.lock` apenas
+  com `mise lock` aprovado; nunca executa `mise install`, tasks ou `mise trust`.
 - **Nunca cria:** código-fonte ou stubs de aplicação, testes behaviorais,
-  migrations, CI/IaC/deploy, segredos, lockfiles ou saída gerada.
+  migrations, CI/IaC/deploy, segredos, lockfiles fabricados ou saída gerada de
+  aplicação.
 - **Fluxo Git:** após aprovação separada, inicializa Git localmente e usa os
   scripts da skill `git` para configurar remotes GitLab/GitHub confirmados.
   Remotes existentes são preservados; não há commits, pushes ou criação de
   repositórios remotos.
 - **Comandos restritos:** shell negado, exceto inspeção Git read-only,
-  `git init` aprovado e scripts aprovados da skill `git`. Não há generators,
-  instalação de dependências, mutações cloud ou builds locais.
+  `git init` aprovado, scripts aprovados da skill `git` e `mise lock` aprovado.
+  Não há generators, instalação de dependências, mutações cloud ou builds locais.
 - **Handoff:** implementação de aplicação para `dev`, infra/CI para `sysadmin`,
   banco para `dba` e revisão independente para `sec`/`privacy`.
 
@@ -315,12 +318,12 @@ O comando `/start-project` fica em
 
 ```markdown
 ---
-description: "Senior project initiation — scaffold approved non-application files in a project-empty folder, with optional approved local Git init and GitLab/GitHub remote setup"
+description: "Senior project initiation — scaffold approved non-application files in a project-empty folder with default mise tooling, and optional approved local Git init/remotes"
 agent: start-project
 subagent: false
 ---
 
-Use the `start-project` agent workflow for the following request. Consume the supplied context before asking questions, state the selected mode, default to Plan, and produce an exact scaffold manifest with explicit handoffs. In Scaffold mode, create only confirmed, new, non-application files in the current project-empty directory or a new child directory, with per-write approval. If the user explicitly requested Git, initialize locally and configure approved GitLab/GitHub remotes through the `git` skill only after a separate approval gate; never overwrite existing remotes. Never implement application code, commit, push, mutate cloud state, or overwrite existing work.
+Use the `start-project` agent workflow for the following request. Consume the supplied context before asking questions, state the selected mode, default to Plan, and produce an exact scaffold manifest with explicit handoffs. For new projects, use `mise` as the default tooling manager and include `mise.toml` plus lockfile generation only through approved `mise lock`. In Scaffold mode, create only confirmed, new, non-application files in the current project-empty directory or a new child directory, with per-write approval. Never run `mise install`, task execution, or `mise trust`. If the user explicitly requested Git, initialize locally and configure approved GitLab/GitHub remotes through the `git` skill only after a separate approval gate; never overwrite existing remotes. Never implement application code, commit, push, mutate cloud state, or overwrite existing work.
 
 $ARGUMENTS
 ```
@@ -791,6 +794,7 @@ para os artefatos canônicos:
 | `.opencode/skills/java`           | `skills/java`                     |
 | `.opencode/skills/spring`         | `skills/spring`                   |
 | `.opencode/skills/gradle`         | `skills/gradle`                   |
+| `.opencode/skills/mise`           | `skills/mise`                     |
 | `.opencode/skills/node-package-manager` | `skills/node-package-manager` |
 | `.opencode/skills/devsecops`      | `skills/devsecops`                |
 | `.opencode/skills/containers`     | `skills/containers`               |
@@ -859,11 +863,13 @@ skills e maiores arquivos):
   de requisitos com AC testáveis, perguntas em aberto e fatiamento sugerido.
 - `/start-project <pedido>` executa a iniciação interativa de projetos: consome o
   contexto fornecido, adapta-se a VCS/stack/arquitetura/local-cloud/infraestrutura/
-  sizing/orçamento e usa Plan como padrão com um manifesto exato de scaffold. Com
-  confirmação explícita, cria apenas arquivos novos que não sejam de aplicação no
-  diretório atual project-empty ou em um novo diretório filho. Pode inicializar
-  Git localmente e configurar remotes GitLab/GitHub confirmados pela skill `git`
-  após aprovação separada, sem commits ou pushes. Implementação permanece com `/dev`.
+  sizing/orçamento e usa Plan como padrão com um manifesto exato de scaffold. Novos
+  projetos usam mise por padrão. Com confirmação explícita, cria apenas arquivos
+  novos que não sejam de aplicação no diretório atual project-empty ou em um novo
+  diretório filho, e gera `mise.lock` somente via `mise lock` aprovado. Pode
+  inicializar Git localmente e configurar remotes GitLab/GitHub confirmados pela
+  skill `git` após aprovação separada, sem commits ou pushes. Implementação
+  permanece com `/dev`.
 - `/dev <pedido>` executa o agente de desenvolvimento sênior: avalia risco,
   carrega skills aplicáveis, implementa, verifica e reporta evidências.
 - `/arch <pedido>` executa o agente arquiteto de software somente leitura:
@@ -928,6 +934,10 @@ skills e maiores arquivos):
   Version Catalogs, convention plugins/build-logic, Java toolchains, governança
   de dependências, multi-projetos, custom tasks, Configuration Cache e
   performance em CI. Complementa `java`, `spring`, `testing` e `ci-cd-security`.
+- A skill `mise` fornece design sênior de projetos com mise-en-place:
+  `mise.toml` compartilhado para toolchains/ambientes/tasks, versões de
+  ferramentas com lock, configuração de monorepo, grafos de CI local, política
+  de trust/safe mode, secrets, sandboxing, CI parity, migração e troubleshooting.
 - A skill `node-package-manager` fornece orientação sênior para pnpm/Yarn/npm:
   detecção do gerenciador, pnpm para projetos pequenos, Yarn para workspaces
   maiores, npm apenas quando já utilizado, instalações reproduzíveis, governança
