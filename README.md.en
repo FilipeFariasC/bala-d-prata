@@ -785,6 +785,7 @@ the canonical artifacts:
 | `.opencode/skills/gradle`         | `skills/gradle`                   |
 | `.opencode/skills/mise`           | `skills/mise`                     |
 | `.opencode/skills/node-package-manager` | `skills/node-package-manager` |
+| `.opencode/skills/openrpc`      | `skills/openrpc`                  |
 | `.opencode/skills/project-scaffolding` | `skills/project-scaffolding` |
 | `.opencode/skills/devsecops`      | `skills/devsecops`                |
 | `.opencode/skills/containers`     | `skills/containers`               |
@@ -1000,6 +1001,11 @@ largest files):
   deadline propagation, resilience policies, and observability/security
   standards. It complements `web-backend`, `reactive`, `testing`, and
   `devsecops`.
+- The `openrpc` skill architects and validates production-grade RPC contracts
+  across OpenRPC/JSON-RPC 2.0, gRPC, ConnectRPC, tRPC, and Cap'n Proto
+  (Cloudflare Workers RPC): schemas, error models, protocol selection/bridging,
+  backward compatibility, typed client/server generation, and offline structural
+  validation.
 - The `network` skill provides guidance for analyzing, designing, implementing,
   and reviewing cloud and on-premises networks: VPC/VNet topologies, routing
   (BGP/OSPF), segmentation, firewalls, DNS, load balancing, Nginx design

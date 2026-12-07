@@ -97,6 +97,7 @@ Load skills on demand; do not load the whole catalog:
 
 - Stack: `web-frontend`, `web-backend`, `web-components`, `pwa`, `java`, `spring`,
   `gradle`, `node-package-manager`, `golang`, `godot`, `reactive`, `rpc`,
+  `openrpc`,
   `shell`.
 - Platform: `containers`, `kubernetes`, `infrastructure-as-code`, `aws`,
   `cloudflare`, `gcp`, `digitalocean`, `cloud-security`, `ci-cd-security`,

@@ -168,6 +168,8 @@ assert_link "$t/.opencode/skills/mise"
 assert_file "$t/.opencode/skills/mise/SKILL.md"
 assert_link "$t/.opencode/skills/node-package-manager"
 assert_file "$t/.opencode/skills/node-package-manager/SKILL.md"
+assert_link "$t/.opencode/skills/openrpc"
+assert_file "$t/.opencode/skills/openrpc/SKILL.md"
 assert_link "$t/.opencode/skills/project-scaffolding"
 assert_file "$t/.opencode/skills/project-scaffolding/SKILL.md"
 assert_link "$t/.opencode/agents/start-project.md"
@@ -572,5 +574,9 @@ fi
 # --- project scaffolding scripts ---
 sh "$REPO_DIR/skills/project-scaffolding/scripts/test-scaffold-scripts.sh" >/dev/null || fail "project scaffolding script tests"
 pass "project scaffolding scripts"
+
+# --- openrpc scripts ---
+sh "$REPO_DIR/skills/openrpc/scripts/test-openrpc-scripts.sh" >/dev/null || fail "openrpc script tests"
+pass "openrpc scripts"
 
 printf '\nAll tests passed.\n'

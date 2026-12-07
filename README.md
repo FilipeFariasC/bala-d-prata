@@ -798,6 +798,7 @@ para os artefatos canônicos:
 | `.opencode/skills/gradle`         | `skills/gradle`                   |
 | `.opencode/skills/mise`           | `skills/mise`                     |
 | `.opencode/skills/node-package-manager` | `skills/node-package-manager` |
+| `.opencode/skills/openrpc`      | `skills/openrpc`                  |
 | `.opencode/skills/project-scaffolding` | `skills/project-scaffolding` |
 | `.opencode/skills/devsecops`      | `skills/devsecops`                |
 | `.opencode/skills/containers`     | `skills/containers`               |
@@ -1012,6 +1013,10 @@ skills e maiores arquivos):
   contratos Protocol Buffers, pipelines de streaming, propagação de deadlines,
   políticas de resiliência e padrões de observabilidade/segurança. Complementa
   `web-backend`, `reactive`, `testing` e `devsecops`.
+- A skill `openrpc` arquiteta e valida contratos RPC production-grade em
+  OpenRPC/JSON-RPC 2.0, gRPC, ConnectRPC, tRPC e Cap'n Proto (Cloudflare Workers
+  RPC): schemas, modelos de erro, seleção/bridging de protocolos, compatibilidade
+  retroativa, geração tipada de clients/servers e validação estrutural offline.
 - A skill `network` orienta análise, design, implementação e revisão de redes
   cloud e on-premises: topologias VPC/VNet, roteamento (BGP/OSPF), segmentação,
   firewalls, DNS, load balancing, design de Nginx (reverse proxy/TLS/cache/rate

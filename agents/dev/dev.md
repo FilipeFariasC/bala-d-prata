@@ -63,6 +63,7 @@ Load applicable skills when the task matches:
 | Godot 4.x, GDScript, scenes, game architecture, gameplay/performance | `godot` |
 | RxJS, Reactor, Spring WebFlux, reactive streams, backpressure, schedulers | `reactive` |
 | gRPC, Protobuf, RPC services, streaming RPC, deadlines/cancellation | `rpc` |
+| OpenRPC/JSON-RPC contracts, ConnectRPC, tRPC, Cap'n Proto, Cloudflare Workers RPC, typed client/server generation | `openrpc` |
 | VPC/VNet, routing/BGP/OSPF, segmentation, firewalls, DNS, load balancing, nginx/reverse proxy, hybrid connectivity, network IaC | `network` |
 | Docker, Podman, Compose, Swarm | `containers` |
 | Kubernetes, Helm, GitOps, admission | `kubernetes` |
