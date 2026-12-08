@@ -9,7 +9,7 @@
 # Piped mode (curl ... | sh): clones to a temp dir, copies files, then cleans up.
 #
 # Usage:
-#   sh install.sh [--global|--project] [--copy|--link] [--no-instructions] [--force] [--uninstall|--clean] [--help]
+#   sh install.sh [--global|--project] [--copy|--link] [--no-instructions] [--with-orca] [--force] [--uninstall|--clean] [--help]
 #   curl -fsSL https://ai.filipefariasc.dev/install | "$SHELL"
 #   curl -fsSL https://ai.filipefariasc.dev/install | sh -s -- --project
 
@@ -49,6 +49,7 @@ Options:
   --copy             Copy files instead of creating symlinks
   --link             Create symlinks (default; requires a persistent checkout)
   --no-instructions  Skip instructions and generated opencode.jsonc
+  --with-orca        Install the documented Orca skills with the Orca CLI
   --force            Back up conflicting paths and replace them
   --uninstall        Remove only manifest-owned artifacts from the selected scope
   --clean            Remove only dangling manifest-owned symlinks
@@ -60,11 +61,23 @@ Environment:
   BALA_D_PRATA_JQ    jq executable used for config merge (default: jq)
   BALA_D_PRATA_REPO  Git clone URL (default: GitHub; GitLab fallback)
   BALA_D_PRATA_REF   Git branch/tag/commit to install (default: main)
+  ORCA_CLI_COMMAND   Orca CLI executable for --with-orca
+                     (default: orca-ide on Linux, orca elsewhere)
 
 Global config:
   An existing unmanaged global opencode.json or opencode.jsonc is preserved.
   When jq is available and can safely parse it, instruction entries are merged
   automatically after a backup. Otherwise a merge snippet is generated.
+
+Orca skills:
+  --with-orca is opt-in and installs orca-cli, orchestration,
+  orca-computer-use, orca-linear, orca-emulator, orca-emulator-android,
+  orca-per-workspace-env, and orca-plugin-authoring through the Orca CLI.
+  The scope follows --global (default) or --project (--local). The Orca
+  application and CLI must already be installed; only skill packages are
+  installed. Orca installs into its shared .agents/skills folder and the agent
+  folders it detects; this collection does not add them to .opencode/skills.
+  Orca manages updates and removal, so --uninstall does not remove these skills.
 
 Piped mode:
   When run as: curl -fsSL https://ai.filipefariasc.dev/install | "$SHELL"
@@ -211,7 +224,15 @@ FORCE=0
 UNINSTALL=0
 CLEAN=0
 NO_INSTRUCTIONS=0
+WITH_ORCA=0
 SHOW_HELP=0
+
+# Orca ships these eight skills as hybrid discovery stubs. The Orca CLI
+# installs version-matched copies and keeps them current; this repository does
+# not vendor or link them.
+ORCA_SKILLS='orca-cli orchestration orca-computer-use orca-linear orca-emulator orca-emulator-android orca-per-workspace-env orca-plugin-authoring'
+ORCA_BIN=''
+ORCA_SKILL_COUNT=0
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -231,6 +252,7 @@ while [ $# -gt 0 ]; do
     --uninstall) UNINSTALL=1 ;;
     --clean) CLEAN=1 ;;
     --no-instructions) NO_INSTRUCTIONS=1 ;;
+    --with-orca) WITH_ORCA=1 ;;
     --help|-h) SHOW_HELP=1 ;;
     --) shift; break ;;
     -*) die "unknown option: $1 (use --help)" ;;
@@ -254,6 +276,10 @@ fi
 
 if [ "$UNINSTALL" -eq 1 ] && [ "$CLEAN" -eq 1 ]; then
   die "--uninstall and --clean cannot be used together"
+fi
+
+if [ "$WITH_ORCA" -eq 1 ] && { [ "$UNINSTALL" -eq 1 ] || [ "$CLEAN" -eq 1 ]; }; then
+  die "--with-orca is only valid when installing"
 fi
 
 PIPED=0
@@ -1122,7 +1148,53 @@ merge_global_config() {
   return 0
 }
 
+# --- Orca skills (opt-in) ---
+# The Orca CLI is the supported installer for its own skills. Resolving it
+# before any writes keeps a missing executable from leaving a partial install.
+resolve_orca_cli() {
+  if [ -n "${ORCA_CLI_COMMAND:-}" ]; then
+    ORCA_BIN=$ORCA_CLI_COMMAND
+  elif [ -n "${ORCA_DEV_REPO_ROOT:-}" ]; then
+    ORCA_BIN='orca-dev'
+  else
+    case "$(uname -s 2>/dev/null)" in
+      Linux) ORCA_BIN='orca-ide' ;;
+      *) ORCA_BIN='orca' ;;
+    esac
+  fi
+
+  if ! command -v "$ORCA_BIN" >/dev/null 2>&1; then
+    die "Orca CLI executable not found: $ORCA_BIN (install Orca from https://orca.dev/download or set ORCA_CLI_COMMAND)"
+  fi
+}
+
+install_orca_skills() {
+  info "Installing Orca skills with $ORCA_BIN ($SCOPE scope)..."
+  set -- skills install
+  for _ios_skill in $ORCA_SKILLS; do
+    set -- "$@" --skill "$_ios_skill"
+  done
+  if [ "$SCOPE" = 'project' ]; then
+    set -- "$@" --local
+  fi
+
+  if ! "$ORCA_BIN" "$@"; then
+    die "Orca skill installation failed; fix the error above and rerun with --with-orca"
+  fi
+
+  ORCA_SKILL_COUNT=0
+  for _ios_skill in $ORCA_SKILLS; do
+    ORCA_SKILL_COUNT=$((ORCA_SKILL_COUNT + 1))
+  done
+  info "Installed $ORCA_SKILL_COUNT Orca skills."
+  info "Orca manages these skills; --uninstall does not remove them."
+}
+
 # --- main install flow ---
+if [ "$WITH_ORCA" -eq 1 ]; then
+  resolve_orca_cli
+fi
+
 resolve_source
 
 if [ -n "$TMP_CLONE" ]; then
@@ -1138,6 +1210,10 @@ detect_global_config_state
 build_plan
 preflight
 apply_plan
+
+if [ "$WITH_ORCA" -eq 1 ]; then
+  install_orca_skills
+fi
 
 # Summary
 agent_count=$(list_agent_files | wc -l | tr -d '[:space:]')
@@ -1161,6 +1237,9 @@ elif [ "$CONFIG_MERGE_STATUS" = 'unchanged' ]; then
 fi
 if [ "$CONFIG_SNIPPET_CREATED" -eq 1 ]; then
   info "  config:       existing global config preserved; merge entries from $OPENCODE_DIR/bala-d-prata/opencode.instructions.jsonc"
+fi
+if [ "$WITH_ORCA" -eq 1 ]; then
+  info "  orca:         $ORCA_SKILL_COUNT skills installed with $ORCA_BIN (Orca-managed)"
 fi
 if [ "$PIPED" -eq 1 ]; then
   info "  source:       temporary clone (removed)"

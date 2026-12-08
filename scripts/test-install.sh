@@ -98,7 +98,7 @@ done
 for writer_free_agent in spec arch; do
   assert_permission "$REPO_DIR/agents/$writer_free_agent/$writer_free_agent.md" subagent '*' deny || fail "$writer_free_agent must not launch nested agents"
 done
-grep -q '^agent: start-project$' "$start_command" || fail "command must select start-project"
+grep -q '^agent: start-project$' "$start_command" || fail "command must use start-project"
 grep -q '^subagent: false$' "$start_command" || fail "command must stay in current session"
 grep -q 'current project-empty directory' "$start_command" || fail "command must support project-empty current directory"
 grep -q 'project-scaffolding' "$start_command" || fail "command must load project-scaffolding"
@@ -494,7 +494,7 @@ if command -v jq >/dev/null 2>&1; then
   printf '{"model":"user/model"}\n' > "$t/xdg/opencode/opencode.jsonc"
   g="$t/xdg/opencode"
   (cd "$t/project" && HOME="$t/home" XDG_CONFIG_HOME="$t/xdg" BALA_D_PRATA_REPO="$REPO_DIR" sh "$INSTALL_SH" >/dev/null)
-  jq -e '.model == "user/model" and ((.instructions // []) | length) == 7' "$g/opencode.jsonc" >/dev/null || fail "jq merge did not add missing instructions"
+  jq -e '.model == "user/model" and ( (.instructions // []) | length) == 7' "$g/opencode.jsonc" >/dev/null || fail "jq merge did not add missing instructions"
   pass "jq adds missing instructions array"
 
   # --- unsafe jq targets fall back to a snippet ---
@@ -570,6 +570,106 @@ if command -v jq >/dev/null 2>&1; then
 else
   pass "jq merge tests skipped (jq not installed)"
 fi
+
+# --- Orca skills are opt-in ---
+fake_orca_bin="$tmp_root/fake-orca-bin"
+mkdir -p "$fake_orca_bin"
+for fake_name in orca orca-ide orca-dev; do
+  cat > "$fake_orca_bin/$fake_name" <<'FAKE_ORCA'
+#!/bin/sh
+printf '%s\n' "${0##*/} $*" >> "${ORCA_TEST_LOG:?ORCA_TEST_LOG is required}"
+exit 0
+FAKE_ORCA
+  chmod +x "$fake_orca_bin/$fake_name"
+done
+
+# Disabled by default: even an available CLI must not be called.
+t="$tmp_root/orca-off"
+mkdir -p "$t"
+: > "$t/orca.log"
+(cd "$t" && PATH="$fake_orca_bin:$PATH" ORCA_TEST_LOG="$t/orca.log" ORCA_CLI_COMMAND='' ORCA_DEV_REPO_ROOT='' BALA_D_PRATA_REPO="$REPO_DIR" sh "$INSTALL_SH" --project >/dev/null)
+[ ! -s "$t/orca.log" ] || fail "Orca CLI ran without --with-orca"
+assert_link "$t/.opencode/agents/ama.md"
+assert_not_exists "$t/.opencode/skills/orca-cli"
+pass "orca disabled by default"
+
+# Project opt-in: explicit CLI, eight skills, and --local scope.
+t="$tmp_root/orca-project"
+mkdir -p "$t"
+: > "$t/orca.log"
+(cd "$t" && ORCA_CLI_COMMAND="$fake_orca_bin/orca" ORCA_TEST_LOG="$t/orca.log" BALA_D_PRATA_REPO="$REPO_DIR" sh "$INSTALL_SH" --project --with-orca >"$t/install.out")
+orca_calls=$(wc -l < "$t/orca.log" | tr -d '[:space:]')
+[ "$orca_calls" -eq 1 ] || fail "expected one Orca invocation, got $orca_calls"
+orca_args=$(cat "$t/orca.log")
+case "$orca_args" in
+  "orca skills install "*) ;;
+  *) fail "unexpected Orca invocation: $orca_args" ;;
+esac
+case "$orca_args" in
+  *" --local") ;;
+  *) fail "project Orca install must pass --local: $orca_args" ;;
+esac
+for orca_skill in orca-cli orchestration orca-computer-use orca-linear orca-emulator orca-emulator-android orca-per-workspace-env orca-plugin-authoring; do
+  case "$orca_args" in
+    *" --skill $orca_skill"*) ;;
+    *) fail "missing Orca skill argument: $orca_skill" ;;
+  esac
+done
+assert_not_exists "$t/.opencode/skills/orca-cli"
+assert_not_exists "$t/.opencode/skills/orchestration"
+grep -q '8 skills installed with' "$t/install.out" || fail "Orca install summary missing"
+pass "orca project opt-in"
+
+# Global opt-in: no --local.
+t="$tmp_root/orca-global"
+mkdir -p "$t/home" "$t/xdg" "$t/project"
+: > "$t/orca.log"
+(cd "$t/project" && HOME="$t/home" XDG_CONFIG_HOME="$t/xdg" PATH="$fake_orca_bin:$PATH" ORCA_TEST_LOG="$t/orca.log" ORCA_CLI_COMMAND='' ORCA_DEV_REPO_ROOT='' BALA_D_PRATA_REPO="$REPO_DIR" sh "$INSTALL_SH" --with-orca >/dev/null)
+orca_args=$(cat "$t/orca.log")
+case "$orca_args" in
+  *" --local") fail "global Orca install must not pass --local: $orca_args" ;;
+esac
+assert_file "$t/xdg/opencode/agents/ama.md"
+assert_not_exists "$t/xdg/opencode/skills/orca-cli"
+pass "orca global opt-in"
+
+# Linux resolves orca-ide, never bare orca (which may be the GNOME screen reader).
+if [ "$(uname -s 2>/dev/null)" = 'Linux' ]; then
+  t="$tmp_root/orca-linux"
+  mkdir -p "$t"
+  : > "$t/orca.log"
+  (cd "$t" && ORCA_CLI_COMMAND='' ORCA_DEV_REPO_ROOT='' PATH="$fake_orca_bin:$PATH" ORCA_TEST_LOG="$t/orca.log" BALA_D_PRATA_REPO="$REPO_DIR" sh "$INSTALL_SH" --project --with-orca >/dev/null)
+  grep -q '^orca-ide skills install ' "$t/orca.log" || fail "Linux Orca install must use orca-ide"
+  if grep -q '^orca skills install ' "$t/orca.log"; then
+    fail "Linux Orca install must not use bare orca"
+  fi
+  pass "orca Linux executable resolution"
+fi
+
+# A dev checkout resolves orca-dev when no explicit command is set.
+t="$tmp_root/orca-dev"
+mkdir -p "$t"
+: > "$t/orca.log"
+(cd "$t" && ORCA_CLI_COMMAND='' ORCA_DEV_REPO_ROOT="$t/dev" PATH="$fake_orca_bin:$PATH" ORCA_TEST_LOG="$t/orca.log" BALA_D_PRATA_REPO="$REPO_DIR" sh "$INSTALL_SH" --project --with-orca >/dev/null)
+grep -q '^orca-dev skills install ' "$t/orca.log" || fail "ORCA_DEV_REPO_ROOT must use orca-dev"
+pass "orca dev executable resolution"
+
+# Missing CLI fails before writing any OpenCode artifacts.
+t="$tmp_root/orca-missing"
+mkdir -p "$t"
+if (cd "$t" && ORCA_CLI_COMMAND=/nonexistent/orca BALA_D_PRATA_REPO="$REPO_DIR" sh "$INSTALL_SH" --project --with-orca >/dev/null 2>&1); then
+  fail "expected missing Orca CLI to fail"
+fi
+assert_not_exists "$t/.opencode"
+pass "orca missing CLI fails before writes"
+
+# --with-orca is installation-only.
+t="$tmp_root/orca-uninstall"
+mkdir -p "$t"
+if (cd "$t" && sh "$INSTALL_SH" --project --uninstall --with-orca >/dev/null 2>&1); then
+  fail "expected --with-orca with --uninstall to fail"
+fi
+pass "orca flag rejected outside install"
 
 # --- project scaffolding scripts ---
 sh "$REPO_DIR/skills/project-scaffolding/scripts/test-scaffold-scripts.sh" >/dev/null || fail "project scaffolding script tests"

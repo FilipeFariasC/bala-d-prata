@@ -673,6 +673,7 @@ ao projeto.
 | `--link` | Cria symlinks relativos para o checkout (padrão local) |
 | `--copy` | Copia arquivos para o diretório OpenCode selecionado |
 | `--no-instructions` | Não instala instruções nem config gerado |
+| `--with-orca` | Instala as skills documentadas do Orca pelo CLI do Orca (desativado por padrão) |
 | `--force` | Faz backup de conflitos na raiz selecionada e substitui |
 | `--uninstall` | Remove apenas artefatos do manifest do escopo selecionado |
 | `--clean` | Remove apenas symlinks quebrados pertencentes a esse manifest |
@@ -713,6 +714,44 @@ backups permanecem para restauração manual. Instalações global e de projeto
 podem coexistir. O OpenCode dá precedência às definições de projeto sobre
 definições globais com o mesmo ID.
 
+#### Skills do Orca (opcional)
+
+`--with-orca` fica desativado por padrão. Quando habilitado, o instalador
+delega ao próprio instalador de skills do CLI do Orca as oito skills
+documentadas:
+
+```sh
+orca skills install \
+  --skill orca-cli --skill orchestration --skill orca-computer-use \
+  --skill orca-linear --skill orca-emulator --skill orca-emulator-android \
+  --skill orca-per-workspace-env --skill orca-plugin-authoring
+```
+
+- O escopo global padrão usa a instalação global de skills do Orca; `--project`
+  adiciona `--local`.
+- No Linux o instalador usa `orca-ide`, pois `/usr/bin/orca` pode ser o leitor
+  de tela GNOME. Defina `ORCA_CLI_COMMAND` para escolher outro executável.
+- Apenas os pacotes de skills são instalados. Instale a aplicação e o CLI do
+  Orca separadamente em <https://orca.dev/download>.
+- O Orca instala na pasta compartilhada `.agents/skills` e nas pastas de
+  agentes que detectar. Este repositório não as linka em `.opencode/skills`
+  nem as registra em `setup/opencode.sh`; o Orca gerencia descoberta e
+  atualizações.
+- `install.sh --uninstall` não remove skills gerenciadas pelo Orca. Remova-as
+  pela página Skills do Orca.
+
+```sh
+# instalar esta coleção e as skills documentadas do Orca
+./install.sh --with-orca
+
+# escopo de projeto
+cd /caminho/do/projeto
+~/bala-d-prata/install.sh --project --with-orca
+
+# instalação global via pipe
+curl -fsSL https://ai.filipefariasc.dev/install | "$SHELL" -s -- --with-orca
+```
+
 #### Variáveis de ambiente
 
 | Variável | Padrão | Descrição |
@@ -722,6 +761,7 @@ definições globais com o mesmo ID.
 | `BALA_D_PRATA_JQ` | `jq` | Executável jq usado na mesclagem opcional da config global |
 | `BALA_D_PRATA_REPO` | URL Git do GitHub (fallback: GitLab) | Origem do clone no modo pipe |
 | `BALA_D_PRATA_REF` | `main` | Branch/tag/commit a instalar no modo pipe |
+| `ORCA_CLI_COMMAND` | `orca-ide` no Linux; `orca` nos demais | Executável do CLI do Orca usado por `--with-orca` |
 
 #### Exemplos
 
@@ -740,6 +780,9 @@ definições globais com o mesmo ID.
 
 # instalar sem instruções/config gerado
 ./install.sh --no-instructions
+
+# instalar também as skills documentadas do Orca
+./install.sh --with-orca
 
 # reinstalar e substituir conflitos com backup
 ./install.sh --force
