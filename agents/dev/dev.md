@@ -64,6 +64,7 @@ Load applicable skills when the task matches:
 | RxJS, Reactor, Spring WebFlux, reactive streams, backpressure, schedulers | `reactive` |
 | gRPC, Protobuf, RPC services, streaming RPC, deadlines/cancellation | `rpc` |
 | OpenRPC/JSON-RPC contracts, ConnectRPC, tRPC, Cap'n Proto, Cloudflare Workers RPC, typed client/server generation | `openrpc` |
+| BIMI, brand indicators in email, SVG Tiny PS, BIMI DNS/VMC/CMC, DMARC-gated email logos, PNG/JPG logo preparation | `bimi` |
 | VPC/VNet, routing/BGP/OSPF, segmentation, firewalls, DNS, load balancing, nginx/reverse proxy, hybrid connectivity, network IaC | `network` |
 | Docker, Podman, Compose, Swarm | `containers` |
 | Kubernetes, Helm, GitOps, admission | `kubernetes` |

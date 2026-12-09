@@ -64,6 +64,8 @@ pairs='
 .opencode/skills/node-package-manager|skills/node-package-manager
 .opencode/skills/openrpc|skills/openrpc
 .opencode/skills/project-scaffolding|skills/project-scaffolding
+.opencode/skills/bimi|skills/bimi
+.opencode/skills/design-patterns|skills/design-patterns
 .opencode/skills/devsecops|skills/devsecops
 .opencode/skills/containers|skills/containers
 .opencode/skills/kubernetes|skills/kubernetes

@@ -829,6 +829,8 @@ the canonical artifacts:
 | `.opencode/skills/node-package-manager` | `skills/node-package-manager` |
 | `.opencode/skills/openrpc`      | `skills/openrpc`                  |
 | `.opencode/skills/project-scaffolding` | `skills/project-scaffolding` |
+| `.opencode/skills/bimi`           | `skills/bimi`                     |
+| `.opencode/skills/design-patterns` | `skills/design-patterns`          |
 | `.opencode/skills/devsecops`      | `skills/devsecops`                |
 | `.opencode/skills/containers`     | `skills/containers`               |
 | `.opencode/skills/kubernetes`     | `skills/kubernetes`               |
@@ -1048,6 +1050,19 @@ largest files):
   (Cloudflare Workers RPC): schemas, error models, protocol selection/bridging,
   backward compatibility, typed client/server generation, and offline structural
   validation.
+- The `bimi` skill guides production BIMI (Brand Indicators for Message
+  Identification): DMARC readiness, SVG Tiny PS logo conversion and validation,
+  DNS records for organizational domains and subdomains, VMC/CMC evidence for
+  Gmail and Apple Mail, public HTTPS cloud hosting, and staged rollout with
+  rollback. It includes an offline SVG validator/converter and complements
+  `network`, `cloud-security`, `documentation`, and `devsecops`.
+- The `design-patterns` skill selects, structures, and audits Gang of Four and
+  non-GoF patterns without tying them to a framework or language. It covers
+  creational, structural, behavioral, domain, persistence, integration,
+  distributed, concurrency, and performance patterns, with selection guidance,
+  refactoring paths, and review checklists. It includes an offline structural
+  check and complements `core-design-values`, `testing`, `documentation`, and
+  architecture skills.
 - The `network` skill provides guidance for analyzing, designing, implementing,
   and reviewing cloud and on-premises networks: VPC/VNet topologies, routing
   (BGP/OSPF), segmentation, firewalls, DNS, load balancing, Nginx design

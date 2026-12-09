@@ -843,6 +843,8 @@ para os artefatos canônicos:
 | `.opencode/skills/node-package-manager` | `skills/node-package-manager` |
 | `.opencode/skills/openrpc`      | `skills/openrpc`                  |
 | `.opencode/skills/project-scaffolding` | `skills/project-scaffolding` |
+| `.opencode/skills/bimi`           | `skills/bimi`                     |
+| `.opencode/skills/design-patterns` | `skills/design-patterns`          |
 | `.opencode/skills/devsecops`      | `skills/devsecops`                |
 | `.opencode/skills/containers`     | `skills/containers`               |
 | `.opencode/skills/kubernetes`     | `skills/kubernetes`               |
@@ -1060,6 +1062,19 @@ skills e maiores arquivos):
   OpenRPC/JSON-RPC 2.0, gRPC, ConnectRPC, tRPC e Cap'n Proto (Cloudflare Workers
   RPC): schemas, modelos de erro, seleção/bridging de protocolos, compatibilidade
   retroativa, geração tipada de clients/servers e validação estrutural offline.
+- A skill `bimi` orienta BIMI (Brand Indicators for Message Identification)
+  production-grade: prontidão de DMARC, conversão/validação de logo SVG Tiny PS,
+  registros DNS para domínio organizacional e subdomínios, evidência VMC/CMC
+  para Gmail e Apple Mail, hospedagem cloud HTTPS pública e rollout em etapas
+  com rollback. Inclui validador/conversor SVG offline e complementa `network`,
+  `cloud-security`, `documentation` e `devsecops`.
+- A skill `design-patterns` seleciona, estrutura e revisa padrões Gang of Four e
+  não-GoF sem atrelá-los a framework ou linguagem. Cobre padrões de criação,
+  estruturais, comportamentais, de domínio, persistência, integração,
+  distribuídos, concorrência e performance, com critérios de seleção, rotas de
+  refactoring e checklists de revisão. Inclui verificação estrutural offline e
+  complementa `core-design-values`, `testing`, `documentation` e skills de
+  arquitetura.
 - A skill `network` orienta análise, design, implementação e revisão de redes
   cloud e on-premises: topologias VPC/VNet, roteamento (BGP/OSPF), segmentação,
   firewalls, DNS, load balancing, design de Nginx (reverse proxy/TLS/cache/rate

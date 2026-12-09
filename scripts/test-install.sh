@@ -172,6 +172,8 @@ assert_link "$t/.opencode/skills/openrpc"
 assert_file "$t/.opencode/skills/openrpc/SKILL.md"
 assert_link "$t/.opencode/skills/project-scaffolding"
 assert_file "$t/.opencode/skills/project-scaffolding/SKILL.md"
+assert_link "$t/.opencode/skills/bimi"
+assert_file "$t/.opencode/skills/bimi/SKILL.md"
 assert_link "$t/.opencode/agents/start-project.md"
 assert_file "$t/.opencode/agents/start-project.md"
 assert_link "$t/.opencode/commands/start-project.md"
@@ -200,6 +202,9 @@ assert_not_link "$t/.opencode/agents/start-project.md"
 assert_file "$t/.opencode/commands/start-project.md"
 assert_not_link "$t/.opencode/commands/start-project.md"
 assert_file "$t/.opencode/skills/mise/SKILL.md"
+assert_dir "$t/.opencode/skills/bimi"
+assert_not_link "$t/.opencode/skills/bimi"
+assert_file "$t/.opencode/skills/bimi/SKILL.md"
 assert_dir "$t/.opencode/skills/ama"
 assert_not_link "$t/.opencode/skills/ama"
 assert_file "$t/.opencode/skills/ama/SKILL.md"
@@ -678,5 +683,9 @@ pass "project scaffolding scripts"
 # --- openrpc scripts ---
 sh "$REPO_DIR/skills/openrpc/scripts/test-openrpc-scripts.sh" >/dev/null || fail "openrpc script tests"
 pass "openrpc scripts"
+
+# --- bimi scripts ---
+sh "$REPO_DIR/skills/bimi/scripts/test-bimi-scripts.sh" >/dev/null || fail "bimi script tests"
+pass "bimi scripts"
 
 printf '\nAll tests passed.\n'
