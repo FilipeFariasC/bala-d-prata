@@ -32,6 +32,8 @@ Exit codes: `0` valid, `1` invalid, `2` usage/unreadable/DANGEROUS input.
 Checks include:
 
 - UTF-8, well-formed XML, no DTD/entity/stylesheet PI;
+- LF-only line endings (`E070`), normalized XML declaration when present
+  (`W071`), and `.svg`/`.svgz` extension (`E072`/`W072`);
 - root SVG namespace, `version="1.2"`, `baseProfile="tiny-ps"`;
 - no root `x`/`y`;
 - one non-empty `<title>`; non-empty `<desc>` when present;
@@ -153,6 +155,10 @@ Do not disable validation to force a publish.
 | `<script>` or event handler | refused |
 | External `href` or `url(http...)` | refused |
 | DTD or entity | refused |
+| CRLF line endings | invalid (`E070`) |
+| Single-quoted XML declaration | warning (`W071`); error with `--warnings-as-errors` |
+| Wrong extension (for example `.txt`) | invalid (`E072`) |
+| `.svgz` extension | warning (`W072`); preflight decompressed bytes |
 | Over 32 KiB | invalid |
 | Gmail `width="64"` | invalid for Gmail profile |
 | Missing title | converter refuses without `--title` |
@@ -175,6 +181,10 @@ Use the current resources, not a snapshot from this skill:
   <https://bimigroup.org/solving-svg-issues/>
 - SVG Tiny PS draft and RNC schema:
   <https://datatracker.ietf.org/doc/draft-svg-tiny-ps-abrotman/>
+- SVG certificate-image profile (LF endings, no scripts or external IRIs,
+  `.svgz` naming): RFC 6170 Section 5.2,
+  <https://www.rfc-editor.org/rfc/rfc6170.txt>. This is a certificate-image
+  profile, not BIMI core, but some providers quote it for logo files.
 - BIMI Group validator/inspector:
   <https://bimigroup.org/bimi-generator/>
 

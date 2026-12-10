@@ -56,6 +56,8 @@ Root requirements:
   rejects percentages for these attributes.
 - A `viewBox` is strongly preferred; preserve the aspect ratio unless the
   artwork is intentionally stretched.
+- LF (`0x0A`) line endings throughout; hash checks use LF-normalized XML.
+- Use the `.svg` extension, or `.svgz` only for gzip-compressed SVG.
 
 Allowed drawing vocabulary is deliberately small: paths, basic shapes, text,
 groups, defs, simple linear/radial gradients, solid colors, local `use`
@@ -166,6 +168,7 @@ the approved mark.
 - [ ] Absolute `width`/`height`; Gmail minimum met.
 - [ ] `viewBox` correct; no root `x`/`y`.
 - [ ] No scripts, animation, images, filters, external references, DTDs.
+- [ ] LF-only line endings; `.svg` or `.svgz` extension.
 - [ ] Local fragment references resolve.
 - [ ] Uncompressed size at or below 32 KiB.
 - [ ] Validated with the offline preflight and the current RNC schema.

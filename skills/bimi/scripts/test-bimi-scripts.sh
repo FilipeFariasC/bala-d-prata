@@ -84,6 +84,52 @@ assert_text 'E011' "$tmp/no-profile.out"
 assert_text 'E012' "$tmp/no-profile.out"
 pass "profile gate"
 
+"$PYTHON" - "$tmp/valid.svg" "$tmp/crlf.svg" <<'PY' || fail "cannot create CRLF fixture"
+import sys
+raw = open(sys.argv[1], "rb").read().replace(b"\n", b"\r\n")
+with open(sys.argv[2], "wb") as handle:
+    handle.write(raw)
+PY
+"$PYTHON" "$VALIDATOR" "$tmp/crlf.svg" > "$tmp/crlf.out" 2>&1 && fail "CRLF line endings accepted"
+assert_text 'E070' "$tmp/crlf.out"
+pass "LF line endings required"
+
+cat > "$tmp/single-quote.svg" <<'SVG'
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny-ps" width="512" height="512" viewBox="0 0 512 512">
+  <title>Example</title><desc>Example</desc>
+  <rect width="512" height="512" fill="#000000"/><circle cx="256" cy="256" r="100" fill="#ffffff"/>
+</svg>
+SVG
+"$PYTHON" "$VALIDATOR" "$tmp/single-quote.svg" > "$tmp/single-quote.out" 2>&1
+assert_text 'W071' "$tmp/single-quote.out"
+assert_status 0 'single-quoted declaration is a warning' "$PYTHON" "$VALIDATOR" "$tmp/single-quote.svg"
+assert_status 1 'single-quoted declaration fails strictly' "$PYTHON" "$VALIDATOR" --warnings-as-errors "$tmp/single-quote.svg"
+pass "XML declaration normalization"
+
+cat > "$tmp/normalized.svg" <<'SVG'
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny-ps" width="512" height="512" viewBox="0 0 512 512">
+  <title>Example</title><desc>Example</desc>
+  <rect width="512" height="512" fill="#000000"/><circle cx="256" cy="256" r="100" fill="#ffffff"/>
+</svg>
+SVG
+"$PYTHON" "$VALIDATOR" "$tmp/normalized.svg" > "$tmp/normalized.out" 2>&1
+assert_no_text 'W071' "$tmp/normalized.out"
+assert_status 0 'normalized declaration' "$PYTHON" "$VALIDATOR" "$tmp/normalized.svg"
+pass "normalized XML declaration"
+
+cp "$tmp/valid.svg" "$tmp/wrong.txt"
+"$PYTHON" "$VALIDATOR" "$tmp/wrong.txt" > "$tmp/wrong-ext.out" 2>&1 && fail "wrong extension accepted"
+assert_text 'E072' "$tmp/wrong-ext.out"
+pass "SVG extension required"
+
+cp "$tmp/valid.svg" "$tmp/compressed.svgz"
+"$PYTHON" "$VALIDATOR" "$tmp/compressed.svgz" > "$tmp/svgz.out" 2>&1
+assert_text 'W072' "$tmp/svgz.out"
+assert_status 0 'SVGZ warning only' "$PYTHON" "$VALIDATOR" "$tmp/compressed.svgz"
+pass "SVGZ extension warning"
+
 cat > "$tmp/root-xy.svg" <<'SVG'
 <svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny-ps" x="0" y="0" width="512" height="512" viewBox="0 0 512 512">
   <title>Example</title><desc>Example</desc>

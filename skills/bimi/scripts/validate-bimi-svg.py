@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Offline preflight validator for BIMI SVG Tiny PS artwork.
 
-Checks the SVG Tiny PS structure, common security restrictions, size, and
-optional Gmail dimension requirements. It does not replace the BIMI Group's
-current RNC schema or mailbox-provider validators, and it does not fetch URLs.
+Checks the SVG Tiny PS structure, common security restrictions, file-level
+conventions (LF endings, normalized XML declaration, .svg extension), size,
+and optional Gmail dimension requirements. It does not replace the BIMI
+Group's current RNC schema or mailbox-provider validators, and it does not
+fetch URLs.
 
 Usage:
   validate-bimi-svg.py [--profile generic|gmail] [--max-bytes N]
@@ -26,6 +28,7 @@ from _bimi_svg import (
     SvgError,
     errors,
     read_svg,
+    validate_file_conventions,
     validate_tree,
     warnings,
 )
@@ -93,7 +96,10 @@ def main(argv: list[str]) -> int:
     except SvgError as exc:
         return emit_parse_error(args, exc, exit_code=1)
 
-    findings = validate_tree(root, byte_size=len(raw), max_bytes=args.max_bytes, profile=args.profile)
+    findings = validate_file_conventions(args.file, raw)
+    findings.extend(
+        validate_tree(root, byte_size=len(raw), max_bytes=args.max_bytes, profile=args.profile)
+    )
     error_count = len(errors(findings))
     warning_count = len(warnings(findings))
     failed = error_count > 0 or (args.warnings_as_errors and warning_count > 0)

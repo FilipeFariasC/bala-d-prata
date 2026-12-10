@@ -103,6 +103,11 @@ DOCTYPE_RE = re.compile(r"<!DOCTYPE\b", re.IGNORECASE)
 ENTITY_RE = re.compile(r"<!ENTITY\b", re.IGNORECASE)
 STYLESHEET_PI_RE = re.compile(r"<\?xml-stylesheet\b", re.IGNORECASE)
 XML_DECL_RE = re.compile(r"^\s*<\?xml[^>]*\?>", re.IGNORECASE)
+NORMALIZED_XML_DECL_RE = re.compile(
+    r'^\s*<\?xml\s+version\s*=\s*"(?P<version>1\.0)"\s+'
+    r'encoding\s*=\s*"(?P<encoding>UTF-8)"\s*\?>',
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True)
@@ -243,6 +248,53 @@ def parse_style_declarations(value: str) -> Iterable[Tuple[str, str]]:
             continue
         property_name, property_value = declaration.split(":", 1)
         yield property_name.strip().lower(), property_value.strip()
+
+
+def validate_file_conventions(path: str, raw: bytes) -> List[Finding]:
+    """Check file-level rules that cannot be seen in the parsed element tree."""
+    findings: List[Finding] = []
+    if b"\r" in raw:
+        findings.append(
+            Finding(
+                "error",
+                "E070",
+                "SVG XML must use LF (0x0A) line endings; CR bytes were found",
+                path,
+            )
+        )
+
+    prefix = raw[:512].decode("utf-8", errors="replace")
+    declaration = XML_DECL_RE.match(prefix)
+    if declaration and not NORMALIZED_XML_DECL_RE.match(prefix):
+        findings.append(
+            Finding(
+                "warning",
+                "W071",
+                'XML declaration should be <?xml version="1.0" encoding="UTF-8"?>',
+                path,
+            )
+        )
+
+    suffix = Path(path).suffix.lower()
+    if suffix not in (".svg", ".svgz"):
+        findings.append(
+            Finding(
+                "error",
+                "E072",
+                "BIMI logo file must use the .svg extension (.svgz only for gzip-compressed SVG)",
+                path,
+            )
+        )
+    elif suffix == ".svgz":
+        findings.append(
+            Finding(
+                "warning",
+                "W072",
+                "SVGZ cannot be preflighted as uncompressed bytes; validate the decompressed SVG",
+                path,
+            )
+        )
+    return findings
 
 
 def validate_tree(

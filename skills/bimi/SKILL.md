@@ -60,6 +60,7 @@ publishing.
 | BIMI core | `draft-brand-indicators-for-message-identification` |
 | Implementation guidance | `draft-brotman-ietf-bimi-guidance` |
 | SVG Tiny PS | `draft-svg-tiny-ps-abrotman` |
+| SVG certificate image profile | RFC 6170 Section 5.2 (LF endings, no scripts or external IRIs) |
 | VMC/CMC fetch and validation | `draft-fetch-validation-vmc-wchuang` |
 | Mark Certificate requirements | BIMI Group Mark Certificate Guidelines |
 | Provider behavior | Gmail, Apple, Yahoo, Fastmail, and other provider documentation |
@@ -126,6 +127,9 @@ Core SVG Tiny PS requirements:
   raster images, filters, masks, or patterns.
 - Local fragment references only (`#id`).
 - No DTD, entity declarations, or `xml-stylesheet`.
+- LF (`0x0A`) line endings throughout; hashes are calculated over LF-normalized
+  XML.
+- `.svg` extension, or `.svgz` when the file is gzip-compressed.
 - Uncompressed size normally at most 32 KiB; smaller is better.
 - Use a square, centered composition with a solid background and adequate
   padding for circular or rounded-square crops.
