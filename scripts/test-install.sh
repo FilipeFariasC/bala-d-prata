@@ -174,6 +174,16 @@ assert_link "$t/.opencode/skills/project-scaffolding"
 assert_file "$t/.opencode/skills/project-scaffolding/SKILL.md"
 assert_link "$t/.opencode/skills/bimi"
 assert_file "$t/.opencode/skills/bimi/SKILL.md"
+assert_link "$t/.opencode/skills/rest"
+assert_file "$t/.opencode/skills/rest/SKILL.md"
+assert_link "$t/.opencode/skills/graphql"
+assert_file "$t/.opencode/skills/graphql/SKILL.md"
+assert_link "$t/.opencode/skills/realtime-streams"
+assert_file "$t/.opencode/skills/realtime-streams/SKILL.md"
+assert_link "$t/.opencode/skills/soap-xml"
+assert_file "$t/.opencode/skills/soap-xml/SKILL.md"
+assert_link "$t/.opencode/skills/http"
+assert_file "$t/.opencode/skills/http/SKILL.md"
 assert_link "$t/.opencode/agents/start-project.md"
 assert_file "$t/.opencode/agents/start-project.md"
 assert_link "$t/.opencode/commands/start-project.md"
@@ -205,6 +215,21 @@ assert_file "$t/.opencode/skills/mise/SKILL.md"
 assert_dir "$t/.opencode/skills/bimi"
 assert_not_link "$t/.opencode/skills/bimi"
 assert_file "$t/.opencode/skills/bimi/SKILL.md"
+assert_dir "$t/.opencode/skills/rest"
+assert_not_link "$t/.opencode/skills/rest"
+assert_file "$t/.opencode/skills/rest/SKILL.md"
+assert_dir "$t/.opencode/skills/graphql"
+assert_not_link "$t/.opencode/skills/graphql"
+assert_file "$t/.opencode/skills/graphql/SKILL.md"
+assert_dir "$t/.opencode/skills/realtime-streams"
+assert_not_link "$t/.opencode/skills/realtime-streams"
+assert_file "$t/.opencode/skills/realtime-streams/SKILL.md"
+assert_dir "$t/.opencode/skills/soap-xml"
+assert_not_link "$t/.opencode/skills/soap-xml"
+assert_file "$t/.opencode/skills/soap-xml/SKILL.md"
+assert_dir "$t/.opencode/skills/http"
+assert_not_link "$t/.opencode/skills/http"
+assert_file "$t/.opencode/skills/http/SKILL.md"
 assert_dir "$t/.opencode/skills/ama"
 assert_not_link "$t/.opencode/skills/ama"
 assert_file "$t/.opencode/skills/ama/SKILL.md"
@@ -687,5 +712,25 @@ pass "openrpc scripts"
 # --- bimi scripts ---
 sh "$REPO_DIR/skills/bimi/scripts/test-bimi-scripts.sh" >/dev/null || fail "bimi script tests"
 pass "bimi scripts"
+
+# --- rest scripts ---
+sh "$REPO_DIR/skills/rest/scripts/check-rest-skill.sh" >/dev/null || fail "rest skill check"
+pass "rest skill check"
+
+# --- graphql scripts ---
+sh "$REPO_DIR/skills/graphql/scripts/check-graphql-skill.sh" >/dev/null || fail "graphql skill check"
+pass "graphql skill check"
+
+# --- realtime-streams scripts ---
+sh "$REPO_DIR/skills/realtime-streams/scripts/check-realtime-streams-skill.sh" >/dev/null || fail "realtime-streams skill check"
+pass "realtime-streams skill check"
+
+# --- soap-xml scripts ---
+sh "$REPO_DIR/skills/soap-xml/scripts/check-soap-xml-skill.sh" >/dev/null || fail "soap-xml skill check"
+pass "soap-xml skill check"
+
+# --- http scripts ---
+sh "$REPO_DIR/skills/http/scripts/check-http-skill.sh" >/dev/null || fail "http skill check"
+pass "http skill check"
 
 printf '\nAll tests passed.\n'

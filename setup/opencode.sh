@@ -66,6 +66,11 @@ pairs='
 .opencode/skills/project-scaffolding|skills/project-scaffolding
 .opencode/skills/bimi|skills/bimi
 .opencode/skills/design-patterns|skills/design-patterns
+.opencode/skills/rest|skills/rest
+.opencode/skills/graphql|skills/graphql
+.opencode/skills/realtime-streams|skills/realtime-streams
+.opencode/skills/soap-xml|skills/soap-xml
+.opencode/skills/http|skills/http
 .opencode/skills/devsecops|skills/devsecops
 .opencode/skills/containers|skills/containers
 .opencode/skills/kubernetes|skills/kubernetes

@@ -831,6 +831,11 @@ the canonical artifacts:
 | `.opencode/skills/project-scaffolding` | `skills/project-scaffolding` |
 | `.opencode/skills/bimi`           | `skills/bimi`                     |
 | `.opencode/skills/design-patterns` | `skills/design-patterns`          |
+| `.opencode/skills/rest`           | `skills/rest`                     |
+| `.opencode/skills/graphql`        | `skills/graphql`                  |
+| `.opencode/skills/realtime-streams` | `skills/realtime-streams`       |
+| `.opencode/skills/soap-xml`       | `skills/soap-xml`                 |
+| `.opencode/skills/http`           | `skills/http`                     |
 | `.opencode/skills/devsecops`      | `skills/devsecops`                |
 | `.opencode/skills/containers`     | `skills/containers`               |
 | `.opencode/skills/kubernetes`     | `skills/kubernetes`               |
@@ -1063,6 +1068,29 @@ largest files):
   refactoring paths, and review checklists. It includes an offline structural
   check and complements `core-design-values`, `testing`, `documentation`, and
   architecture skills.
+- The `rest` skill designs and audits production-grade RESTful APIs: resource
+  modeling, URI hierarchy, HATEOAS links, bounded pagination/filtering/sorting,
+  content negotiation, RFC 9457 problem details, backward-compatible versioning,
+  and contract validation. It complements HTTP standards guidance, `web-backend`,
+  `versioning`, and `testing`.
+- The `graphql` skill designs and audits production GraphQL schemas, resolvers,
+  and Apollo/Relay clients: schema-first SDL, field-level authz, query depth and
+  cost limits, per-request DataLoader batching, Relay cursor connections,
+  persisted queries, partial error handling, and normalized client caches.
+- The `realtime-streams` skill implements and reviews WebSockets, SSE, and
+  streaming HTTP: handshake/upgrade auth, frame handling, heartbeats, bounded
+  backpressure and slow-consumer policies, SSE `Last-Event-ID` resume, client
+  reconnect patterns, and pub/sub fanout scaling. It keeps one shared contract
+  with protocol-specific references.
+- The `soap-xml` skill designs and audits SOAP/XML and WSDL services for legacy
+  enterprise integrations and current B2B standards: contract-first XSD/WSDL,
+  SOAP 1.1/1.2 envelopes and faults, namespaces, WS-Security, XXE-safe parsing,
+  MTOM, SOAP-to-REST facades, and schema-compatible evolution.
+- The `http` skill covers production HTTP clients, servers, middleware, and
+  gateways: semantics, headers, caching/cookies, RFC 9457 problem+json,
+  connection reuse, waterfall prevention, timeouts, bounded retries,
+  idempotency keys, circuit breakers, HSTS/CSP/CORS/SSRF defenses, and
+  schema/contract validation.
 - The `network` skill provides guidance for analyzing, designing, implementing,
   and reviewing cloud and on-premises networks: VPC/VNet topologies, routing
   (BGP/OSPF), segmentation, firewalls, DNS, load balancing, Nginx design

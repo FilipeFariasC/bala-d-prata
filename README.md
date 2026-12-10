@@ -845,6 +845,11 @@ para os artefatos canônicos:
 | `.opencode/skills/project-scaffolding` | `skills/project-scaffolding` |
 | `.opencode/skills/bimi`           | `skills/bimi`                     |
 | `.opencode/skills/design-patterns` | `skills/design-patterns`          |
+| `.opencode/skills/rest`           | `skills/rest`                     |
+| `.opencode/skills/graphql`        | `skills/graphql`                  |
+| `.opencode/skills/realtime-streams` | `skills/realtime-streams`       |
+| `.opencode/skills/soap-xml`       | `skills/soap-xml`                 |
+| `.opencode/skills/http`           | `skills/http`                     |
 | `.opencode/skills/devsecops`      | `skills/devsecops`                |
 | `.opencode/skills/containers`     | `skills/containers`               |
 | `.opencode/skills/kubernetes`     | `skills/kubernetes`               |
@@ -1075,6 +1080,28 @@ skills e maiores arquivos):
   refactoring e checklists de revisão. Inclui verificação estrutural offline e
   complementa `core-design-values`, `testing`, `documentation` e skills de
   arquitetura.
+- A skill `rest` projeta e audita APIs RESTful production-grade: modelagem de
+  recursos, hierarquia de URIs, links HATEOAS, paginação/filtro/ordenação
+  limitados, negociação de conteúdo, problem details RFC 9457, versionamento
+  compatível e validação de contrato. Complementa orientações de padrões HTTP,
+  `web-backend`, `versioning` e `testing`.
+- A skill `graphql` projeta e audita schemas, resolvers e clientes GraphQL
+  production-grade (Apollo/Relay): SDL primeiro, autorização por campo, limites
+  de profundidade/custo, batching com DataLoader por requisição, conexões de
+  cursor Relay, persisted queries, erros parciais e cache normalizado.
+- A skill `realtime-streams` implementa e revisa WebSockets, SSE e streaming
+  HTTP: autenticação de handshake/upgrade, tratamento de frames, heartbeats,
+  backpressure limitada e consumidores lentos, retomada via `Last-Event-ID`,
+  reconexção de clientes e escalabilidade com pub/sub. Mantém um contrato
+  compartilhado com referências por protocolo.
+- A skill `soap-xml` projeta e audita serviços SOAP/XML e WSDL para integrações
+  enterprise legadas e padrões B2B atuais: XSD/WSDL primeiro, envelopes e faults
+  SOAP 1.1/1.2, namespaces, WS-Security, parsing seguro contra XXE, MTOM,
+  fachadas SOAP-to-REST e evolução compatível de schema.
+- A skill `http` cobre clientes, servidores, middleware e gateways HTTP
+  production-grade: semântica, headers, cache/cookies, problem+json RFC 9457,
+  reuso de conexões, prevenção de waterfalls, timeouts, retries limitados,
+  idempotency keys, circuit breakers, HSTS/CSP/CORS/SSRF e validação de contrato.
 - A skill `network` orienta análise, design, implementação e revisão de redes
   cloud e on-premises: topologias VPC/VNet, roteamento (BGP/OSPF), segmentação,
   firewalls, DNS, load balancing, design de Nginx (reverse proxy/TLS/cache/rate
