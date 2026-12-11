@@ -64,6 +64,13 @@ pairs='
 .opencode/skills/node-package-manager|skills/node-package-manager
 .opencode/skills/openrpc|skills/openrpc
 .opencode/skills/project-scaffolding|skills/project-scaffolding
+.opencode/skills/bimi|skills/bimi
+.opencode/skills/design-patterns|skills/design-patterns
+.opencode/skills/rest|skills/rest
+.opencode/skills/graphql|skills/graphql
+.opencode/skills/realtime-streams|skills/realtime-streams
+.opencode/skills/soap-xml|skills/soap-xml
+.opencode/skills/http|skills/http
 .opencode/skills/devsecops|skills/devsecops
 .opencode/skills/containers|skills/containers
 .opencode/skills/kubernetes|skills/kubernetes
@@ -102,6 +109,7 @@ pairs='
 .opencode/commands/spec.md|commands/spec/spec.md
 .opencode/commands/start-project.md|commands/start-project/start-project.md
 .opencode/commands/sysadmin.md|commands/sysadmin/sysadmin.md
+.opencode/commands/todo.md|commands/todo/todo.md
 opencode.jsonc|config/opencode.jsonc
 '
 

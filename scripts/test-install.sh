@@ -98,7 +98,7 @@ done
 for writer_free_agent in spec arch; do
   assert_permission "$REPO_DIR/agents/$writer_free_agent/$writer_free_agent.md" subagent '*' deny || fail "$writer_free_agent must not launch nested agents"
 done
-grep -q '^agent: start-project$' "$start_command" || fail "command must select start-project"
+grep -q '^agent: start-project$' "$start_command" || fail "command must use start-project"
 grep -q '^subagent: false$' "$start_command" || fail "command must stay in current session"
 grep -q 'current project-empty directory' "$start_command" || fail "command must support project-empty current directory"
 grep -q 'project-scaffolding' "$start_command" || fail "command must load project-scaffolding"
@@ -118,6 +118,20 @@ if grep -q 'VCS initialization, commits, pushes, remotes, and history changes' "
   fail "agent still forbids all VCS actions"
 fi
 pass "start-project contract"
+
+# --- todo command contract ---
+todo_command="$REPO_DIR/commands/todo/todo.md"
+assert_file "$todo_command"
+grep -q '^agent: dev$' "$todo_command" || fail "todo command must use dev"
+grep -q '^subagent: false$' "$todo_command" || fail "todo command must stay in current session"
+grep -qF '$ARGUMENTS' "$todo_command" || fail "todo command must accept task arguments"
+grep -q 'project-todo' "$todo_command" || fail "todo command must load project-todo"
+grep -q '\.opencode/TODO\.md' "$todo_command" || fail "todo command must default to .opencode/TODO.md"
+grep -q 'validate-todo.sh' "$todo_command" || fail "todo command must validate the TODO"
+if grep -q '!`' "$todo_command"; then
+  fail "todo command must not contain shell interpolation blocks"
+fi
+pass "todo command contract"
 
 # --- help ---
 "$INSTALL_SH" --help >/dev/null 2>&1 || fail "install --help exit code"
@@ -172,10 +186,24 @@ assert_link "$t/.opencode/skills/openrpc"
 assert_file "$t/.opencode/skills/openrpc/SKILL.md"
 assert_link "$t/.opencode/skills/project-scaffolding"
 assert_file "$t/.opencode/skills/project-scaffolding/SKILL.md"
+assert_link "$t/.opencode/skills/bimi"
+assert_file "$t/.opencode/skills/bimi/SKILL.md"
+assert_link "$t/.opencode/skills/rest"
+assert_file "$t/.opencode/skills/rest/SKILL.md"
+assert_link "$t/.opencode/skills/graphql"
+assert_file "$t/.opencode/skills/graphql/SKILL.md"
+assert_link "$t/.opencode/skills/realtime-streams"
+assert_file "$t/.opencode/skills/realtime-streams/SKILL.md"
+assert_link "$t/.opencode/skills/soap-xml"
+assert_file "$t/.opencode/skills/soap-xml/SKILL.md"
+assert_link "$t/.opencode/skills/http"
+assert_file "$t/.opencode/skills/http/SKILL.md"
 assert_link "$t/.opencode/agents/start-project.md"
 assert_file "$t/.opencode/agents/start-project.md"
 assert_link "$t/.opencode/commands/start-project.md"
 assert_file "$t/.opencode/commands/start-project.md"
+assert_link "$t/.opencode/commands/todo.md"
+assert_file "$t/.opencode/commands/todo.md"
 assert_link "$t/.opencode/bala-d-prata/instructions"
 assert_file "$t/.opencode/opencode.jsonc"
 assert_not_link "$t/.opencode/opencode.jsonc"
@@ -199,7 +227,27 @@ assert_file "$t/.opencode/agents/start-project.md"
 assert_not_link "$t/.opencode/agents/start-project.md"
 assert_file "$t/.opencode/commands/start-project.md"
 assert_not_link "$t/.opencode/commands/start-project.md"
+assert_file "$t/.opencode/commands/todo.md"
+assert_not_link "$t/.opencode/commands/todo.md"
 assert_file "$t/.opencode/skills/mise/SKILL.md"
+assert_dir "$t/.opencode/skills/bimi"
+assert_not_link "$t/.opencode/skills/bimi"
+assert_file "$t/.opencode/skills/bimi/SKILL.md"
+assert_dir "$t/.opencode/skills/rest"
+assert_not_link "$t/.opencode/skills/rest"
+assert_file "$t/.opencode/skills/rest/SKILL.md"
+assert_dir "$t/.opencode/skills/graphql"
+assert_not_link "$t/.opencode/skills/graphql"
+assert_file "$t/.opencode/skills/graphql/SKILL.md"
+assert_dir "$t/.opencode/skills/realtime-streams"
+assert_not_link "$t/.opencode/skills/realtime-streams"
+assert_file "$t/.opencode/skills/realtime-streams/SKILL.md"
+assert_dir "$t/.opencode/skills/soap-xml"
+assert_not_link "$t/.opencode/skills/soap-xml"
+assert_file "$t/.opencode/skills/soap-xml/SKILL.md"
+assert_dir "$t/.opencode/skills/http"
+assert_not_link "$t/.opencode/skills/http"
+assert_file "$t/.opencode/skills/http/SKILL.md"
 assert_dir "$t/.opencode/skills/ama"
 assert_not_link "$t/.opencode/skills/ama"
 assert_file "$t/.opencode/skills/ama/SKILL.md"
@@ -242,6 +290,7 @@ assert_file "$t/.opencode/agents/my-custom.md"
 assert_not_exists "$t/.opencode/agents/ama.md"
 assert_not_exists "$t/.opencode/agents/start-project.md"
 assert_not_exists "$t/.opencode/commands/start-project.md"
+assert_not_exists "$t/.opencode/commands/todo.md"
 assert_not_exists "$t/.opencode/skills/ama"
 assert_not_exists "$t/.opencode/opencode.jsonc"
 assert_not_exists "$t/.opencode/.bala-d-prata.manifest"
@@ -345,10 +394,12 @@ ln -s ../../agents/arch/arch.md "$t/repo/.opencode/agents/arch.md"
 ln -s nowhere "$t/repo/.opencode/agents/custom.md"
 ln -s nowhere "$t/repo/.opencode/agents/start-project.md"
 ln -s nowhere "$t/repo/.opencode/commands/start-project.md"
+ln -s nowhere "$t/repo/.opencode/commands/todo.md"
 (cd "$t/repo" && sh setup/opencode.sh --clean >/dev/null)
 assert_not_exists "$t/repo/.opencode/agents/ama.md"
 assert_not_exists "$t/repo/.opencode/agents/start-project.md"
 assert_not_exists "$t/repo/.opencode/commands/start-project.md"
+assert_not_exists "$t/repo/.opencode/commands/todo.md"
 assert_link "$t/repo/.opencode/agents/arch.md"
 assert_link "$t/repo/.opencode/agents/custom.md"
 pass "setup --clean"
@@ -372,6 +423,8 @@ assert_link "$g/agents/ama.md"
 assert_file "$g/agents/ama.md"
 assert_link "$g/commands/start-project.md"
 assert_file "$g/commands/start-project.md"
+assert_link "$g/commands/todo.md"
+assert_file "$g/commands/todo.md"
 assert_file "$g/bala-d-prata/instructions/core-design-values/AGENTS.md"
 assert_file "$g/opencode.jsonc"
 grep -q "$g/bala-d-prata/instructions/core-design-values/AGENTS.md" "$g/opencode.jsonc" || fail "global config needs absolute instruction paths"
@@ -494,7 +547,7 @@ if command -v jq >/dev/null 2>&1; then
   printf '{"model":"user/model"}\n' > "$t/xdg/opencode/opencode.jsonc"
   g="$t/xdg/opencode"
   (cd "$t/project" && HOME="$t/home" XDG_CONFIG_HOME="$t/xdg" BALA_D_PRATA_REPO="$REPO_DIR" sh "$INSTALL_SH" >/dev/null)
-  jq -e '.model == "user/model" and ((.instructions // []) | length) == 7' "$g/opencode.jsonc" >/dev/null || fail "jq merge did not add missing instructions"
+  jq -e '.model == "user/model" and ( (.instructions // []) | length) == 7' "$g/opencode.jsonc" >/dev/null || fail "jq merge did not add missing instructions"
   pass "jq adds missing instructions array"
 
   # --- unsafe jq targets fall back to a snippet ---
@@ -571,6 +624,106 @@ else
   pass "jq merge tests skipped (jq not installed)"
 fi
 
+# --- Orca skills are opt-in ---
+fake_orca_bin="$tmp_root/fake-orca-bin"
+mkdir -p "$fake_orca_bin"
+for fake_name in orca orca-ide orca-dev; do
+  cat > "$fake_orca_bin/$fake_name" <<'FAKE_ORCA'
+#!/bin/sh
+printf '%s\n' "${0##*/} $*" >> "${ORCA_TEST_LOG:?ORCA_TEST_LOG is required}"
+exit 0
+FAKE_ORCA
+  chmod +x "$fake_orca_bin/$fake_name"
+done
+
+# Disabled by default: even an available CLI must not be called.
+t="$tmp_root/orca-off"
+mkdir -p "$t"
+: > "$t/orca.log"
+(cd "$t" && PATH="$fake_orca_bin:$PATH" ORCA_TEST_LOG="$t/orca.log" ORCA_CLI_COMMAND='' ORCA_DEV_REPO_ROOT='' BALA_D_PRATA_REPO="$REPO_DIR" sh "$INSTALL_SH" --project >/dev/null)
+[ ! -s "$t/orca.log" ] || fail "Orca CLI ran without --with-orca"
+assert_link "$t/.opencode/agents/ama.md"
+assert_not_exists "$t/.opencode/skills/orca-cli"
+pass "orca disabled by default"
+
+# Project opt-in: explicit CLI, eight skills, and --local scope.
+t="$tmp_root/orca-project"
+mkdir -p "$t"
+: > "$t/orca.log"
+(cd "$t" && ORCA_CLI_COMMAND="$fake_orca_bin/orca" ORCA_TEST_LOG="$t/orca.log" BALA_D_PRATA_REPO="$REPO_DIR" sh "$INSTALL_SH" --project --with-orca >"$t/install.out")
+orca_calls=$(wc -l < "$t/orca.log" | tr -d '[:space:]')
+[ "$orca_calls" -eq 1 ] || fail "expected one Orca invocation, got $orca_calls"
+orca_args=$(cat "$t/orca.log")
+case "$orca_args" in
+  "orca skills install "*) ;;
+  *) fail "unexpected Orca invocation: $orca_args" ;;
+esac
+case "$orca_args" in
+  *" --local") ;;
+  *) fail "project Orca install must pass --local: $orca_args" ;;
+esac
+for orca_skill in orca-cli orchestration orca-computer-use orca-linear orca-emulator orca-emulator-android orca-per-workspace-env orca-plugin-authoring; do
+  case "$orca_args" in
+    *" --skill $orca_skill"*) ;;
+    *) fail "missing Orca skill argument: $orca_skill" ;;
+  esac
+done
+assert_not_exists "$t/.opencode/skills/orca-cli"
+assert_not_exists "$t/.opencode/skills/orchestration"
+grep -q '8 skills installed with' "$t/install.out" || fail "Orca install summary missing"
+pass "orca project opt-in"
+
+# Global opt-in: no --local.
+t="$tmp_root/orca-global"
+mkdir -p "$t/home" "$t/xdg" "$t/project"
+: > "$t/orca.log"
+(cd "$t/project" && HOME="$t/home" XDG_CONFIG_HOME="$t/xdg" PATH="$fake_orca_bin:$PATH" ORCA_TEST_LOG="$t/orca.log" ORCA_CLI_COMMAND='' ORCA_DEV_REPO_ROOT='' BALA_D_PRATA_REPO="$REPO_DIR" sh "$INSTALL_SH" --with-orca >/dev/null)
+orca_args=$(cat "$t/orca.log")
+case "$orca_args" in
+  *" --local") fail "global Orca install must not pass --local: $orca_args" ;;
+esac
+assert_file "$t/xdg/opencode/agents/ama.md"
+assert_not_exists "$t/xdg/opencode/skills/orca-cli"
+pass "orca global opt-in"
+
+# Linux resolves orca-ide, never bare orca (which may be the GNOME screen reader).
+if [ "$(uname -s 2>/dev/null)" = 'Linux' ]; then
+  t="$tmp_root/orca-linux"
+  mkdir -p "$t"
+  : > "$t/orca.log"
+  (cd "$t" && ORCA_CLI_COMMAND='' ORCA_DEV_REPO_ROOT='' PATH="$fake_orca_bin:$PATH" ORCA_TEST_LOG="$t/orca.log" BALA_D_PRATA_REPO="$REPO_DIR" sh "$INSTALL_SH" --project --with-orca >/dev/null)
+  grep -q '^orca-ide skills install ' "$t/orca.log" || fail "Linux Orca install must use orca-ide"
+  if grep -q '^orca skills install ' "$t/orca.log"; then
+    fail "Linux Orca install must not use bare orca"
+  fi
+  pass "orca Linux executable resolution"
+fi
+
+# A dev checkout resolves orca-dev when no explicit command is set.
+t="$tmp_root/orca-dev"
+mkdir -p "$t"
+: > "$t/orca.log"
+(cd "$t" && ORCA_CLI_COMMAND='' ORCA_DEV_REPO_ROOT="$t/dev" PATH="$fake_orca_bin:$PATH" ORCA_TEST_LOG="$t/orca.log" BALA_D_PRATA_REPO="$REPO_DIR" sh "$INSTALL_SH" --project --with-orca >/dev/null)
+grep -q '^orca-dev skills install ' "$t/orca.log" || fail "ORCA_DEV_REPO_ROOT must use orca-dev"
+pass "orca dev executable resolution"
+
+# Missing CLI fails before writing any OpenCode artifacts.
+t="$tmp_root/orca-missing"
+mkdir -p "$t"
+if (cd "$t" && ORCA_CLI_COMMAND=/nonexistent/orca BALA_D_PRATA_REPO="$REPO_DIR" sh "$INSTALL_SH" --project --with-orca >/dev/null 2>&1); then
+  fail "expected missing Orca CLI to fail"
+fi
+assert_not_exists "$t/.opencode"
+pass "orca missing CLI fails before writes"
+
+# --with-orca is installation-only.
+t="$tmp_root/orca-uninstall"
+mkdir -p "$t"
+if (cd "$t" && sh "$INSTALL_SH" --project --uninstall --with-orca >/dev/null 2>&1); then
+  fail "expected --with-orca with --uninstall to fail"
+fi
+pass "orca flag rejected outside install"
+
 # --- project scaffolding scripts ---
 sh "$REPO_DIR/skills/project-scaffolding/scripts/test-scaffold-scripts.sh" >/dev/null || fail "project scaffolding script tests"
 pass "project scaffolding scripts"
@@ -578,5 +731,29 @@ pass "project scaffolding scripts"
 # --- openrpc scripts ---
 sh "$REPO_DIR/skills/openrpc/scripts/test-openrpc-scripts.sh" >/dev/null || fail "openrpc script tests"
 pass "openrpc scripts"
+
+# --- bimi scripts ---
+sh "$REPO_DIR/skills/bimi/scripts/test-bimi-scripts.sh" >/dev/null || fail "bimi script tests"
+pass "bimi scripts"
+
+# --- rest scripts ---
+sh "$REPO_DIR/skills/rest/scripts/check-rest-skill.sh" >/dev/null || fail "rest skill check"
+pass "rest skill check"
+
+# --- graphql scripts ---
+sh "$REPO_DIR/skills/graphql/scripts/check-graphql-skill.sh" >/dev/null || fail "graphql skill check"
+pass "graphql skill check"
+
+# --- realtime-streams scripts ---
+sh "$REPO_DIR/skills/realtime-streams/scripts/check-realtime-streams-skill.sh" >/dev/null || fail "realtime-streams skill check"
+pass "realtime-streams skill check"
+
+# --- soap-xml scripts ---
+sh "$REPO_DIR/skills/soap-xml/scripts/check-soap-xml-skill.sh" >/dev/null || fail "soap-xml skill check"
+pass "soap-xml skill check"
+
+# --- http scripts ---
+sh "$REPO_DIR/skills/http/scripts/check-http-skill.sh" >/dev/null || fail "http skill check"
+pass "http skill check"
 
 printf '\nAll tests passed.\n'

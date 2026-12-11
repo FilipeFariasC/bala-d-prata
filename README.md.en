@@ -663,6 +663,7 @@ To configure this collection's own checkout, use
 | `--link` | Create relative symlinks to the checkout (local default) |
 | `--copy` | Copy files into the selected OpenCode directory |
 | `--no-instructions` | Skip instructions and generated config |
+| `--with-orca` | Install the documented Orca skills through the Orca CLI (disabled by default) |
 | `--force` | Back up conflicting paths in the selected root and replace them |
 | `--uninstall` | Remove only artifacts owned by the selected scope's manifest |
 | `--clean` | Remove only dangling symlinks owned by that manifest |
@@ -702,6 +703,43 @@ Uninstall preserves an auto-merged config and its entries; backups remain for
 manual restoration. Both global and project installs may coexist. OpenCode gives
 project definitions precedence over global definitions with the same ID.
 
+#### Orca skills (optional)
+
+`--with-orca` is disabled by default. When enabled, the installer delegates to
+the Orca CLI's own skill installer with the eight documented skills:
+
+```sh
+orca skills install \
+  --skill orca-cli --skill orchestration --skill orca-computer-use \
+  --skill orca-linear --skill orca-emulator --skill orca-emulator-android \
+  --skill orca-per-workspace-env --skill orca-plugin-authoring
+```
+
+- The default global scope uses Orca's global skill installation; `--project`
+  adds `--local`.
+- On Linux the installer uses `orca-ide` because `/usr/bin/orca` may be the
+  GNOME screen reader. Set `ORCA_CLI_COMMAND` to choose another executable.
+- Only skill packages are installed. Install the Orca application and CLI
+  separately from <https://orca.dev/download>.
+- Orca installs them into its shared `.agents/skills` folder and the agent
+  folders it detects. This repository does not link them into
+  `.opencode/skills` or register them in `setup/opencode.sh`; Orca manages
+  their discovery and updates.
+- `install.sh --uninstall` does not remove Orca-managed skills. Remove them
+  through Orca's Skills page.
+
+```sh
+# install this collection plus the documented Orca skills
+./install.sh --with-orca
+
+# project scope
+cd /path/to/project
+~/bala-d-prata/install.sh --project --with-orca
+
+# piped global install
+curl -fsSL https://ai.filipefariasc.dev/install | "$SHELL" -s -- --with-orca
+```
+
 #### Environment variables
 
 | Variable | Default | Description |
@@ -711,6 +749,7 @@ project definitions precedence over global definitions with the same ID.
 | `BALA_D_PRATA_JQ` | `jq` | jq executable used for optional global config merging |
 | `BALA_D_PRATA_REPO` | GitHub Git URL (fallback: GitLab) | Clone source used in piped mode |
 | `BALA_D_PRATA_REF` | `main` | Branch/tag/commit to install in piped mode |
+| `ORCA_CLI_COMMAND` | `orca-ide` on Linux; `orca` elsewhere | Orca CLI executable used by `--with-orca` |
 
 #### Examples
 
@@ -729,6 +768,9 @@ project definitions precedence over global definitions with the same ID.
 
 # install without instructions/generated config
 ./install.sh --no-instructions
+
+# install the documented Orca skills too
+./install.sh --with-orca
 
 # reinstall and back up conflicts before replacing
 ./install.sh --force
@@ -787,6 +829,13 @@ the canonical artifacts:
 | `.opencode/skills/node-package-manager` | `skills/node-package-manager` |
 | `.opencode/skills/openrpc`      | `skills/openrpc`                  |
 | `.opencode/skills/project-scaffolding` | `skills/project-scaffolding` |
+| `.opencode/skills/bimi`           | `skills/bimi`                     |
+| `.opencode/skills/design-patterns` | `skills/design-patterns`          |
+| `.opencode/skills/rest`           | `skills/rest`                     |
+| `.opencode/skills/graphql`        | `skills/graphql`                  |
+| `.opencode/skills/realtime-streams` | `skills/realtime-streams`       |
+| `.opencode/skills/soap-xml`       | `skills/soap-xml`                 |
+| `.opencode/skills/http`           | `skills/http`                     |
 | `.opencode/skills/devsecops`      | `skills/devsecops`                |
 | `.opencode/skills/containers`     | `skills/containers`               |
 | `.opencode/skills/kubernetes`     | `skills/kubernetes`               |
@@ -812,6 +861,7 @@ the canonical artifacts:
 | `.opencode/commands/spec.md`      | `commands/spec/spec.md`           |
 | `.opencode/commands/start-project.md` | `commands/start-project/start-project.md` |
 | `.opencode/commands/sysadmin.md`  | `commands/sysadmin/sysadmin.md`   |
+| `.opencode/commands/todo.md`      | `commands/todo/todo.md`           |
 | `opencode.jsonc`                  | `config/opencode.jsonc`           |
 
 The canonical `opencode.jsonc` declares `instructions` with the design,
@@ -863,6 +913,13 @@ largest files):
   Application implementation stays with `/dev`.
 - `/dev <request>` runs the senior development agent: assesses risk, loads
   applicable skills, implements, verifies, and reports evidence.
+- `/todo <task>` adds a task to the canonical project TODO (`TODO.md`,
+  `.opencode/TODO.md`, `docs/TODO.md`, or `TODO/*.md`), creating
+  `.opencode/TODO.md` when none exists. It assigns the next stable `T-###` ID,
+  defaults to `## Next`/`P2`, honors explicit priority/section/context, updates
+  `Last updated`, validates the file, and reports the exact line. It never
+  commits; `.opencode/TODO.md` is local-only unless the user asks for a shared
+  root `TODO.md`.
 - `/arch <request>` runs the read-only senior software architect: compares viable
   options against the project's current architecture and constraints and proposes
   an ADR, module boundaries and contracts, risks, and implementation slicing,
@@ -1006,6 +1063,42 @@ largest files):
   (Cloudflare Workers RPC): schemas, error models, protocol selection/bridging,
   backward compatibility, typed client/server generation, and offline structural
   validation.
+- The `bimi` skill guides production BIMI (Brand Indicators for Message
+  Identification): DMARC readiness, SVG Tiny PS logo conversion and validation,
+  DNS records for organizational domains and subdomains, VMC/CMC evidence for
+  Gmail and Apple Mail, public HTTPS cloud hosting, and staged rollout with
+  rollback. It includes an offline SVG validator/converter and complements
+  `network`, `cloud-security`, `documentation`, and `devsecops`.
+- The `design-patterns` skill selects, structures, and audits Gang of Four and
+  non-GoF patterns without tying them to a framework or language. It covers
+  creational, structural, behavioral, domain, persistence, integration,
+  distributed, concurrency, and performance patterns, with selection guidance,
+  refactoring paths, and review checklists. It includes an offline structural
+  check and complements `core-design-values`, `testing`, `documentation`, and
+  architecture skills.
+- The `rest` skill designs and audits production-grade RESTful APIs: resource
+  modeling, URI hierarchy, HATEOAS links, bounded pagination/filtering/sorting,
+  content negotiation, RFC 9457 problem details, backward-compatible versioning,
+  and contract validation. It complements HTTP standards guidance, `web-backend`,
+  `versioning`, and `testing`.
+- The `graphql` skill designs and audits production GraphQL schemas, resolvers,
+  and Apollo/Relay clients: schema-first SDL, field-level authz, query depth and
+  cost limits, per-request DataLoader batching, Relay cursor connections,
+  persisted queries, partial error handling, and normalized client caches.
+- The `realtime-streams` skill implements and reviews WebSockets, SSE, and
+  streaming HTTP: handshake/upgrade auth, frame handling, heartbeats, bounded
+  backpressure and slow-consumer policies, SSE `Last-Event-ID` resume, client
+  reconnect patterns, and pub/sub fanout scaling. It keeps one shared contract
+  with protocol-specific references.
+- The `soap-xml` skill designs and audits SOAP/XML and WSDL services for legacy
+  enterprise integrations and current B2B standards: contract-first XSD/WSDL,
+  SOAP 1.1/1.2 envelopes and faults, namespaces, WS-Security, XXE-safe parsing,
+  MTOM, SOAP-to-REST facades, and schema-compatible evolution.
+- The `http` skill covers production HTTP clients, servers, middleware, and
+  gateways: semantics, headers, caching/cookies, RFC 9457 problem+json,
+  connection reuse, waterfall prevention, timeouts, bounded retries,
+  idempotency keys, circuit breakers, HSTS/CSP/CORS/SSRF defenses, and
+  schema/contract validation.
 - The `network` skill provides guidance for analyzing, designing, implementing,
   and reviewing cloud and on-premises networks: VPC/VNet topologies, routing
   (BGP/OSPF), segmentation, firewalls, DNS, load balancing, Nginx design

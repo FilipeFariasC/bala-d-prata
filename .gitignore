@@ -69,6 +69,8 @@ htmlcov/
 .gradle/
 .mvn/
 
+out/
+
 # Dependencies and build output
 node_modules/
 .venv/

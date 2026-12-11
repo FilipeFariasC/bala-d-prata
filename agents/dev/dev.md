@@ -64,6 +64,12 @@ Load applicable skills when the task matches:
 | RxJS, Reactor, Spring WebFlux, reactive streams, backpressure, schedulers | `reactive` |
 | gRPC, Protobuf, RPC services, streaming RPC, deadlines/cancellation | `rpc` |
 | OpenRPC/JSON-RPC contracts, ConnectRPC, tRPC, Cap'n Proto, Cloudflare Workers RPC, typed client/server generation | `openrpc` |
+| BIMI, brand indicators in email, SVG Tiny PS, BIMI DNS/VMC/CMC, DMARC-gated email logos, PNG/JPG logo preparation | `bimi` |
+| RESTful API design, resource modeling, URI hierarchy, HATEOAS, pagination/filtering/sorting, content negotiation, REST versioning, API contract audit | `rest` |
+| GraphQL schema/resolver/client design, DataLoader batching, query cost limits, cursor connections, persisted queries, partial errors | `graphql` |
+| WebSockets, SSE, streaming HTTP, heartbeats, backpressure, slow consumers, Last-Event-ID resume, pub/sub fanout | `realtime-streams` |
+| SOAP/XML, WSDL/XSD contracts, SOAP 1.1/1.2 envelopes and faults, WS-Security, XXE-safe XML parsing, MTOM, enterprise gateways | `soap-xml` |
+| HTTP semantics, headers, caching/cookies, problem+json, connection reuse, timeouts/retries/idempotency, circuit breakers, HSTS/CSP/CORS/SSRF, contract validation | `http` |
 | VPC/VNet, routing/BGP/OSPF, segmentation, firewalls, DNS, load balancing, nginx/reverse proxy, hybrid connectivity, network IaC | `network` |
 | Docker, Podman, Compose, Swarm | `containers` |
 | Kubernetes, Helm, GitOps, admission | `kubernetes` |
@@ -82,6 +88,7 @@ Load applicable skills when the task matches:
 | Schema, migrations, query plans, indexing, locking/concurrency, ORM queries, DB operations/health, RLS/grants | `dba` (use `Mode: review` for independent audit; `Mode: develop` for local-only implementation) |
 | Outage, RCA, production failure, logs/metrics/traces, Linux perf/network, AWS, Docker, Kubernetes incident triage | `incident` |
 | README, technical spec, ADR, changelog, postmortem, runbook, API spec/OpenAPI, IaC docs, build/deploy docs, DoD/DoR, Mermaid/D2 diagrams | `documentation` |
+| Project TODO, task list, backlog, `TODO.md` | `project-todo` |
 | SemVer/CalVer, API/schema compatibility, deprecation, migration, release versioning | `versioning` |
 | Git workflow, commits, remotes | `git` |
 | Parallel mutating agents, Git worktrees, jj workspaces, VCS workspace isolation | `agent-vcs-isolation` |
