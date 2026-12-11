@@ -875,6 +875,7 @@ para os artefatos canônicos:
 | `.opencode/commands/spec.md`      | `commands/spec/spec.md`           |
 | `.opencode/commands/start-project.md` | `commands/start-project/start-project.md` |
 | `.opencode/commands/sysadmin.md`  | `commands/sysadmin/sysadmin.md`   |
+| `.opencode/commands/todo.md`      | `commands/todo/todo.md`           |
 | `opencode.jsonc`                  | `config/opencode.jsonc`           |
 
 O `opencode.jsonc` canônico declara `instructions` com as regras de design,
@@ -926,6 +927,13 @@ skills e maiores arquivos):
   permanece com `/dev`.
 - `/dev <pedido>` executa o agente de desenvolvimento sênior: avalia risco,
   carrega skills aplicáveis, implementa, verifica e reporta evidências.
+- `/todo <tarefa>` adiciona uma tarefa ao TODO canônico do projeto (`TODO.md`,
+  `.opencode/TODO.md`, `docs/TODO.md` ou `TODO/*.md`), criando
+  `.opencode/TODO.md` quando não existir. Atribui o próximo ID estável `T-###`,
+  usa `## Next`/`P2` por padrão, respeita prioridade/seção/contexto explícitos,
+  atualiza `Last updated`, valida o arquivo e reporta a linha exata. Nunca faz
+  commit; `.opencode/TODO.md` é local, a menos que o usuário peça um `TODO.md`
+  compartilhado na raiz.
 - `/arch <pedido>` executa o agente arquiteto de software somente leitura:
   compara opções viáveis contra a arquitetura e restrições do projeto e propõe
   ADR, fronteiras/contratos de módulos, riscos e fatiamento de implementação,

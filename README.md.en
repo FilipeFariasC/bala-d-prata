@@ -861,6 +861,7 @@ the canonical artifacts:
 | `.opencode/commands/spec.md`      | `commands/spec/spec.md`           |
 | `.opencode/commands/start-project.md` | `commands/start-project/start-project.md` |
 | `.opencode/commands/sysadmin.md`  | `commands/sysadmin/sysadmin.md`   |
+| `.opencode/commands/todo.md`      | `commands/todo/todo.md`           |
 | `opencode.jsonc`                  | `config/opencode.jsonc`           |
 
 The canonical `opencode.jsonc` declares `instructions` with the design,
@@ -912,6 +913,13 @@ largest files):
   Application implementation stays with `/dev`.
 - `/dev <request>` runs the senior development agent: assesses risk, loads
   applicable skills, implements, verifies, and reports evidence.
+- `/todo <task>` adds a task to the canonical project TODO (`TODO.md`,
+  `.opencode/TODO.md`, `docs/TODO.md`, or `TODO/*.md`), creating
+  `.opencode/TODO.md` when none exists. It assigns the next stable `T-###` ID,
+  defaults to `## Next`/`P2`, honors explicit priority/section/context, updates
+  `Last updated`, validates the file, and reports the exact line. It never
+  commits; `.opencode/TODO.md` is local-only unless the user asks for a shared
+  root `TODO.md`.
 - `/arch <request>` runs the read-only senior software architect: compares viable
   options against the project's current architecture and constraints and proposes
   an ADR, module boundaries and contracts, risks, and implementation slicing,

@@ -109,6 +109,7 @@ pairs='
 .opencode/commands/spec.md|commands/spec/spec.md
 .opencode/commands/start-project.md|commands/start-project/start-project.md
 .opencode/commands/sysadmin.md|commands/sysadmin/sysadmin.md
+.opencode/commands/todo.md|commands/todo/todo.md
 opencode.jsonc|config/opencode.jsonc
 '
 
