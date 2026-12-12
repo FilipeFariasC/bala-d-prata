@@ -913,13 +913,13 @@ largest files):
   Application implementation stays with `/dev`.
 - `/dev <request>` runs the senior development agent: assesses risk, loads
   applicable skills, implements, verifies, and reports evidence.
-- `/todo <task>` adds a task to the canonical project TODO (`TODO.md`,
-  `.opencode/TODO.md`, `docs/TODO.md`, or `TODO/*.md`), creating
-  `.opencode/TODO.md` when none exists. It assigns the next stable `T-###` ID,
-  defaults to `## Next`/`P2`, honors explicit priority/section/context, updates
-  `Last updated`, validates the file, and reports the exact line. It never
-  commits; `.opencode/TODO.md` is local-only unless the user asks for a shared
-  root `TODO.md`.
+- `/todo <task>` adds one task file at
+  `.opencode/todo/<status>/<priority>_<topic>.md`. It defaults to `next`/`P2`,
+  derives the topic from the title, honors explicit status/priority/topic/
+  context/blocker hints, assigns the next stable `T-###` ID, validates the
+  tree, and reports the path. It never commits; `.opencode/todo` is local-only
+  unless the user chooses a tracked root. Legacy `TODO.md` files are migrated
+  with preserved IDs rather than edited in place.
 - `/arch <request>` runs the read-only senior software architect: compares viable
   options against the project's current architecture and constraints and proposes
   an ADR, module boundaries and contracts, risks, and implementation slicing,
@@ -1035,10 +1035,10 @@ largest files):
   fallbacks, update lifecycle safety, push notifications, background sync, and
   iOS-specific constraints. It complements `web-frontend` and `web-backend`,
   reusing their references instead of duplicating them.
-- The `project-todo` skill standardizes project task lists (`.opencode/TODO.md`
-  or root `TODO.md`): create, add, update, reprioritize, complete, archive, and
-  validate tasks with stable IDs, priorities, and dates. It complements
-  `project-discipline` and `docs`.
+- The `project-todo` skill stores one Markdown task per file under
+  `.opencode/todo/<status>/<priority>_<topic>.md`: create, add, move, complete,
+  migrate legacy `TODO.md`, and validate tasks with stable IDs and dates. It
+  complements `project-discipline` and `docs`.
 - The `shell` skill provides senior guidance for POSIX `sh` scripts (IEEE Std
   1003.1-2017) and read-only Unix/Linux/BSD system analysis (CPU, virtual
   memory, block I/O, filesystems, networking, and kernel/process internals),

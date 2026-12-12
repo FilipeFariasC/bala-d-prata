@@ -927,13 +927,13 @@ skills e maiores arquivos):
   permanece com `/dev`.
 - `/dev <pedido>` executa o agente de desenvolvimento sênior: avalia risco,
   carrega skills aplicáveis, implementa, verifica e reporta evidências.
-- `/todo <tarefa>` adiciona uma tarefa ao TODO canônico do projeto (`TODO.md`,
-  `.opencode/TODO.md`, `docs/TODO.md` ou `TODO/*.md`), criando
-  `.opencode/TODO.md` quando não existir. Atribui o próximo ID estável `T-###`,
-  usa `## Next`/`P2` por padrão, respeita prioridade/seção/contexto explícitos,
-  atualiza `Last updated`, valida o arquivo e reporta a linha exata. Nunca faz
-  commit; `.opencode/TODO.md` é local, a menos que o usuário peça um `TODO.md`
-  compartilhado na raiz.
+- `/todo <tarefa>` adiciona um arquivo de tarefa em
+  `.opencode/todo/<status>/<priority>_<topic>.md`. Usa `next`/`P2` por padrão,
+  deriva o tópico do título, respeita status/prioridade/tópico/contexto/
+  bloqueio explícitos, atribui o próximo ID estável `T-###`, valida a árvore e
+  reporta o caminho. Nunca faz commit; `.opencode/todo` é local, a menos que o
+  usuário escolha uma raiz versionada. `TODO.md` legados são migrados com IDs
+  preservados, não editados no lugar.
 - `/arch <pedido>` executa o agente arquiteto de software somente leitura:
   compara opções viáveis contra a arquitetura e restrições do projeto e propõe
   ADR, fronteiras/contratos de módulos, riscos e fatiamento de implementação,
@@ -1049,10 +1049,10 @@ skills e maiores arquivos):
   e fallback offline, segurança de atualização, push notifications, background
   sync e restrições de iOS. Complementa `web-frontend` e `web-backend`; reutiliza
   suas referências em vez de duplicar.
-- A skill `project-todo` padroniza listas de tarefas do projeto (`.opencode/TODO.md`
-  ou `TODO.md` na raiz): criar, adicionar, atualizar, repriorizar, concluir,
-  arquivar e validar tarefas com IDs estáveis, prioridade e datas. Complementa
-  `project-discipline` e `docs`.
+- A skill `project-todo` armazena uma tarefa por arquivo Markdown em
+  `.opencode/todo/<status>/<priority>_<topic>.md`: criar, adicionar, mover,
+  concluir, migrar `TODO.md` legado e validar tarefas com IDs estáveis e datas.
+  Complementa `project-discipline` e `docs`.
 - A skill `shell` fornece orientação sênior para scripts POSIX `sh` (IEEE Std
   1003.1-2017) e análise read-only de sistemas Unix/Linux/BSD (CPU, memória
   virtual, I/O de bloco, filesystems, rede e internos de kernel/processos), sem

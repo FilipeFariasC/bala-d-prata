@@ -1,23 +1,23 @@
 ---
-description: "Add a task to the canonical project TODO with stable ID, priority, section, and validation"
+description: "Add a task under .opencode/todo/<status>/<priority>_<topic>.md with a stable ID, priority, section, and validation"
 agent: dev
 subagent: false
 ---
 
-Add the following task to the project TODO using the `project-todo` skill.
+Add the following task to the project TODO tree using the `project-todo` skill.
 
 Task: $ARGUMENTS
 
 Follow these rules:
 1. If the task is empty, ask for a one-line actionable title and stop without editing.
-2. Read the skill's `references/format.md`, then discover the canonical TODO first: `TODO.md`, `.opencode/TODO.md`, `docs/TODO.md`, then `TODO/*.md`. If none exists, create `.opencode/TODO.md` from the skill's template. If more than one exists, report them and ask which is canonical; never create a parallel list.
-3. Use `.opencode/TODO.md` for local/OpenCode-only tasks (it may be gitignored). If the user says shared, committed, or versioned, use root `TODO.md` and say why.
-4. Honor an explicit priority (`P0`–`P3`) and section (`In progress`, `Next`, `Blocked`, `Backlog`). Default to `## Next` and `P2`.
-5. Reject duplicates by ID/title and report the existing ID instead of adding.
-6. Assign the next unused `T-###` ID; keep the task on one line; add context (issue/PR, owner, due date, blocker) only when supplied.
-7. Update `Last updated: YYYY-MM-DD` to today.
+2. Use one Markdown file per task: `.opencode/todo/<status>/<priority>_<topic>.md`. Statuses are `backlog`, `next`, `in-progress`, `blocked`, `done`; priorities are `P0`–`P3`; the topic is a lowercase kebab slug derived from the title. The path is authoritative; never duplicate status, priority, or topic inside the file.
+3. Parse explicit status, priority, topic, context, blocker, completion date, or outcome from the request. Default to `next` and `P2`. Honor `--topic`, `--context`, `--blocked-by`, `--completed`, and `--outcome` hints.
+4. Require a blocker reason for `blocked`. For `done`, default `Completed` to today and `Outcome` to `completed` unless the user says cancelled.
+5. Run `scripts/add-task.sh` from the loaded `project-todo` skill directory with the parsed values. It assigns the next stable `T-###` ID, creates directories, handles topic collisions, and writes the validated task file. Never overwrite an existing task.
+6. If the request is to move, reprioritize, or complete an existing task, find it by ID and use `scripts/move-task.sh` instead of creating a duplicate.
+7. If a legacy `TODO.md` exists and the task tree does not, recommend `scripts/migrate-todo.sh` to preserve IDs; do not silently create a parallel list.
 8. Never write secrets, credentials, customer data, or PII.
-9. Validate the file with the `project-todo` skill's `scripts/validate-todo.sh <file>` and fix format errors before reporting.
+9. Run `scripts/validate-todo.sh .opencode/todo` and fix all findings before reporting.
 10. Do not commit, push, or modify unrelated files.
 
-Report the file path, task ID, section/priority, exact added line, and validation result.
+Report the file path, task ID, status/priority/topic, and validation result.

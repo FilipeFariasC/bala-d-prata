@@ -88,7 +88,7 @@ Load applicable skills when the task matches:
 | Schema, migrations, query plans, indexing, locking/concurrency, ORM queries, DB operations/health, RLS/grants | `dba` (use `Mode: review` for independent audit; `Mode: develop` for local-only implementation) |
 | Outage, RCA, production failure, logs/metrics/traces, Linux perf/network, AWS, Docker, Kubernetes incident triage | `incident` |
 | README, technical spec, ADR, changelog, postmortem, runbook, API spec/OpenAPI, IaC docs, build/deploy docs, DoD/DoR, Mermaid/D2 diagrams | `documentation` |
-| Project TODO, task list, backlog, `TODO.md` | `project-todo` |
+| Project TODO, task files, backlog, `.opencode/todo` | `project-todo` |
 | SemVer/CalVer, API/schema compatibility, deprecation, migration, release versioning | `versioning` |
 | Git workflow, commits, remotes | `git` |
 | Parallel mutating agents, Git worktrees, jj workspaces, VCS workspace isolation | `agent-vcs-isolation` |

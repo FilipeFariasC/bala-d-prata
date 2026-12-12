@@ -126,8 +126,10 @@ grep -q '^agent: dev$' "$todo_command" || fail "todo command must use dev"
 grep -q '^subagent: false$' "$todo_command" || fail "todo command must stay in current session"
 grep -qF '$ARGUMENTS' "$todo_command" || fail "todo command must accept task arguments"
 grep -q 'project-todo' "$todo_command" || fail "todo command must load project-todo"
-grep -q '\.opencode/TODO\.md' "$todo_command" || fail "todo command must default to .opencode/TODO.md"
-grep -q 'validate-todo.sh' "$todo_command" || fail "todo command must validate the TODO"
+grep -qF '.opencode/todo/' "$todo_command" || fail "todo command must use the task-file tree"
+grep -q 'add-task.sh' "$todo_command" || fail "todo command must use add-task.sh"
+grep -q 'move-task.sh' "$todo_command" || fail "todo command must use move-task.sh"
+grep -q 'validate-todo.sh' "$todo_command" || fail "todo command must validate the tree"
 if grep -q '!`' "$todo_command"; then
   fail "todo command must not contain shell interpolation blocks"
 fi
@@ -735,6 +737,10 @@ pass "openrpc scripts"
 # --- bimi scripts ---
 sh "$REPO_DIR/skills/bimi/scripts/test-bimi-scripts.sh" >/dev/null || fail "bimi script tests"
 pass "bimi scripts"
+
+# --- project-todo scripts ---
+sh "$REPO_DIR/skills/project-todo/scripts/test-project-todo-scripts.sh" >/dev/null || fail "project-todo script tests"
+pass "project-todo scripts"
 
 # --- rest scripts ---
 sh "$REPO_DIR/skills/rest/scripts/check-rest-skill.sh" >/dev/null || fail "rest skill check"
