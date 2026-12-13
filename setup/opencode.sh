@@ -83,6 +83,7 @@ pairs='
 .opencode/skills/ci-cd-security|skills/ci-cd-security
 .opencode/skills/zero-trust-access|skills/zero-trust-access
 .opencode/skills/web-frontend|skills/web-frontend
+.opencode/skills/brand-identity|skills/brand-identity
 .opencode/skills/web-backend|skills/web-backend
 .opencode/skills/web-components|skills/web-components
 .opencode/skills/pwa|skills/pwa

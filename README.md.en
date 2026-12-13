@@ -191,9 +191,9 @@ Core behavior (see the canonical file for the full workflow):
 - **Final report:** what was added/changed, why, tests added, documentation
   written, questions, checks run, and checks not run.
 
-The agent composes existing skills (`web-frontend`, `web-components`, `web-backend`,
-`java`, `spring`, the `devsecops` family, `git`) when applicable; there is no
-dedicated `dev` skill to avoid duplication.
+The agent composes existing skills (`web-frontend`, `web-components`,
+`brand-identity`, `web-backend`, `java`, `spring`, the `devsecops` family, `git`)
+when applicable; there is no dedicated `dev` skill to avoid duplication.
 
 The `/dev` command lives in [`commands/dev/dev.md`](commands/dev/dev.md):
 
@@ -846,6 +846,7 @@ the canonical artifacts:
 | `.opencode/skills/web-frontend`   | `skills/web-frontend`             |
 | `.opencode/skills/web-backend`    | `skills/web-backend`              |
 | `.opencode/skills/web-components` | `skills/web-components`           |
+| `.opencode/skills/brand-identity` | `skills/brand-identity`           |
 | `.opencode/skills/pwa`            | `skills/pwa`                      |
 | `.opencode/skills/testing`        | `skills/testing`                  |
 | `.opencode/skills/documentation`  | `skills/documentation`            |
@@ -1030,6 +1031,12 @@ largest files):
   slots, custom events, form-associated elements, DSD/SSR, performance, and
   testing. It complements `web-frontend` and `web-backend` without duplicating
   their general references.
+- The `brand-identity` skill enforces brand identification, design tokens, and
+  UI/UX consistency across websites, web apps, HTML emails, logos/SVGs, social
+  assets, and microcopy. It covers source-of-truth discovery, token systems,
+  accessible UI patterns, vector-asset standards, email branding, voice, and
+  pre-delivery audits. It complements `web-frontend`, `web-components`, `bimi`,
+  `documentation`, and the repository's standards guidance.
 - The `pwa` skill provides senior Progressive Web App guidance: Web App Manifest
   and installability, service worker lifecycle, caching strategies and offline
   fallbacks, update lifecycle safety, push notifications, background sync, and

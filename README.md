@@ -194,9 +194,9 @@ Comportamento principal (veja o arquivo canônico para o fluxo completo):
 - **Relatório final:** o que foi adicionado/alterado, por que, testes adicionados,
   documentação escrita, perguntas, checks executados e checks não executados.
 
-O agente compõe skills existentes (`web-frontend`, `web-components`, `web-backend`,
-`java`, `spring`, família `devsecops`, `git`) quando aplicáveis; não há skill
-`dev` dedicada para evitar duplicação.
+O agente compõe skills existentes (`web-frontend`, `web-components`,
+`brand-identity`, `web-backend`, `java`, `spring`, família `devsecops`, `git`)
+quando aplicáveis; não há skill `dev` dedicada para evitar duplicação.
 
 O comando `/dev` fica em [`commands/dev/dev.md`](commands/dev/dev.md):
 
@@ -860,6 +860,7 @@ para os artefatos canônicos:
 | `.opencode/skills/web-frontend`   | `skills/web-frontend`             |
 | `.opencode/skills/web-backend`    | `skills/web-backend`              |
 | `.opencode/skills/web-components` | `skills/web-components`           |
+| `.opencode/skills/brand-identity` | `skills/brand-identity`           |
 | `.opencode/skills/pwa`            | `skills/pwa`                      |
 | `.opencode/skills/testing`        | `skills/testing`                  |
 | `.opencode/skills/documentation`  | `skills/documentation`            |
@@ -1044,6 +1045,12 @@ skills e maiores arquivos):
   i18n/RTL, slots, eventos customizados, formulários associados, DSD/SSR,
   performance e testes. Complementa `web-frontend` e `web-backend`; não duplica
   suas referências gerais.
+- A skill `brand-identity` aplica identificação de marca, design tokens e
+  consistência de UI/UX em sites, aplicações web, e-mails HTML, logos/SVGs,
+  ativos sociais e microcopy. Cobre descoberta da fonte de verdade, sistema de
+  tokens, padrões de UI acessíveis, SVG e ativos, branding de e-mail, voz e
+  auditoria pré-entrega. Complementa `web-frontend`, `web-components`, `bimi`,
+  `documentation` e as orientações de standards do repositório.
 - A skill `pwa` fornece orientação sênior para Progressive Web Apps: Web App
   Manifest e installability, ciclo de vida de service worker, estratégias de cache
   e fallback offline, segurança de atualização, push notifications, background

@@ -51,6 +51,7 @@ Load applicable skills when the task matches:
 |---|---|
 | Angular, Vue, Svelte, Tailwind, Hotwire/Turbo/Stimulus, browser UI | `web-frontend` |
 | Custom elements, Shadow DOM, slots, CSS parts, Web Components, design-system components | `web-components` |
+| Brand identity, design tokens, UI/UX consistency, logos/SVGs, email templates, social assets, microcopy | `brand-identity` |
 | PWA, service worker, manifest, installability, offline, push, background sync | `pwa` |
 | Express, NestJS, Rails server, HTTP API | `web-backend` |
 | Pure Java, JDK, JVM diagnostics, Java 8/11/17/21/25 | `java` |
