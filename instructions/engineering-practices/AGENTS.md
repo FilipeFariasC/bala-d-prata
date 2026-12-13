@@ -122,6 +122,23 @@ authorize rewriting unrelated code.
   openly with reason; never skip/disable to hide failure.
 - **CI.** Full suite in CI; no bypass; failing test blocks merge.
 
+## Standards and interoperability
+
+- **Use authoritative standards.** Identify applicable standards, profiles, and
+  registries; use `consortium` for IEEE, W3C, WHATWG, IETF, OASIS/OMG, Ecma,
+  Unicode, IANA, and ICANN selection and interpretation. Keep protocol-specific
+  implementation guidance in the relevant technology skill.
+- **Verify status and scope.** Check edition, status, amendments, errata, and
+  retrieval date; distinguish final standards from drafts, living standards, and
+  registry entries. Record what could not be verified offline.
+- **Implement normative requirements deliberately.** Apply
+  `MUST`/`SHOULD`/`MAY` as written; document deviations and tradeoffs. Never
+  claim standards conformance without contract or interoperability evidence.
+- **Resolve overlap explicitly.** Map cross-SDO dependencies and conflicts;
+  preserve compatibility or document migration and deprecation. Include
+  security, privacy, accessibility, and internationalization in selection and
+  review. Standards support engineering judgment; they do not replace it.
+
 ## Computer science fundamentals
 
 - **Correctness.** Invariants; pre/postconditions; contracts; edge cases;

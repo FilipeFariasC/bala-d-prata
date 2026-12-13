@@ -845,6 +845,7 @@ para os artefatos canônicos:
 | `.opencode/skills/project-scaffolding` | `skills/project-scaffolding` |
 | `.opencode/skills/bimi`           | `skills/bimi`                     |
 | `.opencode/skills/design-patterns` | `skills/design-patterns`          |
+| `.opencode/skills/consortium`      | `skills/consortium`               |
 | `.opencode/skills/rest`           | `skills/rest`                     |
 | `.opencode/skills/graphql`        | `skills/graphql`                  |
 | `.opencode/skills/realtime-streams` | `skills/realtime-streams`       |
@@ -1095,6 +1096,13 @@ skills e maiores arquivos):
   refactoring e checklists de revisão. Inclui verificação estrutural offline e
   complementa `core-design-values`, `testing`, `documentation` e skills de
   arquitetura.
+- A skill `consortium` seleciona, interpreta e aplica standards, padrões e boas
+  práticas de IEEE, W3C, WHATWG, IETF, OASIS/OMG, Ecma, Unicode, IANA e ICANN em
+  arquiteturas, APIs, protocolos, formatos de dados, identificadores e código.
+  Cobre status/versão de normas, resolução de sobreposições, conformidade,
+  compatibilidade, segurança, privacidade, acessibilidade, internacionalização
+  e interoperabilidade. Inclui verificação estrutural offline e complementa
+  `engineering-practices` e skills de tecnologia específicas.
 - A skill `rest` projeta e audita APIs RESTful production-grade: modelagem de
   recursos, hierarquia de URIs, links HATEOAS, paginação/filtro/ordenação
   limitados, negociação de conteúdo, problem details RFC 9457, versionamento

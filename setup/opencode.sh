@@ -66,6 +66,7 @@ pairs='
 .opencode/skills/project-scaffolding|skills/project-scaffolding
 .opencode/skills/bimi|skills/bimi
 .opencode/skills/design-patterns|skills/design-patterns
+.opencode/skills/consortium|skills/consortium
 .opencode/skills/rest|skills/rest
 .opencode/skills/graphql|skills/graphql
 .opencode/skills/realtime-streams|skills/realtime-streams
