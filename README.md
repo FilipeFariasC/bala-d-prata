@@ -1121,7 +1121,7 @@ skills e maiores arquivos):
   troubleshooting. Complementa `cloud-security`, `infrastructure-as-code`,
   `network`, `kubernetes`, `dba`, `incident` e `devsecops`.
 - A skill `cloudflare` orienta arquiteturas edge Cloudflare: Workers, Pages,
-  D1/R2/KV/Durable Objects/Queues, Zero Trust, Terraform/Wrangler, cache/WAF,
+  D1/R2/KV/Durable Objects/Queues, Zero Trust, Terraform/Wrangler/cf, cache/WAF,
   limites de isolate e estado distribuído. Complementa `cloud-security`,
   `infrastructure-as-code`, `network`, `web-frontend`, `web-backend`, `pwa` e
   `zero-trust-access`.

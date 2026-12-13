@@ -1,18 +1,20 @@
 ---
 name: cloudflare
-description: "Design, review, and audit Cloudflare edge architectures, Workers, Pages, D1, R2, KV, Durable Objects, Queues, Zero Trust, and Terraform/Wrangler configurations using Cloudflare edge-first best practices, security standards, and performance patterns. Trigger when designing serverless edge apps, reviewing wrangler.toml/wrangler.jsonc or Cloudflare OpenTofu modules, optimizing caching/WAF rules, or troubleshooting isolate limits and distributed state, and CDNs."
+description: "Design, review, and audit Cloudflare edge architectures, Workers, Pages, D1, R2, KV, Durable Objects, Queues, Zero Trust, and Terraform/Wrangler/Cloudflare CLI (cf) configurations using Cloudflare edge-first best practices, security standards, and performance patterns. Trigger when designing serverless edge apps, reviewing wrangler.toml/wrangler.jsonc, cloudflare.config.ts, or Cloudflare OpenTofu modules, optimizing caching/WAF rules, or troubleshooting isolate limits and distributed state, and CDNs."
 ---
 
 # Cloudflare Edge Architecture
 
 Senior guidance for Cloudflare edge design and review: DNS, CDN/cache, WAF, Workers, Pages, data, Zero Trust,
-and the Wrangler/OpenTofu path. This skill complements repository rules; it does not replace them. Apply
+and the Wrangler/cf/OpenTofu path. This skill complements repository rules; it does not replace them. Apply
 `core-design-values`, `engineering-practices`, `project-discipline`, `quality-assurance`, `local-first`, `docs`.
 
 **Local-first exception.** Wrangler/`workerd`/Miniflare validate Workers routing, bindings, and parts of
-KV/R2/D1/DO/Queues locally. Cloudflare has no full local emulator: WAF, bot management, Access, Gateway, cache
-hierarchy, Tiered Cache, Cache Reserve, Argo, DNS/TLS, plan limits, and production traffic need a sandbox account
-and real edge validation, which is out of scope for local tests. Never use production credentials or mutate production.
+KV/R2/D1/DO/Queues locally. `cf` resource commands target the Cloudflare API and are not an offline emulator; only
+`--dry-run` and a few `--local` KV/D1/R2 paths avoid remote calls. Cloudflare has no full local emulator: WAF, bot
+management, Access, Gateway, cache hierarchy, Tiered Cache, Cache Reserve, Argo, DNS/TLS, plan limits, and production
+traffic need a sandbox account and real edge validation, which is out of scope for local tests. Never use production
+credentials or mutate production.
 
 ## Operating contract
 
@@ -32,18 +34,20 @@ and real edge validation, which is out of scope for local tests. Never use produ
    Core Web Vitals at p75/p95.
 8. **Design for failure and limits.** Assume binding errors, origin timeouts, Queue redelivery, isolate eviction,
    failover, and quota exhaustion.
-9. **Configuration is code.** Wrangler and OpenTofu/Terraform are the source of truth; console changes are drift.
+9. **Configuration is code.** Wrangler or `cf` project config and OpenTofu/Terraform are the source of truth; console
+   changes are drift.
 10. **Review is read-only by default.** Implementation needs explicit scope, local validation, staging plan, rollback.
 
 ## Workflow
 
-1. **Inventory.** Zones, accounts, Workers/Pages, bindings, data, DNS, cache/WAF, Access, tunnels, IaC, CI, owners.
-   `scripts/detect-cloudflare-stack.sh` inventories local signals offline.
+1. **Inventory.** Zones, accounts, Workers/Pages, bindings, data, DNS, cache/WAF, Access, tunnels, IaC, CLI/config,
+   CI, owners. `scripts/detect-cloudflare-stack.sh` inventories local signals offline.
 2. **Classify.** New design, change, review, migration, incident, or cost work; identify personal/sensitive data.
 3. **Model.** Request path, trust boundaries, read/write paths, consistency, tenancy, failure domains, residency.
 4. **Select.** Workers vs Pages, state products, cache tiers, and Zero Trust components.
 5. **Design controls.** Validation, authz, cache policy, WAF/rate rules, secrets, observability, quotas, rollback.
-6. **Validate.** Vitest/Miniflare, `wrangler dev`, type checks, IaC plan, policy scans, sandbox smoke test; record gaps.
+6. **Validate.** Vitest/Miniflare, `wrangler dev`, `cf ... --dry-run`, type checks, IaC plan, policy scans, sandbox
+   smoke test; record gaps.
 7. **Document.** Diagram, consistency table, cache/purge policy, controls, runbook, rollback, and cost notes.
 
 ## Architecture blueprint
@@ -181,6 +185,29 @@ Turnstile; choose by measured hit ratio, origin latency, access model, and cost,
 - Pre-deploy: type check, tests, `--dry-run`, config diff, migrations. CI uses scoped tokens from a secret manager.
 - Do not use `wrangler dev --remote` with production data or secrets; never commit secrets in config.
 
+## Cloudflare CLI (`cf`)
+
+- `cf` is the unified CLI for the public Cloudflare API and for projects using `cloudflare.config.ts`; it covers
+  zones, DNS, storage, security, Access, and project commands (`cf dev`, `cf build`, `cf deploy`).
+- Use `cf` for account/zone/resource operations and new or deliberately migrated projects. Keep Wrangler for
+  existing `wrangler.jsonc`/`wrangler.toml` projects; `cf` does not read that config or reuse `wrangler login`.
+- `cloudflared` remains the Tunnel/WARP daemon CLI. `cf`, Wrangler, `cloudflared`, and Terraform have different
+  jobs; one owner per resource and per project deploy path.
+- Install and pin `cf` (project dev dependency in CI, global locally), verify `cf --version`, and use
+  `cf self-update` deliberately. Node LTS is required.
+- Discover commands with `cf cli search "<task>"`, inspect with `cf schema <command>` and `--help`, and use
+  `cf docs search` for documentation. Never guess generated command names or flags.
+- Authenticate interactively with `cf auth login` or named profiles; in CI use scoped `CLOUDFLARE_API_TOKEN` and
+  `CLOUDFLARE_ACCOUNT_ID` from a secret manager. No Global API Key, no committed tokens.
+- Read/list/get before mutation; preview with `--dry-run`, pass explicit account/zone IDs, test in a sandbox, and
+  require approval for DNS, WAF, Access, billing, deletes, and production deploy.
+- Non-interactive destructive commands abort without `--force`; `--force` can do more than skip a prompt, so read
+  `--help` and never add it blindly.
+- `cf` API results are JSON on stdout; messages and pagination metadata go to stderr. Scripts must not merge streams
+  when parsing JSON, and must handle missing `total_pages` and cursor pagination defensively.
+- `--local` covers only supported KV/D1/R2 operations. Use Wrangler/`workerd`/Miniflare for Worker tests and never
+  treat `cf` as a full local emulator.
+
 ## Terraform and OpenTofu
 
 - Pin provider/lock; review major upgrades; keep state remote, encrypted, locked, and access-controlled.
@@ -228,7 +255,9 @@ the real architecture; do not present an unverified diagram as truth.
 - Secrets in Wrangler vars, source, logs, Terraform state, or CI output.
 - Access `everyone`/`bypass` without documented exception.
 - Workers without compatibility date; DO/D1 without migrations; Queues without DLQ.
-- Terraform and Wrangler both owning the same resource without a boundary.
+- `cf`, Wrangler, and Terraform owning the same resource or Worker deploy path without a boundary.
+- Running `cf` mutations without a dry-run/approval, or adding `--force` to silence prompts.
+- Treating `cf` as an offline/full emulator or assuming it reuses the Wrangler login.
 - Dashboard-only changes, no drift detection, no rollback; quoting volatile limits/prices.
 
 ## Audit checklist
@@ -241,7 +270,8 @@ the real architecture; do not present an unverified diagram as truth.
 - [ ] WAF, rate limiting, bot/Turnstile, TLS, DNSSEC, origin lock-down reviewed.
 - [ ] Tokens scoped; secrets outside config/state/logs; headers/CORS/CSRF sound.
 - [ ] Access/Gateway/WARP/Tunnel least privilege; logs exported.
-- [ ] Wrangler/OpenTofu pinned, reviewed, drift-free.
+- [ ] `cf`/Wrangler/OpenTofu ownership clear; CLIs pinned; API mutations previewed and drift-free.
+- [ ] `cf` account/zone selection explicit; `--force` reviewed; scripting separates stdout/stderr.
 - [ ] Performance budgets and observability signals measured.
 - [ ] Migrations, DLQs, retries, idempotency, rollback, runbooks, local-test limits documented.
 
@@ -265,6 +295,7 @@ the real architecture; do not present an unverified diagram as truth.
 - `references/edge-security.md` - WAF, rate limiting, bot/Turnstile, TLS, origin protection, secrets, headers.
 - `references/zero-trust.md` - Access, Gateway, WARP, Tunnel, mTLS, service tokens, IdP, posture, Teleport.
 - `references/wrangler.md` - config, environments, secrets, commands, CI, deployment, rollback.
+- `references/cloudflare-cli.md` - `cf` vs Wrangler/`cloudflared`, auth, discovery, safe mutations, CI, limits.
 - `references/terraform.md` - provider, state, resources, ownership, plan review, drift, CI.
 - `references/performance.md` - budgets, measurement, caching, Workers, D1, DO, Queues, load testing.
 - `references/observability-operations.md` - logs, metrics, traces, alerts, SLOs, runbooks, privacy, cost.

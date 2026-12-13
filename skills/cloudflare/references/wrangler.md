@@ -1,5 +1,8 @@
 # Wrangler
 
+For the unified Cloudflare API CLI and the `cloudflare.config.ts` project path, see `cloudflare-cli.md`. Keep
+Wrangler for existing `wrangler.jsonc`/`wrangler.toml` projects until a deliberate `cf migrate`.
+
 ## Configuration
 
 - Prefer `wrangler.jsonc` (comments, trailing commas) or `wrangler.toml`; both are supported. Keep exactly one primary

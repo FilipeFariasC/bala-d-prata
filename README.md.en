@@ -1113,7 +1113,7 @@ largest files):
   `devsecops`.
 - The `cloudflare` skill provides Cloudflare edge architecture guidance:
   Workers, Pages, D1/R2/KV/Durable Objects/Queues, Zero Trust,
-  Terraform/Wrangler, cache/WAF, isolate limits, and distributed state. It
+  Terraform/Wrangler/cf, cache/WAF, isolate limits, and distributed state. It
   complements `cloud-security`, `infrastructure-as-code`, `network`,
   `web-frontend`, `web-backend`, `pwa`, and `zero-trust-access`.
 - The `gcp` skill provides GCP architecture, OpenTofu, GKE, serverless, and data
