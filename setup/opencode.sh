@@ -62,6 +62,7 @@ pairs='
 .opencode/skills/gradle|skills/gradle
 .opencode/skills/mise|skills/mise
 .opencode/skills/node-package-manager|skills/node-package-manager
+.opencode/skills/varlock|skills/varlock
 .opencode/skills/openrpc|skills/openrpc
 .opencode/skills/project-scaffolding|skills/project-scaffolding
 .opencode/skills/bimi|skills/bimi

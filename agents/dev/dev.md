@@ -58,6 +58,7 @@ Load applicable skills when the task matches:
 | Spring Framework/Boot, Spring Web/Data/Security/Cloud/Batch/messaging | `spring` |
 | Gradle, Kotlin DSL, Version Catalogs, build-logic, Java toolchains, multi-project builds, Configuration Cache | `gradle` |
 | npm, pnpm, Yarn, `package.json`, lockfiles, Node workspaces, monorepos, dependency resolution, CI installs | `node-package-manager` |
+| Varlock, `.env.schema`, @env-spec, environment variables, dotenv migration, secret plugins, leak detection, `varlock run` | `varlock` |
 | mise, mise.toml, mise.lock, project toolchains, developer environments, local CI tasks, sandboxed tasks | `mise` |
 | Project scaffolding, repository bootstrapping, starter layouts, scaffold manifests, multi-language restructuring | `project-scaffolding` |
 | Go (Golang), go.mod, services/CLIs/libraries | `golang` |

@@ -195,8 +195,8 @@ Comportamento principal (veja o arquivo canônico para o fluxo completo):
   documentação escrita, perguntas, checks executados e checks não executados.
 
 O agente compõe skills existentes (`web-frontend`, `web-components`,
-`brand-identity`, `web-backend`, `java`, `spring`, família `devsecops`, `git`)
-quando aplicáveis; não há skill `dev` dedicada para evitar duplicação.
+`brand-identity`, `varlock`, `web-backend`, `java`, `spring`, família `devsecops`,
+`git`) quando aplicáveis; não há skill `dev` dedicada para evitar duplicação.
 
 O comando `/dev` fica em [`commands/dev/dev.md`](commands/dev/dev.md):
 
@@ -841,6 +841,7 @@ para os artefatos canônicos:
 | `.opencode/skills/gradle`         | `skills/gradle`                   |
 | `.opencode/skills/mise`           | `skills/mise`                     |
 | `.opencode/skills/node-package-manager` | `skills/node-package-manager` |
+| `.opencode/skills/varlock`       | `skills/varlock`                  |
 | `.opencode/skills/openrpc`      | `skills/openrpc`                  |
 | `.opencode/skills/project-scaffolding` | `skills/project-scaffolding` |
 | `.opencode/skills/bimi`           | `skills/bimi`                     |
@@ -1007,6 +1008,11 @@ skills e maiores arquivos):
   maiores, npm apenas quando já utilizado, instalações reproduzíveis, governança
   de dependências, fronteiras de monorepo, segurança, scripts de ciclo de vida,
   CI, migração e troubleshooting.
+- A skill `varlock` gerencia variáveis de ambiente e segredos com Varlock:
+  schemas `@env-spec`, validação tipada, `@sensitive`/plugins, criptografia
+  local, injeção via `varlock run`, redação, detecção de vazamentos,
+  `varlock scan`, CI/CD, tipos gerados e migração de dotenv. Complementa
+  `devsecops`, `node-package-manager` e `ci-cd-security`.
 - A skill `project-scaffolding` fornece bootstrap sênior multi-linguagem para
   Java/Spring, Go, Python, POSIX Shell, Ruby/Rails e Godot/GDScript: layouts
   limpos, manifestos exatos, scripts POSIX defensivos, templates por stack,
