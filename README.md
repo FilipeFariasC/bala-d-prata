@@ -1135,8 +1135,10 @@ skills e maiores arquivos):
   Well-Architected, IAM/VPC, serverless/containers, dados, migração, custo e
   troubleshooting. Complementa `cloud-security`, `infrastructure-as-code`,
   `network`, `kubernetes`, `dba`, `incident` e `devsecops`.
-- A skill `cloudflare` orienta arquiteturas edge Cloudflare: Workers, Pages,
-  D1/R2/KV/Durable Objects/Queues, Zero Trust, Terraform/Wrangler/cf, cache/WAF,
+- A skill `cloudflare` orienta arquiteturas edge Cloudflare com `cf` como CLI
+  padrão para projetos novos e recursos de API; Wrangler continua apenas para
+  projetos existentes configurados com Wrangler. Cobre Workers, Pages,
+  D1/R2/KV/Durable Objects/Queues, Zero Trust, Terraform/OpenTofu, cache/WAF,
   limites de isolate e estado distribuído. Complementa `cloud-security`,
   `infrastructure-as-code`, `network`, `web-frontend`, `web-backend`, `pwa` e
   `zero-trust-access`.

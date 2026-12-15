@@ -1,13 +1,14 @@
 ---
 name: cloudflare
-description: "Design, review, and audit Cloudflare edge architectures, Workers, Pages, D1, R2, KV, Durable Objects, Queues, Zero Trust, and Terraform/Wrangler/Cloudflare CLI (cf) configurations using Cloudflare edge-first best practices, security standards, and performance patterns. Trigger when designing serverless edge apps, reviewing wrangler.toml/wrangler.jsonc, cloudflare.config.ts, or Cloudflare OpenTofu modules, optimizing caching/WAF rules, or troubleshooting isolate limits and distributed state, and CDNs."
+description: "Design, review, and audit Cloudflare edge architectures with Cloudflare CLI (cf) as the default for new projects and API resources, and Wrangler retained only for existing wrangler.toml/wrangler.jsonc projects. Covers Workers, Pages, D1, R2, KV, Durable Objects, Queues, Zero Trust, Terraform/OpenTofu, cloudflare.config.ts, caching/WAF, isolate limits, and distributed state. Trigger when designing serverless edge apps, choosing cf or Wrangler, reviewing Cloudflare configs, optimizing caching/WAF rules, or troubleshooting isolate limits and distributed state."
 ---
 
 # Cloudflare Edge Architecture
 
 Senior guidance for Cloudflare edge design and review: DNS, CDN/cache, WAF, Workers, Pages, data, Zero Trust,
-and the Wrangler/cf/OpenTofu path. This skill complements repository rules; it does not replace them. Apply
-`core-design-values`, `engineering-practices`, `project-discipline`, `quality-assurance`, `local-first`, `docs`.
+and a cf-first delivery path with Wrangler retained for projects that already use it. This skill complements
+repository rules; it does not replace them. Apply `core-design-values`, `engineering-practices`,
+`project-discipline`, `quality-assurance`, `local-first`, `docs`.
 
 **Local-first exception.** Wrangler/`workerd`/Miniflare validate Workers routing, bindings, and parts of
 KV/R2/D1/DO/Queues locally. `cf` resource commands target the Cloudflare API and are not an offline emulator; only
@@ -37,6 +38,8 @@ credentials or mutate production.
 9. **Configuration is code.** Wrangler or `cf` project config and OpenTofu/Terraform are the source of truth; console
    changes are drift.
 10. **Review is read-only by default.** Implementation needs explicit scope, local validation, staging plan, rollback.
+11. **CLI selection is cf-first.** New projects use `cf init` and `cloudflare.config.ts`. Wrangler remains only for
+    existing projects that already define it as their project tool; `cf` handles account/resource operations everywhere.
 
 ## Workflow
 
@@ -178,19 +181,39 @@ Turnstile; choose by measured hit ratio, origin latency, access model, and cost,
   certificate-based SSH/Kubernetes/database access with protocol-aware RBAC and session recording; it complements
   Cloudflare's edge SSO/egress/private connectivity and is not a substitute.
 
+## Tool selection
+
+| Situation | Default tool | Rule |
+|---|---|---|
+| New Cloudflare project | `cf` | Run `cf init .` or `cf init <name>`; commit `cloudflare.config.ts`. |
+| `cloudflare.config.ts` exists | `cf` | Use `cf dev`, `cf build`, `cf deploy`, and `cf previews deploy`. |
+| `wrangler.jsonc`/`wrangler.toml` exists, no `cf` config | Wrangler for the project; `cf` for resources | Keep the existing project tool. Do not migrate silently. |
+| Wrangler config plus `cf` dependency, or both configs | Manual review | Confirm the intended migration owner before changing the deploy path. |
+| Account, zone, DNS, storage, security, or Access operations | `cf` | Use `cf` in every project, including Wrangler projects. |
+| Terraform/OpenTofu-managed resources | IaC owner | One manager per resource; do not let `cf` drift from reviewed plans. |
+
+`scripts/detect-cloudflare-stack.sh` reports local signals and a recommended tool. If detection is ambiguous,
+stop and ask instead of guessing.
+
 ## Wrangler
+
+Wrangler is the compatibility path for existing `wrangler.jsonc`/`wrangler.toml` projects. Do not introduce it
+into new Cloudflare projects; use `cf init` and `cloudflare.config.ts` instead.
 
 - Prefer versioned `wrangler.jsonc`/`wrangler.toml`; define name, main, compatibility date, bindings, routes, vars.
 - `wrangler dev` (local workerd), `wrangler types`, `wrangler deploy`/`versions upload`, deployments/rollback.
 - Pre-deploy: type check, tests, `--dry-run`, config diff, migrations. CI uses scoped tokens from a secret manager.
+- Use `cf` for account/resource commands even while Wrangler owns the project deploy path.
 - Do not use `wrangler dev --remote` with production data or secrets; never commit secrets in config.
 
 ## Cloudflare CLI (`cf`)
 
-- `cf` is the unified CLI for the public Cloudflare API and for projects using `cloudflare.config.ts`; it covers
-  zones, DNS, storage, security, Access, and project commands (`cf dev`, `cf build`, `cf deploy`).
-- Use `cf` for account/zone/resource operations and new or deliberately migrated projects. Keep Wrangler for
+- `cf` is the default CLI for Cloudflare work: the public API, account/resource operations, and new Workers/Pages
+  projects using `cloudflare.config.ts`.
+- Default to `cf` for new projects, API/resource work, and `cloudflare.config.ts` projects. Keep Wrangler only for
   existing `wrangler.jsonc`/`wrangler.toml` projects; `cf` does not read that config or reuse `wrangler login`.
+- New projects use `cf init .` or `cf init <name>`, commit `cloudflare.config.ts`, pin `cf` as a development
+  dependency, and use `cf dev`/`cf build`/`cf deploy`. Do not scaffold new Cloudflare projects with Wrangler.
 - `cloudflared` remains the Tunnel/WARP daemon CLI. `cf`, Wrangler, `cloudflared`, and Terraform have different
   jobs; one owner per resource and per project deploy path.
 - Install and pin `cf` (project dev dependency in CI, global locally), verify `cf --version`, and use
@@ -212,7 +235,8 @@ Turnstile; choose by measured hit ratio, origin latency, access model, and cost,
 
 - Pin provider/lock; review major upgrades; keep state remote, encrypted, locked, and access-controlled.
 - Manage zones, DNS, rulesets, Workers, Pages, KV, R2, D1, Queues, Access, and Logpush as code.
-- One owner per resource: Terraform for infrastructure, Wrangler for Worker code/releases, or a composed pipeline.
+- One owner per resource: Terraform for infrastructure, `cf` for Worker releases by default, Wrangler only for
+  existing Wrangler-configured projects, or a composed pipeline.
 - Review plans for DNS/routes, WAF/security, Access, and stateful destroys; `prevent_destroy` critical stores.
 - No secrets in `.tf`/`.tfvars`/plans/outputs; use a secret manager and a deploy step; detect drift in code.
 
@@ -256,6 +280,8 @@ the real architecture; do not present an unverified diagram as truth.
 - Access `everyone`/`bypass` without documented exception.
 - Workers without compatibility date; DO/D1 without migrations; Queues without DLQ.
 - `cf`, Wrangler, and Terraform owning the same resource or Worker deploy path without a boundary.
+- Scaffolding a new Cloudflare project with `wrangler init` instead of `cf init`, or keeping Wrangler after a
+  verified `cf migrate`.
 - Running `cf` mutations without a dry-run/approval, or adding `--force` to silence prompts.
 - Treating `cf` as an offline/full emulator or assuming it reuses the Wrangler login.
 - Dashboard-only changes, no drift detection, no rollback; quoting volatile limits/prices.
@@ -270,6 +296,7 @@ the real architecture; do not present an unverified diagram as truth.
 - [ ] WAF, rate limiting, bot/Turnstile, TLS, DNSSEC, origin lock-down reviewed.
 - [ ] Tokens scoped; secrets outside config/state/logs; headers/CORS/CSRF sound.
 - [ ] Access/Gateway/WARP/Tunnel least privilege; logs exported.
+- [ ] `cf`-first decision recorded; new projects use `cf init`/`cloudflare.config.ts`; Wrangler exception justified.
 - [ ] `cf`/Wrangler/OpenTofu ownership clear; CLIs pinned; API mutations previewed and drift-free.
 - [ ] `cf` account/zone selection explicit; `--force` reviewed; scripting separates stdout/stderr.
 - [ ] Performance budgets and observability signals measured.
@@ -283,6 +310,11 @@ the real architecture; do not present an unverified diagram as truth.
    origin protection, secrets, identity, data handling, logging, compliance, cost.
 4. **Performance and operations.** Budgets, cache behavior, limits, observability, runbooks, rollback.
 6. **Verification and residual risk.** Local/sandbox/IaC checks, acceptance criteria, accepted risks, owners, expiry.
+
+## Scripts
+
+- `scripts/detect-cloudflare-stack.sh` — read-only local stack/risk detector with a cf-first tool recommendation.
+- `scripts/check-cloudflare-skill.sh` — offline structural check and detector fixtures for the cf-first contract.
 
 ## References
 
@@ -302,7 +334,8 @@ the real architecture; do not present an unverified diagram as truth.
 - `references/troubleshooting.md` - Ray IDs, cache/Worker/origin triage, error classes, evidence, escalation.
 - `references/diagrams.md` - Mermaid request-path, selection, cache, Zero Trust, and write-flow diagrams.
 - `references/audit-checklist.md` - full checklist, severity model, report template.
-- `scripts/detect-cloudflare-stack.sh` - read-only local stack/risk detector.
+- `scripts/detect-cloudflare-stack.sh` - read-only local stack/risk detector with tool recommendation.
+- `scripts/check-cloudflare-skill.sh` - offline cf-first contract and detector verification.
 
 ## Related skills
 

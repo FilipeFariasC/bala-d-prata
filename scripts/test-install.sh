@@ -743,6 +743,10 @@ pass "openrpc scripts"
 sh "$REPO_DIR/skills/bimi/scripts/test-bimi-scripts.sh" >/dev/null || fail "bimi script tests"
 pass "bimi scripts"
 
+# --- cloudflare scripts ---
+sh "$REPO_DIR/skills/cloudflare/scripts/check-cloudflare-skill.sh" >/dev/null || fail "cloudflare skill check"
+pass "cloudflare skill check"
+
 # --- brand identity scripts ---
 sh "$REPO_DIR/skills/brand-identity/scripts/check-brand-identity.sh" >/dev/null || fail "brand identity skill check"
 pass "brand identity skill check"

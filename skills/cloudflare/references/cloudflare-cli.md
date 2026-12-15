@@ -1,22 +1,36 @@
 # Cloudflare CLI (`cf`)
 
-`cf` is Cloudflare's unified command-line interface for the public Cloudflare API and for Workers projects
-configured with `cloudflare.config.ts`. It provides thousands of generated resource commands and project commands
-such as `cf dev`, `cf build`, and `cf deploy`. The command surface changes; verify against the installed version
-and current documentation before relying on a command or flag.
+`cf` is the default Cloudflare CLI for this skill: new projects, API resources, and Workers/Pages deploy paths
+that use `cloudflare.config.ts`. It provides thousands of generated resource commands and project commands such as
+`cf dev`, `cf build`, and `cf deploy`. Keep Wrangler only when a project already defines it as its project tool.
+The command surface changes; verify against the installed version and current documentation before relying on a
+command or flag.
 
 ## Tool boundaries
 
 | Tool | Use for | Do not use for |
 |---|---|---|
-| `cf` | Account/zone API resources, command discovery, and projects using `cloudflare.config.ts` | An existing Wrangler-config project's deploy path before a deliberate migration |
-| Wrangler | Projects using `wrangler.jsonc`/`wrangler.toml`; local Worker development, versions, deploy | General account/zone API automation across Cloudflare products |
+| `cf` | Default for new projects, account/zone API resources, command discovery, and `cloudflare.config.ts` projects | Replacing an existing Wrangler deploy path without deliberate migration |
+| Wrangler | Exception: existing projects using `wrangler.jsonc`/`wrangler.toml` for local Worker development, versions, and deploy | New projects; general account/zone API automation |
 | `cloudflared` | Tunnel connectors and WARP routing | General API resource management |
 | Terraform/OpenTofu | Declarative infrastructure with reviewed plans, state, and drift detection | Ad-hoc resource changes or secret handling |
 
 Pick one owner per resource and per project deploy path. `cf` can run resource commands alongside an existing
 Wrangler project, but `cf` and Wrangler must not both deploy the same Worker. Do not let `cf`, Wrangler, and
 Terraform race over DNS, bindings, routes, or security rules.
+
+## Project decision table
+
+| Evidence | Choose | Action |
+|---|---|---|
+| New project, no Cloudflare config | `cf` | Run `cf init .` or `cf init <name>`, commit `cloudflare.config.ts`, pin `cf`. |
+| `cloudflare.config.ts` present | `cf` | Use `cf dev`, `cf build`, `cf deploy`, and `cf previews deploy`. |
+| `wrangler.jsonc`/`wrangler.toml` present, no `cf` config | Wrangler for project commands; `cf` for resources | Keep the existing tool. Do not migrate silently. |
+| Wrangler config plus `cf` dependency, or both configs | Manual review | Confirm the intended migration owner before changing the deploy path. |
+| Only account/zone/resource work | `cf` | Use `cf zones`, `cf dns`, `cf d1`, `cf r2`, `cf kv`, `cf access`, etc. in any project. |
+
+`scripts/detect-cloudflare-stack.sh` reports these signals and a recommended tool. When both configurations exist,
+stop and ask; do not resolve the ownership choice by preference.
 
 ## Install and pin
 
@@ -70,6 +84,9 @@ export CLOUDFLARE_ACCOUNT_ID=<account-id>
 
 ## Project configuration and migration
 
+- New projects start with `cf init .` or `cf init <name>`. Commit the generated `cloudflare.config.ts`, pin `cf`
+  as a development dependency, and use `cf dev`/`cf build`/`cf deploy`. Do not scaffold new Cloudflare projects
+  with `wrangler init`.
 - `cf` project commands read `cloudflare.config.ts`. Keep it versioned, review changes, and set `accountId`,
   bindings, triggers, and modes explicitly. Resolve generated `TODO(@cloudflare)` comments before building.
 - Resource commands such as `cf d1 list` or `cf r2 buckets list` work in any directory and do not read a Wrangler

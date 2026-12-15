@@ -57,13 +57,14 @@ Common resource families (names vary by provider major; confirm in docs):
 
 ## Workers in Terraform
 
-- Decide ownership: Terraform creates the Worker, bindings, routes, and domains; Wrangler deploys code, or Terraform
-  deploys a built artifact. Do not let both manage the same fields.
+- Decide ownership: Terraform creates the Worker, bindings, routes, and domains; `cf` deploys code by default
+  (Wrangler only for existing Wrangler projects), or Terraform deploys a built artifact. Do not let both manage the
+  same fields.
 - Package the Worker artifact in CI, scan it, and reference it through the provider's supported content/asset mechanism
   for your provider version. Do not inline large bundles in HCL.
 - Keep `compatibility_date`/flags in code/config and review changes like runtime upgrades.
-- For gradual deployments/versions, verify provider support; otherwise use Wrangler for releases and Terraform for
-  durable infrastructure.
+- For gradual deployments/versions, verify provider support; otherwise use `cf` for releases (Wrangler only for an
+  approved exception) and Terraform for durable infrastructure.
 - Bindings must reference Terraform-managed IDs, not hardcoded account IDs. Avoid cycles between Worker and bindings.
 
 ## Pages in Terraform
@@ -88,7 +89,8 @@ Common resource families (names vary by provider major; confirm in docs):
 - Do not put API tokens, origin credentials, or Worker secrets in `.tf`, `.tfvars`, plans, or outputs.
 - Supply provider credentials via environment/CI OIDC or a secret manager.
 - If a provider resource manages a secret, assume it is in state; restrict state access and rotation.
-- Prefer a separate deployment step (Wrangler secret put/Secrets Store) for runtime secrets.
+- Prefer a separate deployment step (`cf` secrets/Secrets Store, or `wrangler secret put` for Wrangler exceptions)
+  for runtime secrets.
 - Scan plans and state access; redact CI logs.
 
 ## Plan and apply
@@ -106,7 +108,7 @@ Common resource families (names vary by provider major; confirm in docs):
 - Detect drift regularly; reconcile through code, not console edits.
 - Import existing zones/records/resources carefully; review the generated plan before the first apply.
 - Use `moved` blocks for refactors; avoid destroy/recreate of stateful resources.
-- Document resources intentionally managed outside Terraform (for example Pages previews or Wrangler releases).
+- Document resources intentionally managed outside Terraform (for example Pages previews or `cf`/Wrangler releases).
 - Keep a break-glass procedure for state/API outages; audit its use.
 
 ## CI identity
@@ -122,7 +124,7 @@ Common resource families (names vary by provider major; confirm in docs):
 - [ ] Provider/version pinned; lock file committed; upgrade tested.
 - [ ] State remote/encrypted/locked; access least privilege; backups tested.
 - [ ] Resources use stable identity; stateful resources protected.
-- [ ] Worker/Pages ownership boundary documented (Terraform vs Wrangler).
+- [ ] Worker/Pages ownership boundary documented (Terraform vs `cf`, Wrangler exception).
 - [ ] DNS/rulesets/Access plans reviewed for blast radius.
 - [ ] No secrets in code/tfvars/plans/outputs/state exposure.
 - [ ] Policy checks block insecure TLS, public data, wildcard Access.
@@ -132,7 +134,7 @@ Common resource families (names vary by provider major; confirm in docs):
 
 ## Anti-patterns
 
-- Terraform and Wrangler both managing Worker code/bindings.
+- Terraform and `cf`/Wrangler both managing Worker code/bindings.
 - Account-wide API token in a provider block or CI variable.
 - Committing state/plans or printing them in logs.
 - `apply -auto-approve` to production without review.

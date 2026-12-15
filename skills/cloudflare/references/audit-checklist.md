@@ -1,8 +1,9 @@
 # Cloudflare Audit Checklist
 
 ## Scope
-- Zones, accounts, hostnames, origins, Workers/Pages, D1/R2/KV/DO/Queues, Zero Trust, Terraform/Wrangler/cf, owners.
-- Evidence: Wrangler/cf config, Terraform plan, DNS/WAF/cache rules, logs/analytics, token scopes.
+- Zones, accounts, hostnames, origins, Workers/Pages, D1/R2/KV/DO/Queues, Zero Trust, Terraform/cf (default),
+  Wrangler (exception), owners.
+- Evidence: cf/Wrangler config, Terraform plan, DNS/WAF/cache rules, logs/analytics, token scopes.
 
 ## DNS and TLS
 - [ ] DNS records minimal; proxy status intentional.
@@ -45,6 +46,7 @@
 - [ ] Gateway/DNS/logging policies reviewed.
 
 ## IaC and operations
+- [ ] New projects use `cf init`/`cloudflare.config.ts`; Wrangler use is an approved exception.
 - [ ] `cf`/Wrangler/Terraform ownership clear; no drift/conflicting managers; API mutations previewed.
 - [ ] Tokens scoped by account/zone/permissions; no global API key.
 - [ ] Observability: logs, analytics, alerts, SLOs.

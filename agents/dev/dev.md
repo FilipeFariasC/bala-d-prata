@@ -76,7 +76,7 @@ Load applicable skills when the task matches:
 | Kubernetes, Helm, GitOps, admission | `kubernetes` |
 | OpenTofu/Terraform, IaC, drift, policy | `infrastructure-as-code` |
 | AWS, AWS Well-Architected, Terraform/CDK/CloudFormation, AWS IAM/VPC/migration/scalability | `aws` |
-| Cloudflare, Workers, Pages, D1/R2/KV/Durable Objects/Queues, Wrangler/cf, Cloudflare Zero Trust/WAF/CDN | `cloudflare` |
+| Cloudflare (cf-first), Workers, Pages, D1/R2/KV/Durable Objects/Queues, cloudflare.config.ts, Wrangler exception, Zero Trust/WAF/CDN | `cloudflare` |
 | GCP, Google Cloud, GKE, Cloud Run/Functions, BigQuery/Dataflow/Pub/Sub, GCP IAM/VPC/migration | `gcp` |
 | DigitalOcean, App Platform, DOKS, Droplets, Managed Databases, Spaces, DO VPC/LB | `digitalocean` |
 | AWS, Cloudflare, DigitalOcean, MiniStack (cross-provider security baseline) | `cloud-security` |

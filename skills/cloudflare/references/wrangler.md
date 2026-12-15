@@ -1,7 +1,44 @@
 # Wrangler
 
-For the unified Cloudflare API CLI and the `cloudflare.config.ts` project path, see `cloudflare-cli.md`. Keep
-Wrangler for existing `wrangler.jsonc`/`wrangler.toml` projects until a deliberate `cf migrate`.
+Wrangler is the compatibility CLI for projects that already define
+`wrangler.jsonc`/`wrangler.toml` as their project tool. New Cloudflare projects
+must use `cf` and `cloudflare.config.ts`; see `cloudflare-cli.md`. Use `cf` for
+account/resource operations even while Wrangler owns the project deploy path.
+
+## When Wrangler remains appropriate
+
+- The project already has a reviewed `wrangler.jsonc`/`wrangler.toml` and its
+  pipeline uses `wrangler dev`, `wrangler types`, and `wrangler deploy`.
+- A migration to `cf` has not been approved or verified.
+- A framework or vendor integration explicitly requires Wrangler for its build.
+- Keep ownership clear: Wrangler owns the Worker release path; `cf` owns API and
+  resource commands. Do not let both deploy the same Worker.
+
+## New projects
+
+Do not use Wrangler to scaffold new Cloudflare projects. Start with:
+
+```sh
+cf init .
+```
+
+or `cf init <name>`, then commit `cloudflare.config.ts`, pin `cf` as a
+development dependency, and use `cf dev`, `cf build`, and `cf deploy`. If the
+user explicitly asks for Wrangler, record the exception and reason.
+
+## Migration to cf
+
+Migrate only with explicit authorization:
+
+```sh
+cf migrate --dry-run
+cf migrate
+```
+
+Review the generated `cloudflare.config.ts`, resolve `TODO(@cloudflare)`
+comments, and test the migrated build before changing CI. Keep the Wrangler
+configuration until the new deploy path is verified and rollback is proven.
+See `cloudflare-cli.md` for migration details and manual follow-up items.
 
 ## Configuration
 
