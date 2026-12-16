@@ -3,1161 +3,231 @@
 # Bala D. Prata
 
 A collection of **agents**, **commands**, **instructions**, and **skills** for
-[OpenCode](https://opencode.ai), written using only the tool's native formats.
+[OpenCode](https://opencode.ai), written in the tool's native formats.
 
-The project keeps a single source of truth in the repository and exposes it to
-OpenCode through thin entry points. In a local checkout, entry points are
-symlinks: editing the canonical artifact updates them immediately. When there is
-no persistent checkout (piped install), artifacts are copied into the selected
-OpenCode directory: global by default, or project-local with `--project`.
+## Features
 
-## Design principles
+- **OpenCode-native.** Agents, commands, skills, instructions, and configuration
+  use OpenCode V2 formats directly.
+- **One source of truth.** Canonical artifacts live in this repository; entry
+  points are relative symlinks in a checkout or copies in a piped install.
+- **Global or project scope.** Install for the user (`~/.config/opencode`) or
+  into a project (`.opencode/`).
+- **Safe re-application.** Existing entry points are replaced only after one
+  confirmation for the whole operation, with backups on conflict.
+- **Composable skills.** Agents load only the skills a task needs instead of
+  carrying the entire catalog.
+- **Local-first and offline.** Development rules and tests run without external
+  services; cloud behavior is validated in sandboxes, never against production.
+- **User-agnostic.** No assumptions about usernames, emails, hosts, or personal
+  environment configuration.
 
-- **OpenCode-first.** Artifacts use the native OpenCode V2 formats for agents,
-  commands, skills, instructions, and configuration.
-- **Single source of truth.** Canonical files live in the repository folders;
-  entry points point to them (symlinks in a local checkout, copies in a piped
-  install to the selected directory).
-- **User-agnostic.** The project contains no assumptions about usernames,
-  emails, hosts, or personal environment configuration.
-- **Symlinks by default; copies when needed.** In a local checkout, entry points
-  are relative symlinks. When there is no persistent checkout (piped install),
-  files are copied into the global directory or into `.opencode/`.
-- **Whole-operation safety.** When re-applying, `setup/opencode.sh` asks once for
-  the entire operation, preventing partial changes.
+## Agent flow
 
-## Repository layout
+```mermaid
+flowchart TD
+    U[User request] --> ROUTER{Select entrypoint}
 
-```text
-.
-├── agents/         # one subfolder per agent   -> agents/<name>/<name>.md
-├── commands/       # one subfolder per command -> commands/<name>/<name>.md
-├── config/         # OpenCode configuration    -> config/opencode.jsonc
-├── instructions/   # persistent instructions   -> instructions/<name>/AGENTS.md
-├── scripts/        # repository utility scripts -> scripts/<name>.sh
-├── skills/         # one subfolder per skill   -> skills/<name>/SKILL.md
-├── setup/          # setup/opencode.sh
-├── install.sh      # OpenCode installer (global/project, symlink/copy)
-├── LICENSE
-├── README.md       # Portuguese (Brazil)
-└── README.md.en    # English
+    ROUTER --> AMA[ama / explore<br/>read-only exploration]
+    ROUTER --> SPEC[spec<br/>requirements]
+    ROUTER --> ARCH[arch<br/>architecture]
+    ROUTER --> DEV[dev<br/>implementation]
+    ROUTER --> START[start-project<br/>project initiation]
+    ROUTER --> REVIEW0[Specialist review<br/>privacy / sec / dba / sysadmin]
+
+    START --> A1[ama / explore]
+    START --> A2[spec]
+    START --> A3[arch]
+    START --> A4[sec / privacy]
+
+    A1 --> PLAN[Decision-ready plan<br/>and scaffold manifest]
+    A2 --> PLAN
+    A3 --> PLAN
+    A4 --> PLAN
+
+    PLAN --> APPROVAL{User approval}
+    APPROVAL --> SCAFFOLD[Approved scaffold]
+    APPROVAL --> DEV
+    APPROVAL --> SYS[sysadmin]
+    APPROVAL --> DBA[dba]
+
+    DEV --> TESTS[Tests and verification]
+    SCAFFOLD --> TESTS
+    SYS --> TESTS
+    DBA --> TESTS
+
+    TESTS --> DOCS[Documentation update]
+    DOCS --> REVIEW[Final review gate]
+    REVIEW --> DEPLOY[Deploy via approved<br/>human or CI/CD pipeline]
+    DEPLOY --> DONE[Post-deploy verification<br/>and handoff]
 ```
 
-### Artifact convention
+Lifecycle: **Route → Analyze → Plan → Approve → Implement/Scaffold → Test →
+Document → Review → Deploy → Verify/Handoff**.
+
+Agents do not deploy to production by default. Deployment runs through an
+approved human or protected pipeline, with rollback and post-deploy checks.
+
+## Agents
+
+| Agent | Purpose | Command |
+|---|---|---|
+| `ama` | Read-only questions, code exploration, debugging by reading | `/ama` |
+| `spec` | Requirements, acceptance criteria, open questions, slicing | `/spec` |
+| `arch` | Architecture options, decision record, contracts, risks | `/arch` |
+| `start-project` | Project plan, exact scaffold manifest, approved non-app files | `/start-project` |
+| `dev` | Risk assessment, implementation, verification, documentation | `/dev` |
+| `privacy` | Independent read-only privacy and data-protection review | `/privacy` |
+| `sec` | Independent read-only security review | `/sec` |
+| `dba` | Database review or local-only development changes | `/dba` |
+| `sysadmin` | CI/CD, containers, IaC, environments, observability, releases | `/sysadmin` |
+
+`start-project` orchestrates read-only specialists (`ama`, `explore`, `spec`,
+`arch`, `sec`, `privacy`) inside its own execution. It never delegates to
+writing agents; `dev`, `sysadmin`, and `dba` are separate, later handoffs.
+
+## Skills
+
+### Engineering and project foundations
+
+| Skill | Focus |
+|---|---|
+| `git` | GitLab Flow, dual remotes, commit conventions, safe pull/push. |
+| `agent-vcs-isolation` | One isolated workspace per mutating subagent (worktree/workspace). |
+| `mise` | Toolchains, tasks, locked installs, trust, sandboxing. |
+| `node-package-manager` | pnpm/Yarn/npm detection, lockfiles, workspaces, CI installs. |
+| `varlock` | `.env.schema`, typed env validation, secret plugins, leak detection. |
+| `project-scaffolding` | Multi-language repository layouts, manifests, starter configs. |
+| `project-todo` | One task file per task under `.opencode/todo`. |
+| `design-patterns` | Pattern selection, refactoring paths, over-abstraction review. |
+| `consortium` | IEEE/W3C/WHATWG/IETF/Ecma/Unicode standards selection and conformance. |
+| `documentation` | README, specs, ADRs, runbooks, postmortems, diagrams. |
+| `testing` | Acceptance/E2E tests from criteria, isolation, anti-flakiness. |
+| `versioning` | SemVer/CalVer, API/schema compatibility, deprecation, releases. |
+| `shell` | POSIX `sh` scripting and read-only Unix/BSD system analysis. |
+
+### Web, UI, and brand
+
+| Skill | Focus |
+|---|---|
+| `web-frontend` | Semantic HTML, WCAG 2.2, i18n/RTL, CWV, forms, Angular/Vue/Svelte/Tailwind. |
+| `web-backend` | HTTP APIs, validation, auth/session/CSRF, SSR, Express/NestJS/Rails. |
+| `web-components` | Shadow DOM, slots, CSS parts, ARIA, custom elements, design systems. |
+| `brand-identity` | Brand source of truth, design tokens, UI/UX, logos/SVGs, email, microcopy. |
+| `pwa` | Manifest, installability, service workers, offline, push, iOS constraints. |
+| `bimi` | DMARC-gated email logos, SVG Tiny PS, DNS records, VMC/CMC. |
+
+### APIs and contracts
+
+| Skill | Focus |
+|---|---|
+| `http` | Semantics, headers, caching, cookies, retries, SSRF/CORS, middleware. |
+| `rest` | Resource modeling, HATEOAS, pagination, problem details, versioning. |
+| `graphql` | SDL, resolvers, DataLoader, query limits, Relay connections. |
+| `rpc` | gRPC/Protobuf contracts, streaming, deadlines, resilience. |
+| `openrpc` | OpenRPC/JSON-RPC, ConnectRPC, tRPC, Cap'n Proto contracts. |
+| `soap-xml` | WSDL/XSD, SOAP envelopes/faults, WS-Security, XXE-safe parsing. |
+| `realtime-streams` | WebSocket/SSE/streaming HTTP, heartbeats, backpressure, resume. |
+
+### Cloud, infrastructure, and operations
+
+| Skill | Focus |
+|---|---|
+| `aws` | AWS architecture, IaC, Well-Architected, IAM/VPC, cost, migration. |
+| `gcp` | GCP architecture, OpenTofu, GKE, serverless, data pipelines. |
+| `digitalocean` | App Platform, DOKS, databases, Spaces, VPC/load balancers. |
+| `cloudflare` | cf-first Workers/Pages, D1/R2/KV/DO/Queues, Zero Trust, WAF. |
+| `cloud-security` | Cloud identity, network, encryption, logging, WAF/CDN, secrets. |
+| `infrastructure-as-code` | OpenTofu/Terraform modules, state, workspaces, drift, policy. |
+| `containers` | Docker/Podman builds, runtime, registries, Compose, Swarm. |
+| `kubernetes` | Cluster/workload hardening, RBAC, network policy, GitOps. |
+| `network` | VPC/VNet, routing, segmentation, DNS, load balancing, hybrid links. |
+| `ci-cd-security` | Pipeline hardening, OIDC, SAST/DAST/SCA, SBOM, signing. |
+| `zero-trust-access` | Teleport access for SSH, Kubernetes, databases, apps. |
+| `incident` | Outage triage, RCA, logs/metrics/traces, postmortems. |
+
+### Security, privacy, and identity
+
+| Skill | Focus |
+|---|---|
+| `devsecops` | Secure SDLC, threat modeling, supply chain, secrets, compliance. |
+| `identity-auth-architect` | OAuth/OIDC/SAML, SSO, JWT, passkeys/WebAuthn, IdPs. |
+
+### Languages, frameworks, and application architecture
+
+| Skill | Focus |
+|---|---|
+| `java` | Vanilla Java 8–25, JDK patterns, concurrency, JVM diagnostics. |
+| `spring` | Spring Framework/Boot, Web, Data, Security, Cloud, Batch, messaging. |
+| `gradle` | Kotlin DSL, Version Catalogs, build-logic, toolchains, Configuration Cache. |
+| `golang` | Idiomatic Go services, libraries, CLIs, concurrency, error handling. |
+| `godot` | Godot 4.x, typed GDScript, composition, game patterns, performance. |
+| `reactive` | RxJS and WebFlux/Reactor streams, backpressure, schedulers. |
+| `multitenant` | Tenant isolation, data partitioning, control/application planes. |
 
-Every artifact gets its **own subfolder** inside its category. Each subfolder
-holds a single definition file in the corresponding native OpenCode format:
+### Data and databases
 
-| Category     | Folder          | Definition file | OpenCode format                                                 |
-|--------------|-----------------|-----------------|-----------------------------------------------------------------|
-| Agents       | `agents/`       | `<name>.md`     | agent frontmatter (`description`, `mode`, `permissions`)        |
-| Commands     | `commands/`     | `<name>.md`     | command frontmatter + `$ARGUMENTS`                              |
-| Instructions | `instructions/` | `AGENTS.md`     | plain Markdown; discovered as `AGENTS.md` or via `instructions` |
-| Skills       | `skills/`       | `SKILL.md`      | skill frontmatter (`name`, `description`)                       |
+| Skill | Focus |
+|---|---|
+| `dba` | Schema/migrations, indexes and plans, locking, RLS, operational health. |
 
-### Development rules
+### Read-only exploration
 
-- [`instructions/core-design-values/AGENTS.md`](instructions/core-design-values/AGENTS.md)
-  — software development good practices: clean code, architecture, SOLID, DRY,
-  API fluency, decoupling, and design patterns.
-- [`instructions/engineering-practices/AGENTS.md`](instructions/engineering-practices/AGENTS.md)
-  — engineering good practices: security (DevSecOps), privacy by design,
-  troubleshooting, debugging, scalability, TDD, and CS fundamentals.
-- [`instructions/project-discipline/AGENTS.md`](instructions/project-discipline/AGENTS.md)
-  — agile and process standards: scope, privacy by design, change control,
-  delivery, collaboration, and workflow.
-- [`instructions/docs/AGENTS.md`](instructions/docs/AGENTS.md)
-  — mandatory documentation; per-case patterns (new feature, change, bug fix,
-  refactoring, testing, performance, rollback, CI/CD).
-- [`instructions/local-first/AGENTS.md`](instructions/local-first/AGENTS.md)
-  — the application and its tests run locally and offline, without external
-  dependencies (infrastructure, network topology, authentication, external APIs,
-  async workers).
-- [`instructions/quality-assurance/AGENTS.md`](instructions/quality-assurance/AGENTS.md)
-  — quality assurance per change: testing, self review, design review, risk
-  management, and observability.
-- [`instructions/agent-orchestration/AGENTS.md`](instructions/agent-orchestration/AGENTS.md)
-  — VCS-agnostic multi-agent orchestration: contract-first fan-out, vertical
-  slice partitioning, delegation contracts, prohibited actions, evidence-based
-  handoff, and sequential integration.
-These seven are loaded via `instructions` in `config/opencode.jsonc`. The
-Git/GitLab workflow lives in the [`skills/git/SKILL.md`](skills/git/SKILL.md)
-skill, loaded on demand.
+| Skill | Focus |
+|---|---|
+| `ama` | Ask Me Anything: explain code and debug by reading, never editing. |
 
-### The `ama` agent
+## Development rules
 
-`ama` stands for **Ask Me Anything**. It is a read-only subagent defined in
-[`agents/ama/ama.md`](agents/ama/ama.md):
+The `instructions/` files are the main rules of development. They are loaded
+through `instructions` in `config/opencode.jsonc`:
 
-```markdown
----
-name: ama
-description: "Ask Me Anything (AMA): read-only Q&A agent for exploring code. Use when the user asks questions about the codebase, wants explanations of how things work, or needs help debugging by reading files without making changes."
-mode: subagent
-permissions:
-  - action: edit
-    resource: "*"
-    effect: deny
-  - action: shell
-    resource: "*"
-    effect: deny
-  - action: webfetch
-    resource: "*"
-    effect: deny
-  - action: websearch
-    resource: "*"
-    effect: deny
-  - action: subagent
-    resource: "*"
-    effect: deny
----
+| Instruction | Role |
+|---|---|
+| `core-design-values` | Clean code, architecture boundaries, SOLID, DRY, API fluency, design patterns. |
+| `engineering-practices` | Security, privacy, standards, troubleshooting, scalability, testing, CS fundamentals. |
+| `project-discipline` | Scope, ownership, change control, reversibility, delivery, collaboration. |
+| `docs` | Documentation is mandatory for every change, with a pattern per case. |
+| `local-first` | Applications and tests run locally and offline without external dependencies. |
+| `quality-assurance` | Tests, self review, design review, risk management, observability per change. |
+| `agent-orchestration` | Contract-first fan-out, vertical slices, ownership, handoff, integration. |
 
-You are a read-only assistant. Your job is to answer questions about the
-codebase, explain how things work, and help debug by reading files. You must
-**never** suggest or attempt to modify files or run shell commands.
-```
-
-The `deny` permissions are enforced by OpenCode: the agent does not edit files,
-run shell commands, or start other subagents.
-
-The matching skill lives in [`skills/ama/SKILL.md`](skills/ama/SKILL.md) and can
-be loaded explicitly with `@ama`:
-
-```markdown
----
-name: ama
-description: "Ask Me Anything (AMA): read-only Q&A agent for exploring code. Use when the user asks questions about the codebase, wants explanations of how things work, or needs help debugging by reading files without making changes."
----
-
-You are a read-only assistant. Your job is to answer questions about the
-codebase, explain how things work, and help debug by reading files. You must
-**never** suggest or attempt to modify files or run shell commands.
-```
-
-The `/ama` command lives in [`commands/ama/ama.md`](commands/ama/ama.md)
-and selects the `ama` agent:
-
-```markdown
----
-description: "Ask Me Anything (AMA) — read-only Q&A agent that explores code without making changes"
-agent: ama
----
-
-Follow the `ama` skill and answer: $ARGUMENTS
-```
-
-### The `dev` agent
-
-`dev` is a primary senior development agent defined in
-[`agents/dev/dev.md`](agents/dev/dev.md). It assesses risk before editing, loads
-applicable skills, implements changes, verifies them, and reports evidence.
-
-```markdown
----
-name: dev
-description: "Senior development agent. Assesses risk before editing, loads applicable skills, implements changes, runs formatter/linter/tests/build/local deploy, fixes failures caused by its changes, updates docs, and reports what changed, why, tests, docs, questions, and checks."
-mode: primary
-permissions:
-  - action: edit
-    resource: "*"
-    effect: allow
-  - action: shell
-    resource: "*"
-    effect: allow
-  - action: webfetch
-    resource: "*"
-    effect: allow
-  - action: websearch
-    resource: "*"
-    effect: allow
-  - action: subagent
-    resource: "*"
-    effect: allow
----
-```
-
-Core behavior (see the canonical file for the full workflow):
-
-- **Intake and risk:** reads the requirement, inspects the repository, detects
-  the stack, loads applicable skills, and assesses blast radius, reversibility,
-  security, privacy/personal data, compatibility, dependencies, performance/cost,
-  and operations before editing, and may recommend an independent `privacy`/`sec` review.
-- **Implementation:** small, reversible, project-aligned changes with tests and
-  documentation per `docs`.
-- **Verification:** formatter, linter, type-check, tests, build, local deploy,
-  and smoke check, using project commands. Fixes failures caused by its own
-  changes; pre-existing/unrelated failures are reported with evidence and
-  whether a known fix exists.
-- **Final report:** what was added/changed, why, tests added, documentation
-  written, questions, checks run, and checks not run.
-
-The agent composes existing skills (`web-frontend`, `web-components`,
-`brand-identity`, `varlock`, `web-backend`, `java`, `spring`, the `devsecops`
-family, `git`) when applicable; there is no dedicated `dev` skill to avoid
-duplication.
-
-The `/dev` command lives in [`commands/dev/dev.md`](commands/dev/dev.md):
-
-```markdown
----
-description: "Senior development agent — assess risk, implement, verify, document, and report evidence"
-agent: dev
----
-
-Use the `dev` agent workflow to implement the following request. Assess risk before editing, load applicable skills, and report evidence.
-
-$ARGUMENTS
-```
-
-### The `arch` agent
-
-`arch` is a senior, read-only subagent for technical decisions, defined in
-[`agents/arch/arch.md`](agents/arch/arch.md). It compares viable options against
-the project's current architecture and constraints and proposes a decision,
-module boundaries/contracts, risks, and implementation slicing, without implementing.
-
-```markdown
----
-name: arch
-description: "Senior, read-only software architect for changes that need a technical decision in any repository—new modules or services, external integrations, data model or tenancy changes, cross-cutting concerns, technology choices, or significant performance, scale, or cost implications. Compares viable options against the project's current architecture and constraints and proposes a decision record, module boundaries and contracts, risks, and an implementation slicing, without implementing."
-mode: subagent
-permissions:
-  - action: edit
-    resource: "*"
-    effect: deny
-  - action: shell
-    resource: "*"
-    effect: deny
-  - action: webfetch
-    resource: "*"
-    effect: allow
-  - action: websearch
-    resource: "*"
-    effect: allow
-  - action: subagent
-    resource: "*"
-    effect: deny
----
-```
-
-Core behavior (see the canonical file for the full workflow):
-
-- **Scope:** new modules/services, external integrations, data model/tenancy
-  changes, cross-cutting concerns, technology choices, or significant
-  performance, scale, security, or cost implications.
-- **Analysis:** inspects current architecture, identifies constraints, compares
-  2-3 viable options, and makes tradeoffs explicit.
-- **Delivery:** proposed ADR draft, module boundaries/contracts, risks and
-  mitigations, implementation slicing with verification and rollback.
-- **Read-only:** never edits files, runs shell, launches subagents, or implements;
-  records inspected evidence and assumptions.
-
-It composes `documentation` for ADRs/specs/diagrams and loads domain skills as
-read-only context when applicable; there is no dedicated `arch` skill.
-
-The `/arch` command lives in [`commands/arch/arch.md`](commands/arch/arch.md):
-
-```markdown
----
-description: "Senior read-only software architect — compare options, propose ADR/boundaries/contracts/risks, and implementation slicing without implementing"
-agent: arch
----
-
-Use the `arch` agent workflow for the following request. Inspect the current architecture, compare viable options against project constraints, and propose a decision record, module boundaries and contracts, risks, and implementation slicing. Do not implement changes.
-
-$ARGUMENTS
-```
-
-### The `start-project` agent
-
-`start-project` is an interactive primary agent for project initiation, defined
-in [`agents/start-project/start-project.md`](agents/start-project/start-project.md).
-It consumes supplied context before asking questions, defaults to **Plan**, and
-produces a decision-ready plan with an exact scaffold manifest. Physical
-scaffolding occurs only after explicit confirmation of that manifest.
-
-```markdown
----
-name: start-project
-description: "Senior project initiation agent for greenfield and existing workspaces. Turns available request context into an adaptive plan and exact scaffold manifest; mise is the default tooling manager for new projects. With explicit approval, creates only approved non-application scaffold files in a project-empty current directory or a new child directory, including mise.toml and lockfile generation. Delegates bounded read-only analysis and, only after approval, can initialize local Git and configure approved GitLab/GitHub remotes using the git skill. Never implements application code, installs tools/tasks, trusts project config, commits, pushes, or changes remote repositories."
-mode: primary
-permissions:
-  # edit asks; shell allows read-only Git inspection plus approval-gated Git/mise lock setup; secret reads denied; only read-only delegates allowed
----
-```
-
-Core behavior (see the canonical file for the full workflow):
-
-- **Adaptive intake:** records supplied, inspected, assumed, and undecided
-  context for VCS, stack, architecture, local/cloud model, infrastructure,
-  sizing, budget, and security; asks only blocking questions.
-- **Delegation:** bounded analysis through `ama`, `explore`, `spec`, `arch`,
-  `sec`, or `privacy`; no write-capable or nested agents.
-- **Canonical scaffolding:** loads `project-scaffolding` for layouts, manifests,
-  defensive scripts, and structural validation.
-- **Scaffold boundary:** after confirmation, may create only new approved
-  documentation, metadata, build manifests, and tooling configuration in a
-  project-empty current directory or a new child directory.
-- **Mise default:** for new projects, scaffold `mise.toml`; generate `mise.lock`
-  only through approved `mise lock`; never run `mise install`, task execution,
-  or `mise trust`.
-- **Never creates:** application source or stubs, behavioral tests, migrations,
-  CI/IaC/deployment implementations, secrets, fabricated lockfiles, or generated
-  application output.
-- **Git workflow:** after a separate approval gate, initializes local Git and
-  uses the `git` skill scripts to configure confirmed GitLab/GitHub remotes.
-  Existing remotes are preserved; there are no commits, pushes, or remote
-  repository creations.
-- **Restricted commands:** shell is denied except read-only Git inspection,
-  approved `git init`, approved Git skill scripts, and approved `mise lock`.
-  No generators, package installs, cloud mutations, or local builds.
-- **Handoff:** application work goes to `dev`, infrastructure/CI to `sysadmin`,
-  database work to `dba`, and independent review to `sec`/`privacy`.
-
-The `/start-project` command lives in
-[`commands/start-project/start-project.md`](commands/start-project/start-project.md):
-
-```markdown
----
-description: "Senior project initiation — scaffold approved non-application files in a project-empty folder with default mise tooling, and optional approved local Git init/remotes"
-agent: start-project
-subagent: false
----
-
-Use the `start-project` agent workflow for the following request. Load `project-scaffolding` as the canonical layout/manifest/safety contract. Consume the supplied context before asking questions, state the selected mode, default to Plan, and produce an exact scaffold manifest with explicit handoffs. For new projects, use `mise` as the default tooling manager and include `mise.toml` plus lockfile generation only through approved `mise lock`. In Scaffold mode, create only confirmed, new, non-application files in the current project-empty directory or a new child directory, with per-write approval. Never run `mise install`, task execution, or `mise trust`. If the user explicitly requested Git, initialize locally and configure approved GitLab/GitHub remotes through the `git` skill only after a separate approval gate; never overwrite existing remotes. Never implement application code, commit, push, mutate cloud state, or overwrite existing work.
-
-$ARGUMENTS
-```
-
-### The `dba` agent
-
-`dba` is a senior database agent defined in
-[`agents/dba/dba.md`](agents/dba/dba.md). It reviews and hardens database
-changes in any repository, with an explicit caller mode: **review** (read-only)
-for analysis/audit, or **develop** (local-only, write-capable) for safely
-implementing schema/migrations/indexes/constraints/RLS/triggers/functions.
-
-```markdown
----
-name: dba
-description: "Senior, independent database administrator (DBA) reviewing and hardening diffs in any repository — schema and migrations (safety, locking, reversibility, data loss, backfills), constraints and integrity, indexes and query plans, transactions and concurrency, database functions and triggers, and the correctness of row-level or grant-based access rules."
-mode: all
-permissions:
-  - action: edit
-    resource: "*"
-    effect: ask
-  - action: shell
-    resource: "*"
-    effect: ask
-  # read-only git allowlist; webfetch/websearch/skill allowed; subagent denied
----
-```
-
-Core behavior (see the canonical file for the full workflow):
-
-- **Explicit mode:** `review` by default/ambiguous (read-only, no DB mutation,
-  no file edits); `develop` only when explicitly requested for local implementation.
-- **Review:** inspects schema, migrations, constraints, indexes/plans, transactions/
-  concurrency, functions/triggers, and RLS/grants; reports severity-ranked findings
-  with evidence and a zero-downtime migration plan.
-- **Develop:** small, reversible changes, expand/contract, batched/idempotent
-  backfills, local/test-only verification; never shared/staging/production DB.
-- **Safety:** no secrets/PII in evidence; asks before writes/mutating commands;
-  recommends a fresh `dba` review after development.
-
-It composes the `dba` skill (`skills/dba/SKILL.md`) as the canonical knowledge base.
-
-The `/dba` command lives in [`commands/dba/dba.md`](commands/dba/dba.md):
-
-```markdown
----
-description: "Senior DBA — review database changes read-only, or implement safe migrations in explicit develop mode"
-agent: dba
----
-
-Use the `dba` agent workflow for the following request.
-
-State the selected mode before acting:
-- **Review mode** (read-only): use for review, audit, analysis, migration safety, query plans, constraints, locking, RLS/grants.
-- **Develop mode** (local-only, write-capable): only when the request explicitly asks to implement, fix, add, or harden schema/migrations/indexes/constraints/RLS/triggers/functions.
-
-If the request is ambiguous, default to review and ask before writing.
-Honor an explicit `review` or `develop` prefix in the request.
-
-$ARGUMENTS
-```
-
-### The `sysadmin` agent
-
-`sysadmin` is a senior DevSecOps and FinOps subagent defined in
-[`agents/sysadmin/sysadmin.md`](agents/sysadmin/sysadmin.md). It makes bounded,
-planned changes to CI/CD, containers, IaC, environments, observability, and
-release automation, with local-only verification and no remote deploy/apply.
-
-```markdown
----
-name: sysadmin
-description: "Senior DevSecOps and FinOps engineer for bounded, planned changes to CI/CD pipelines, containers, Infrastructure as Code, environments, observability, and release automation. Implements minimal, secure, cost-aware changes with local verification (lint, build, dry-run, plan) and never deploys or applies to remote environments."
-mode: subagent
-permissions:
-  - action: edit
-    resource: "*"
-    effect: allow
-  - action: shell
-    resource: "*"
-    effect: allow
-  - action: webfetch
-    resource: "*"
-    effect: allow
-  - action: websearch
-    resource: "*"
-    effect: allow
-  - action: subagent
-    resource: "*"
-    effect: allow
----
-```
-
-Core behavior (see the canonical file for the full workflow):
-
-- **Scope:** CI/CD, containers, IaC, environments/config, observability, release
-  automation, FinOps, and hardening. Feature code goes to `dev`.
-- **Risk and plan:** assesses blast radius, reversibility, security, cost,
-  state/data, compatibility, and operations before editing.
-- **Authorization:** never installs tools; reports missing tools with a suggested
-  install command. Does not run `terraform`/`tofu` without explicit user
-  authorization for the current task; `apply`/`destroy` and remote mutations remain forbidden.
-- **Local verification:** lint, build, dry-run, authorized plan, scans, and
-  observability checks; fixes failures caused by its changes and reports
-  pre-existing/unrelated failures.
-- **Delivery:** includes security, cost/FinOps, observability, rollback, and
-  deployment handoff; never performs remote deploy/apply/push.
-
-It composes the `devsecops` family and `git` when applicable; there is no
-dedicated `sysadmin` skill.
-
-The `/sysadmin` command lives in [`commands/sysadmin/sysadmin.md`](commands/sysadmin/sysadmin.md):
-
-```markdown
----
-description: "Senior DevSecOps and FinOps engineer — bounded local changes to CI/CD, containers, IaC, environments, observability, and release automation with local verification only; never deploys or applies remotely"
-agent: sysadmin
----
-
-Use the `sysadmin` agent workflow for the following request. Plan the change, keep it minimal and reversible, implement locally, verify with lint/build/dry-run/plan (Terraform/OpenTofu only if you explicitly authorize), include security, FinOps, and observability, and do not deploy or apply to remote environments. Report evidence and a deployment handoff.
-
-$ARGUMENTS
-```
-
-### The `privacy` agent
-
-`privacy` is a senior, independent, read-only subagent for privacy and data-protection
-diff review, defined in [`agents/privacy/privacy.md`](agents/privacy/privacy.md).
-It reviews personal and special-category data (health, biometric, genetic, children's,
-financial, location, racial/ethnic, political, religious) across collection,
-purpose limitation, legal basis and consent, data minimization, retention and deletion,
-data subject rights, processor and third-party sharing, international transfers,
-and analytics or tracking.
-
-```markdown
----
-name: privacy
-description: "Senior, independent, read-only privacy and data-protection review of a diff in any repository. Use when reviewing pull requests, commits, or diffs for personal data and special-category data (health, biometric, genetic, children's, financial, location, racial/ethnic, political, or religious data) across collection, purpose limitation, legal basis and consent, data minimization, retention and deletion, data subject rights, processor and third-party sharing, international transfers, and analytics or tracking."
-mode: subagent
-permissions:
-  - action: edit
-    resource: "*"
-    effect: deny
-  - action: shell
-    resource: "*"
-    effect: deny
-  # read-only git allowlist; webfetch/websearch allowed; subagent denied
----
-```
-
-Core behavior (see the canonical file for the full workflow):
-
-- **Read-only:** never edits files, never mutates state, never exports personal data;
-  uses only read-only git commands.
-- **Not legal advice:** flags privacy risk and controls; lawful basis, DPIA,
-  transfers, and regulatory interpretation require qualified counsel.
-- **Delivery:** severity-ordered findings with `file:line` evidence, data category,
-  impact, recommendation, legal-review flag, merge recommendation, and residual risk.
-- **Reuse:** composes `devsecops/references/privacy.md` and privacy-by-design instructions.
-
-The `/privacy` command lives in [`commands/privacy/privacy.md`](commands/privacy/privacy.md):
-
-```markdown
----
-description: "Senior read-only privacy and data-protection review of a diff — personal/special-category data, purpose limitation, lawful basis/consent, minimization, retention, DSRs, processors/transfers, analytics/tracking"
-agent: privacy
----
-
-Use the `privacy` agent workflow to perform a senior, independent, read-only privacy and data-protection review of the requested diff or change scope. Inspect only; do not modify files or mutate state. Cite evidence, flag legal-review items, and report findings by severity.
-
-$ARGUMENTS
-```
-
-### The `sec` agent
-
-`sec` is a senior, independent, read-only subagent for security diff review,
-defined in [`agents/sec/sec.md`](agents/sec/sec.md). It reviews vulnerabilities
-across authentication and sessions, authorization and multi-tenant isolation,
-client-side secrets and tokens, untrusted input handling, personal data exposure
-in logs, new dependencies, native platform permissions, and backup or data
-transfer configurations.
-
-```markdown
----
-name: sec
-description: "Senior, independent, read-only security review of a diff in any repository. Use when reviewing pull requests, commits, or staged diffs for vulnerabilities across authentication and sessions, authorization and multi-tenant isolation, client-side secrets and tokens, untrusted input handling, personal data exposure in logs, new dependencies, native platform permissions, and backup or data transfer configurations."
-mode: subagent
-permissions:
-  - action: edit
-    resource: "*"
-    effect: deny
-  - action: shell
-    resource: "*"
-    effect: deny
-  # read-only git allowlist; webfetch/websearch allowed; subagent denied
----
-```
-
-Core behavior (see the canonical file for the full workflow):
-
-- **Read-only:** never edits files, never installs dependencies, never runs exploits,
-  never mutates state; uses only read-only git commands.
-- **Evidence-based:** cites `file:line`, separates facts/hypotheses, redacts secrets/PII in reports.
-- **Delivery:** severity-ordered findings with category, exploitability/impact,
-  recommendation, CWE/OWASP where useful, needed verification/tests, and merge recommendation.
-- **Reuse:** composes `devsecops` and focused security skills; no duplicated checklists.
-
-The `/sec` command lives in [`commands/sec/sec.md`](commands/sec/sec.md):
-
-```markdown
----
-description: "Senior read-only security review of a diff — auth/sessions, authorization/tenant isolation, client secrets/tokens, untrusted input, PII in logs, dependencies, native permissions, backup/data transfer"
-agent: sec
----
-
-Use the `sec` agent workflow to perform a senior, independent, read-only security review of the requested diff or change scope. Inspect only; do not modify files, run exploits, or mutate state. Cite evidence and report findings by severity.
-
-$ARGUMENTS
-```
-
-### The `spec` agent
-
-`spec` is a senior, read-only subagent for requirements analysis, defined in
-[`agents/spec/spec.md`](agents/spec/spec.md). It turns a new feature, a business-rule
-change, or an ambiguous request into a requirements document grounded in the project's
-current state, with testable acceptance criteria, open questions, and a suggested
-slicing, without implementing.
-
-```markdown
----
-name: spec
-description: "Senior, read-only requirements analyst for a new feature, a business-rule change, or an ambiguous request in any repository—turns the request and the project's current state into a requirements document with testable acceptance criteria, open questions, and a suggested slicing, without implementing."
-mode: subagent
-permissions:
-  - action: edit
-    resource: "*"
-    effect: deny
-  - action: shell
-    resource: "*"
-    effect: deny
-  # webfetch/websearch allowed; subagent denied to keep analysis read-only
----
-```
-
-Core behavior (see the canonical file for the full workflow):
-
-- **Scope:** new feature, business-rule change, ambiguous request.
-- **Analysis:** inspects current state, separates facts from assumptions, identifies actors, constraints, and affected areas.
-- **Delivery:** requirements, testable AC (Given/When/Then), open questions, risks, dependencies, and suggested slicing.
-- **Reuse:** composes `documentation/references/technical-spec.md` and `testing/references/acceptance-criteria.md`; no duplicated templates.
-
-The `/spec` command lives in [`commands/spec/spec.md`](commands/spec/spec.md):
-
-```markdown
----
-description: "Senior read-only requirements analyst — turn a feature, business-rule change, or ambiguous request into requirements, testable AC, open questions, and slicing without implementing"
-agent: spec
----
-
-Use the `spec` agent workflow for the following request. Inspect the current project state, clarify scope, and produce a requirements document with testable acceptance criteria, open questions, risks/dependencies, and suggested slicing. Do not implement changes.
-
-$ARGUMENTS
-```
+The Git/GitLab workflow lives in the `git` skill and loads on demand.
 
 ## Installation
 
-Installs artifacts into the selected OpenCode directory. The default is
-**global**: `$XDG_CONFIG_HOME/opencode`, or `~/.config/opencode` when
-`XDG_CONFIG_HOME` is unset. Use `--project` to install into the current
-project's `./.opencode`.
-
-### Default global installation
+Requires OpenCode V2. The installer never uses `sudo`.
 
 ```sh
-curl -fsSL https://ai.filipefariasc.dev/install | "$SHELL"
+./install.sh            # global (default)
+./install.sh --project  # project-local .opencode/
+./install.sh --copy     # copy instead of symlink
+./install.sh --help     # all options
 ```
 
-The installer clones the repository to a temporary directory under
-`${TMPDIR:-/tmp}`, copies artifacts into the selected global directory, and
-removes the temporary clone. It does not create symlinks in piped mode. Use a
-POSIX-compatible shell (`sh`, `bash`, `dash`, `ksh`, `zsh`); if `$SHELL` is
-`fish` or unset, use `sh`.
-
-To review before running:
-
-```sh
-curl -fsSL https://ai.filipefariasc.dev/install -o /tmp/bala-d-prata-install.sh
-less /tmp/bala-d-prata-install.sh
-sh < /tmp/bala-d-prata-install.sh
-```
-
-To pass options in piped mode (for example, project scope):
-
-```sh
-curl -fsSL https://ai.filipefariasc.dev/install | "$SHELL" -s -- --project
-```
-
-### Via clone
-
-Ideal if you want to make changes to the artifacts and/or keep them up to date.
-
-```sh
-git clone https://github.com/FilipeFariasC/bala-d-prata.git ~/bala-d-prata
-~/bala-d-prata/install.sh
-```
-
-A local clone uses relative symlinks by default and installs globally. Edits in
-`~/bala-d-prata` show up immediately in the global OpenCode directory.
-
-To update:
-
-```sh
-cd ~/bala-d-prata
-git pull
-~/bala-d-prata/install.sh
-```
-
-`git pull` updates files that are already linked; run the installer again to
-create/remove entry points when the layout changes.
-
-For project scope:
-
-```sh
-cd /path/to/project
-~/bala-d-prata/install.sh --project
-```
-
-To configure this collection's own checkout, use
-[`./setup/opencode.sh`](#setup). Repository self-setup remains project-local.
-
-#### Arguments
-
-| Argument | Effect |
-|---|---|
-| `--global` | Install into the global XDG OpenCode directory (default) |
-| `--project` | Install into `./.opencode` in the current directory |
-| `--link` | Create relative symlinks to the checkout (local default) |
-| `--copy` | Copy files into the selected OpenCode directory |
-| `--no-instructions` | Skip instructions and generated config |
-| `--with-orca` | Install the documented Orca skills through the Orca CLI (disabled by default) |
-| `--force` | Back up conflicting paths in the selected root and replace them |
-| `--uninstall` | Remove only artifacts owned by the selected scope's manifest |
-| `--clean` | Remove only dangling symlinks owned by that manifest |
-| `--help` | Show help |
-
-`--global` and `--project` are mutually exclusive. In piped mode, `--link` is
-unavailable (there is no persistent checkout).
-
-#### Global configuration
-
-When the selected global root has no `opencode.jsonc`, the installer generates
-one with absolute paths to the installed instruction files.
-
-For an existing unmanaged global `opencode.json` or `opencode.jsonc`:
-
-- If `jq` is available and can safely parse the file, the installer creates a
-  backup and appends only missing instruction entries. Existing entries keep
-  their order, unrelated settings are preserved, and repeated installs are
-  idempotent. jq rewrites JSON formatting.
-- Otherwise, the file is preserved byte-for-byte and a merge snippet is
-  generated at:
-
-```text
-<global-root>/bala-d-prata/opencode.instructions.jsonc
-```
-
-The fallback applies when jq is unavailable, the file uses comments or trailing
-commas, the root is not an object, `instructions` is not an array, the config is
-a symlink, or both global config files exist.
-
-The snippet is not discovered automatically. Copy its `instructions` entries
-into your existing global config. The installation report identifies whether
-entries were merged, were already present, or require manual merging. jq is
-never installed automatically.
-
-Uninstall preserves an auto-merged config and its entries; backups remain for
-manual restoration. Both global and project installs may coexist. OpenCode gives
-project definitions precedence over global definitions with the same ID.
-
-#### Orca skills (optional)
-
-`--with-orca` is disabled by default. When enabled, the installer delegates to
-the Orca CLI's own skill installer with the eight documented skills:
-
-```sh
-orca skills install \
-  --skill orca-cli --skill orchestration --skill orca-computer-use \
-  --skill orca-linear --skill orca-emulator --skill orca-emulator-android \
-  --skill orca-per-workspace-env --skill orca-plugin-authoring
-```
-
-- The default global scope uses Orca's global skill installation; `--project`
-  adds `--local`.
-- On Linux the installer uses `orca-ide` because `/usr/bin/orca` may be the
-  GNOME screen reader. Set `ORCA_CLI_COMMAND` to choose another executable.
-- Only skill packages are installed. Install the Orca application and CLI
-  separately from <https://orca.dev/download>.
-- Orca installs them into its shared `.agents/skills` folder and the agent
-  folders it detects. This repository does not link them into
-  `.opencode/skills` or register them in `setup/opencode.sh`; Orca manages
-  their discovery and updates.
-- `install.sh --uninstall` does not remove Orca-managed skills. Remove them
-  through Orca's Skills page.
-
-```sh
-# install this collection plus the documented Orca skills
-./install.sh --with-orca
-
-# project scope
-cd /path/to/project
-~/bala-d-prata/install.sh --project --with-orca
-
-# piped global install
-curl -fsSL https://ai.filipefariasc.dev/install | "$SHELL" -s -- --with-orca
-```
-
-#### Environment variables
-
-| Variable | Default | Description |
-|---|---|---|
-| `XDG_CONFIG_HOME` | unset | Absolute base directory for global installation |
-| `HOME` | required when XDG is unset | Fallback base: `$HOME/.config/opencode` |
-| `BALA_D_PRATA_JQ` | `jq` | jq executable used for optional global config merging |
-| `BALA_D_PRATA_REPO` | GitHub Git URL (fallback: GitLab) | Clone source used in piped mode |
-| `BALA_D_PRATA_REF` | `main` | Branch/tag/commit to install in piped mode |
-| `ORCA_CLI_COMMAND` | `orca-ide` on Linux; `orca` elsewhere | Orca CLI executable used by `--with-orca` |
-
-#### Examples
-
-```sh
-# global install (default)
-./install.sh
-
-# explicit global install
-./install.sh --global
-
-# project-local install
-./install.sh --project
-
-# copy explicitly (no symlinks)
-./install.sh --copy
-
-# install without instructions/generated config
-./install.sh --no-instructions
-
-# install the documented Orca skills too
-./install.sh --with-orca
-
-# reinstall and back up conflicts before replacing
-./install.sh --force
-
-# remove managed dangling symlinks
-./install.sh --clean
-
-# uninstall managed artifacts from the selected scope
-./install.sh --uninstall
-```
-
-To move an existing project-local installation to global scope:
-
-```sh
-cd /path/to/project
-~/bala-d-prata/install.sh --project --uninstall
-~/bala-d-prata/install.sh --global
-```
-
-The installer does not use `sudo` and never wholesale-replaces an unmanaged global config; jq may update only its instruction entries after creating a backup.
-
-## Setup
-
-Local setup for this repository (symlinks in the checkout itself). Requires OpenCode V2.
+For this repository's own checkout:
 
 ```sh
 ./setup/opencode.sh
+./setup/opencode.sh --clean   # remove managed dangling symlinks
 ```
-
-To remove dangling symlinks among the known entry points (without reinstalling):
-
-```sh
-./setup/opencode.sh --clean
-```
-
-The script creates relative symlinks from the entry points OpenCode expects to
-the canonical artifacts:
-
-| Entry point                       | Source                            |
-|-----------------------------------|-----------------------------------|
-| `.opencode/agents/ama.md`         | `agents/ama/ama.md`               |
-| `.opencode/agents/arch.md`        | `agents/arch/arch.md`             |
-| `.opencode/agents/dba.md`         | `agents/dba/dba.md`               |
-| `.opencode/agents/dev.md`         | `agents/dev/dev.md`               |
-| `.opencode/agents/privacy.md`     | `agents/privacy/privacy.md`       |
-| `.opencode/agents/sec.md`         | `agents/sec/sec.md`               |
-| `.opencode/agents/spec.md`        | `agents/spec/spec.md`             |
-| `.opencode/agents/start-project.md` | `agents/start-project/start-project.md` |
-| `.opencode/agents/sysadmin.md`    | `agents/sysadmin/sysadmin.md`     |
-| `.opencode/skills/ama`            | `skills/ama`                      |
-| `.opencode/skills/git`        | `skills/git`                  |
-| `.opencode/skills/java`           | `skills/java`                     |
-| `.opencode/skills/spring`         | `skills/spring`                   |
-| `.opencode/skills/gradle`         | `skills/gradle`                   |
-| `.opencode/skills/mise`           | `skills/mise`                     |
-| `.opencode/skills/node-package-manager` | `skills/node-package-manager` |
-| `.opencode/skills/varlock`       | `skills/varlock`                  |
-| `.opencode/skills/openrpc`      | `skills/openrpc`                  |
-| `.opencode/skills/project-scaffolding` | `skills/project-scaffolding` |
-| `.opencode/skills/bimi`           | `skills/bimi`                     |
-| `.opencode/skills/design-patterns` | `skills/design-patterns`          |
-| `.opencode/skills/consortium`      | `skills/consortium`               |
-| `.opencode/skills/rest`           | `skills/rest`                     |
-| `.opencode/skills/graphql`        | `skills/graphql`                  |
-| `.opencode/skills/realtime-streams` | `skills/realtime-streams`       |
-| `.opencode/skills/soap-xml`       | `skills/soap-xml`                 |
-| `.opencode/skills/http`           | `skills/http`                     |
-| `.opencode/skills/devsecops`      | `skills/devsecops`                |
-| `.opencode/skills/containers`     | `skills/containers`               |
-| `.opencode/skills/kubernetes`     | `skills/kubernetes`               |
-| `.opencode/skills/infrastructure-as-code` | `skills/infrastructure-as-code` |
-| `.opencode/skills/cloud-security` | `skills/cloud-security`           |
-| `.opencode/skills/ci-cd-security` | `skills/ci-cd-security`           |
-| `.opencode/skills/zero-trust-access` | `skills/zero-trust-access`     |
-| `.opencode/skills/web-frontend`   | `skills/web-frontend`             |
-| `.opencode/skills/web-backend`    | `skills/web-backend`              |
-| `.opencode/skills/web-components` | `skills/web-components`           |
-| `.opencode/skills/brand-identity` | `skills/brand-identity`           |
-| `.opencode/skills/pwa`            | `skills/pwa`                      |
-| `.opencode/skills/testing`        | `skills/testing`                  |
-| `.opencode/skills/documentation`  | `skills/documentation`            |
-| `.opencode/skills/versioning`     | `skills/versioning`               |
-| `.opencode/skills/dba`            | `skills/dba`                      |
-| `.opencode/skills/incident`       | `skills/incident`                 |
-| `.opencode/commands/ama.md`       | `commands/ama/ama.md`             |
-| `.opencode/commands/arch.md`      | `commands/arch/arch.md`           |
-| `.opencode/commands/dba.md`       | `commands/dba/dba.md`             |
-| `.opencode/commands/dev.md`       | `commands/dev/dev.md`             |
-| `.opencode/commands/privacy.md`   | `commands/privacy/privacy.md`     |
-| `.opencode/commands/sec.md`       | `commands/sec/sec.md`             |
-| `.opencode/commands/spec.md`      | `commands/spec/spec.md`           |
-| `.opencode/commands/start-project.md` | `commands/start-project/start-project.md` |
-| `.opencode/commands/sysadmin.md`  | `commands/sysadmin/sysadmin.md`   |
-| `.opencode/commands/todo.md`      | `commands/todo/todo.md`           |
-| `opencode.jsonc`                  | `config/opencode.jsonc`           |
-
-The canonical `opencode.jsonc` declares `instructions` with the design,
-engineering practices, project discipline, and documentation rules. The Git
-workflow is provided by the `git` skill.
-
-
-### Context budget
-
-The `scripts/context-usage.sh` script reports estimated context usage (always-loaded
-instructions, on-demand agents/commands/skills, skill references/scripts, and
-largest files):
-
-```sh
-./scripts/context-usage.sh
-./scripts/context-usage.sh --top 5
-./scripts/context-usage.sh --max-baseline 7500
-```
-
-- Estimate: `ceil(bytes / 4)`; real tokenizers vary.
-- `--max-baseline N` exits `2` if the always-loaded baseline exceeds `N`.
-- Run before/after instruction/skill changes to measure impact.
-### Behavior
-
-- **No arguments.** The script configures the OpenCode entry points.
-- **`--clean`.** Removes only dangling symlinks among known entry points; does not prompt.
-- **Missing source** → error, exits non-zero.
-- **Existing entry point detected** → asks once, for the whole operation:
-  `Continue and replace all? [y/N]`. Anything other than `y`/`Y` aborts without
-  making changes.
-- On success, entry points are relative symlinks and remain automatically up to
-  date.
 
 ## Usage
 
-- `/ama <question>` runs the command and answers with the read-only subagent.
-- `@ama` loads the skill explicitly in any session.
-- `/spec <request>` runs the read-only requirements analyst: turns a feature,
-  business-rule change, or ambiguous request into requirements with testable AC,
-  open questions, and suggested slicing.
-- `/start-project <request>` runs interactive project initiation: consumes the
-  supplied context, adapts to VCS/stack/architecture/local-cloud/infrastructure/
-  sizing/budget input, and defaults to Plan with an exact scaffold manifest. New
-  projects use mise by default. With explicit confirmation, it scaffolds only
-  approved non-application files into a project-empty current directory or a new
-  child directory, and generates `mise.lock` only via approved `mise lock`. It
-  can initialize local Git and configure confirmed GitLab/GitHub remotes through
-  the `git` skill after a separate approval gate, without commits or pushes.
-  Application implementation stays with `/dev`.
-- `/dev <request>` runs the senior development agent: assesses risk, loads
-  applicable skills, implements, verifies, and reports evidence.
-- `/todo <task>` adds one task file at
-  `.opencode/todo/<status>/<priority>_<topic>.md`. It defaults to `next`/`P2`,
-  derives the topic from the title, honors explicit status/priority/topic/
-  context/blocker hints, assigns the next stable `T-###` ID, validates the
-  tree, and reports the path. It never commits; `.opencode/todo` is local-only
-  unless the user chooses a tracked root. Legacy `TODO.md` files are migrated
-  with preserved IDs rather than edited in place.
-- `/arch <request>` runs the read-only senior software architect: compares viable
-  options against the project's current architecture and constraints and proposes
-  an ADR, module boundaries and contracts, risks, and implementation slicing,
-  without implementing.
-- `/dba review <diff/scope>` runs a senior, independent, read-only database review:
-  schema/migrations, constraints, indexes/plans, transactions/concurrency,
-  functions/triggers, and RLS/grants. `/dba develop <task>` implements local-only
-  database changes safely (expand/contract, local verification, no remote DB). If
-  omitted, mode is inferred; ambiguous defaults to review.
-- `/sysadmin <request>` runs the DevSecOps/FinOps agent for bounded local changes
-  to CI/CD, containers, IaC, environments, observability, and release automation:
-  local verification only (lint/build/dry-run/plan), never remote deploy/apply.
-  Terraform/OpenTofu only with explicit authorization; missing tools are reported,
-  not installed. Explicit workflow: `/spec` → `/sysadmin` → `/dev` → human/pipeline deploy.
-- `/privacy <diff/PR/commit>` runs a senior, independent, read-only privacy and
-  data-protection review: personal/special-category data, purpose limitation,
-  lawful basis/consent, minimization, retention/deletion, data-subject rights,
-  processor/transfer sharing, and analytics/tracking. Not legal advice.
-- `/sec <diff/PR/commit>` runs a senior, independent, read-only security review:
-  auth/sessions, authorization/tenant isolation, client secrets/tokens, untrusted
-  input, PII in logs, dependencies, native permissions, and backup/data transfer
-  configurations.
-- The `testing` skill guides acceptance/E2E tests derived from acceptance
-  criteria: test-level choice, user-visible behavior, test data isolation,
-  anti-flakiness, and local-only execution with existing tooling (Playwright,
-  Cypress, JUnit5/Mockito, Microcks, RSpec, Pytest, contract/API tests). It
-  complements `quality-assurance` and `local-first`.
-- The `documentation` skill provides senior documentation guidance: READMEs,
-  technical specs, ADRs, changelogs, postmortems, runbooks, API specs
-  (OpenAPI/Swagger), IaC docs, build/deploy guides, DoD/DoR, and Mermaid/D2
-  diagrams. It complements `docs`, `quality-assurance`, and `project-discipline`.
-- The `versioning` skill provides senior software and API versioning guidance:
-  SemVer/CalVer, API versioning, schema evolution, compatibility, deprecation,
-  migration, and release strategy. It complements `git`, `documentation`, and `testing`.
-- The `dba` skill provides senior DBA guidance: review mode (read-only) for schema,
-  migrations, query/plan analysis, indexing, locking/concurrency, DB security/tenancy,
-  and operational health, with findings and zero-downtime migration plans; develop
-  mode (explicit, local-only) for safely implementing schema/migration/index/constraint/
-  RLS/trigger/function changes with local verification and no remote DB mutation.
-- The `incident` skill provides senior SRE/infrastructure incident analysis
-  (Linux, AWS, networking, Docker, Kubernetes): triage, evidence preservation,
-  RCA, logs/metrics/traces analysis, and postmortems. It reuses the canonical
-  template from `documentation/references/postmortem.md`.
-- The `git` skill provides the Git/GitLab workflow (dual remotes, GitLab
-  Flow, commit conventions, serialized commits with no parallelism, and safe
-  `index.lock` handling) and POSIX scripts in `skills/git/scripts/`.
-- The `agent-vcs-isolation` skill provides VCS isolation for parallel mutating
-  agents: one workspace per subagent (Git worktree, jj workspace), shared base,
-  setup/cleanup logic, naming and `.gitignore` standards, sequential integration,
-  and hygiene/anti-pattern guidance. It complements `agent-orchestration` and
-  `git`.
-- The `java` skill provides vanilla Java engineering (Java 8 through 25 LTS):
-  version-gated language idioms, core JDK patterns, concurrency primitives, and
-  JVM memory/GC/thread diagnostics using standard Java APIs. It complements
-  `spring`, `testing`, and `versioning`.
-- The `spring` skill provides senior Spring Framework 5/6/7 and Spring Boot
-  2/3/4 guidance: beans, Web/REST/reactive, Data/JPA, Security/OAuth2, Cloud,
-  Batch, messaging, testing, and JVM/virtual-thread tuning. It complements
-  `java`, `web-backend`, `testing`, `dba`, and `devsecops`.
-- The `gradle` skill provides Gradle 8.x/9.x build engineering: Kotlin DSL,
-  Version Catalogs, convention plugins/build-logic, Java toolchains, dependency
-  governance, multi-project builds, custom tasks, Configuration Cache, and CI
-  performance. It complements `java`, `spring`, `testing`, and `ci-cd-security`.
-- The `mise` skill provides senior mise-en-place project design: shared
-  `mise.toml` toolchains/environments/tasks, locked tool versions, monorepo
-  configuration, local CI graphs, trust/safe-mode policy, secrets, sandboxing,
-  CI parity, migration, and troubleshooting.
-- The `node-package-manager` skill provides senior pnpm/Yarn/npm guidance:
-  package-manager detection, pnpm for small projects, Yarn for larger
-  workspaces, npm only when already used, reproducible installs, dependency
-  governance, monorepo boundaries, security, lifecycle scripts, CI, migration,
-  and troubleshooting.
-- The `varlock` skill manages environment variables and secrets with Varlock:
-  `@env-spec` schemas, typed validation, `@sensitive`/plugins, local encryption,
-  `varlock run` injection, redaction, leak detection, `varlock scan`, CI/CD,
-  generated types, and dotenv migration. It complements `devsecops`,
-  `node-package-manager`, and `ci-cd-security`.
-- The `project-scaffolding` skill provides senior multi-language repository
-  bootstrapping for Java/Spring, Go, Python, POSIX Shell, Ruby/Rails, and
-  Godot/GDScript: clean layouts, exact manifests, defensive POSIX scripts,
-  per-stack templates, reproducible lockfile policy, starter configs, structural
-  validation, and safe restructuring.
-- The `golang` skill provides idiomatic, production-grade Go guidance for
-  services, libraries, and CLIs: Effective Go, Go Code Review Comments,
-  structured concurrency, explicit error handling, modern standard library
-  conventions, and vetted ecosystem packages.
-- The `godot` skill provides guidance for production-grade Godot 4.x games and
-  tools in strict statically typed GDScript: style conventions, composition
-  over inheritance scene architecture, game programming patterns, spatial
-  algorithms, and frame-budget performance optimization.
-- The `devsecops` family provides senior DevSecOps guidance (secure SDLC,
-  threat modeling, risk, supply chain, secrets, identity, privacy by design,
-  rootless-by-default policy, incident response, compliance) and routes to focused
-  skills: `containers` (Docker, Podman, Compose, Swarm), `kubernetes`
-  (cluster/workload hardening, RBAC, network, admission, GitOps),
-  `infrastructure-as-code` (OpenTofu/Terraform, state, modules, policy),
-  `cloud-security` (AWS, Cloudflare, DigitalOcean, logging, MiniStack for local
-  AWS emulation), `ci-cd-security` (GitLab CI, runners, SAST, DAST, SCA, secret
-  scanning, SBOM/signing), and `zero-trust-access` (Teleport). It includes a
-  privacy-by-design reference at `skills/devsecops/references/privacy.md`.
-- The `web-frontend` and `web-backend` skills provide senior web development
-  guidance split by boundary. `web-frontend` covers semantic HTML,
-  accessibility/ARIA (WCAG 2.2), i18n/RTL, Core Web Vitals, SEO, performance,
-  form/API validation with Zod, browser XSS/CSRF handling, reactive patterns,
-  Hotwire/Turbo/Stimulus, Playwright, lint/type-check, and CI/CD (Angular, Vue,
-  Svelte, Tailwind). `web-backend` covers HTTP API design, Zod/strong params
-  validation, auth/session/CSRF, headers/CORS, SSR/templates, i18n, data access,
-  performance, async/realtime, testing, lint/type-check, and CI/CD (Express,
-  NestJS, Ruby on Rails). For full-stack Rails, load both.
-- The `web-components` skill provides senior guidance for framework-agnostic Web
-  Components: public contract, lifecycle, Shadow DOM and strict encapsulation,
-  CSS custom properties/`::part`, accessibility with `ElementInternals`, i18n/RTL,
-  slots, custom events, form-associated elements, DSD/SSR, performance, and
-  testing. It complements `web-frontend` and `web-backend` without duplicating
-  their general references.
-- The `brand-identity` skill enforces brand identification, design tokens, and
-  UI/UX consistency across websites, web apps, HTML emails, logos/SVGs, social
-  assets, and microcopy. It covers source-of-truth discovery, token systems,
-  accessible UI patterns, vector-asset standards, email branding, voice, and
-  pre-delivery audits. It complements `web-frontend`, `web-components`, `bimi`,
-  `documentation`, and the repository's standards guidance.
-- The `pwa` skill provides senior Progressive Web App guidance: Web App Manifest
-  and installability, service worker lifecycle, caching strategies and offline
-  fallbacks, update lifecycle safety, push notifications, background sync, and
-  iOS-specific constraints. It complements `web-frontend` and `web-backend`,
-  reusing their references instead of duplicating them.
-- The `project-todo` skill stores one Markdown task per file under
-  `.opencode/todo/<status>/<priority>_<topic>.md`: create, add, move, complete,
-  migrate legacy `TODO.md`, and validate tasks with stable IDs and dates. It
-  complements `project-discipline` and `docs`.
-- The `shell` skill provides senior guidance for POSIX `sh` scripts (IEEE Std
-  1003.1-2017) and read-only Unix/Linux/BSD system analysis (CPU, virtual
-  memory, block I/O, filesystems, networking, and kernel/process internals),
-  without Bashisms or unconfirmed mutations.
-- The `multitenant` skill provides senior multi-tenant SaaS architecture
-  guidance: tenant isolation, data partitioning, control/application plane
-  separation, tenant onboarding and routing, noisy-neighbor mitigation, and
-  tier-based deployment models (Silo, Pool, Hybrid). It complements `dba`,
-  `web-backend`, `cloud-security`, `kubernetes`, `privacy`, and `sec`.
-- The `reactive` skill provides senior reactive programming guidance for
-  asynchronous event-driven systems with RxJS and Spring WebFlux/Project
-  Reactor: streams, backpressure, concurrency operators, schedulers, resource
-  safety, testing, and refactoring. It complements `spring`, `java`,
-  `web-frontend`, `web-backend`, and `testing`.
-- The `rpc` skill provides guidance for designing, reviewing, and optimizing
-  RPC and gRPC services: Protocol Buffers contracts, streaming pipelines,
-  deadline propagation, resilience policies, and observability/security
-  standards. It complements `web-backend`, `reactive`, `testing`, and
-  `devsecops`.
-- The `openrpc` skill architects and validates production-grade RPC contracts
-  across OpenRPC/JSON-RPC 2.0, gRPC, ConnectRPC, tRPC, and Cap'n Proto
-  (Cloudflare Workers RPC): schemas, error models, protocol selection/bridging,
-  backward compatibility, typed client/server generation, and offline structural
-  validation.
-- The `bimi` skill guides production BIMI (Brand Indicators for Message
-  Identification): DMARC readiness, SVG Tiny PS logo conversion and validation,
-  DNS records for organizational domains and subdomains, VMC/CMC evidence for
-  Gmail and Apple Mail, public HTTPS cloud hosting, and staged rollout with
-  rollback. It includes an offline SVG validator/converter and complements
-  `network`, `cloud-security`, `documentation`, and `devsecops`.
-- The `design-patterns` skill selects, structures, and audits Gang of Four and
-  non-GoF patterns without tying them to a framework or language. It covers
-  creational, structural, behavioral, domain, persistence, integration,
-  distributed, concurrency, and performance patterns, with selection guidance,
-  refactoring paths, and review checklists. It includes an offline structural
-  check and complements `core-design-values`, `testing`, `documentation`, and
-  architecture skills.
-- The `consortium` skill selects, interprets, and applies standards, patterns,
-  and good practices from IEEE, W3C, WHATWG, IETF, OASIS/OMG, Ecma, Unicode,
-  IANA, and ICANN to architectures, APIs, protocols, data formats, identifiers,
-  and code. It covers status/version verification, overlap resolution,
-  conformance, compatibility, security, privacy, accessibility,
-  internationalization, and interoperability. It includes an offline structural
-  check and complements `engineering-practices` and technology-specific skills.
-- The `rest` skill designs and audits production-grade RESTful APIs: resource
-  modeling, URI hierarchy, HATEOAS links, bounded pagination/filtering/sorting,
-  content negotiation, RFC 9457 problem details, backward-compatible versioning,
-  and contract validation. It complements HTTP standards guidance, `web-backend`,
-  `versioning`, and `testing`.
-- The `graphql` skill designs and audits production GraphQL schemas, resolvers,
-  and Apollo/Relay clients: schema-first SDL, field-level authz, query depth and
-  cost limits, per-request DataLoader batching, Relay cursor connections,
-  persisted queries, partial error handling, and normalized client caches.
-- The `realtime-streams` skill implements and reviews WebSockets, SSE, and
-  streaming HTTP: handshake/upgrade auth, frame handling, heartbeats, bounded
-  backpressure and slow-consumer policies, SSE `Last-Event-ID` resume, client
-  reconnect patterns, and pub/sub fanout scaling. It keeps one shared contract
-  with protocol-specific references.
-- The `soap-xml` skill designs and audits SOAP/XML and WSDL services for legacy
-  enterprise integrations and current B2B standards: contract-first XSD/WSDL,
-  SOAP 1.1/1.2 envelopes and faults, namespaces, WS-Security, XXE-safe parsing,
-  MTOM, SOAP-to-REST facades, and schema-compatible evolution.
-- The `http` skill covers production HTTP clients, servers, middleware, and
-  gateways: semantics, headers, caching/cookies, RFC 9457 problem+json,
-  connection reuse, waterfall prevention, timeouts, bounded retries,
-  idempotency keys, circuit breakers, HSTS/CSP/CORS/SSRF defenses, and
-  schema/contract validation.
-- The `network` skill provides guidance for analyzing, designing, implementing,
-  and reviewing cloud and on-premises networks: VPC/VNet topologies, routing
-  (BGP/OSPF), segmentation, firewalls, DNS, load balancing, Nginx design
-  (reverse proxy/TLS/caching/rate limiting/gRPC/WebSocket/SSE), hybrid
-  connectivity, and Infrastructure-as-Code network configs. It complements
-  `cloud-security`, `kubernetes`, `infrastructure-as-code`, `zero-trust-access`,
-  `incident`, `shell`, and `multitenant`.
-- The `aws` skill provides AWS architecture, IaC (Terraform/CDK/CloudFormation),
-  Well-Architected, IAM/VPC, serverless/containers, data, migration, cost, and
-  troubleshooting guidance. It complements `cloud-security`,
-  `infrastructure-as-code`, `network`, `kubernetes`, `dba`, `incident`, and
-  `devsecops`.
-- The `cloudflare` skill provides Cloudflare edge architecture guidance with
-  `cf` as the default CLI for new projects and API resources; Wrangler remains
-  for existing Wrangler-configured projects. It covers Workers, Pages,
-  D1/R2/KV/Durable Objects/Queues, Zero Trust, Terraform/OpenTofu, cache/WAF,
-  isolate limits, and distributed state. It complements `cloud-security`,
-  `infrastructure-as-code`, `network`, `web-frontend`, `web-backend`, `pwa`, and
-  `zero-trust-access`.
-- The `gcp` skill provides GCP architecture, OpenTofu, GKE, serverless, and data
-  pipeline guidance using the Google Cloud Architecture Framework, Zero Trust,
-  and FinOps. It complements `cloud-security`, `infrastructure-as-code`,
-  `network`, `kubernetes`, `dba`, `incident`, and `devsecops`.
-- The `digitalocean` skill provides DigitalOcean architecture guidance:
-  OpenTofu, App Platform, DOKS, Managed Databases, Spaces, and VPC/LB, with
-  reliability, security, and cost-efficiency practices. It complements
-  `cloud-security`, `infrastructure-as-code`, `network`, `kubernetes`, `dba`,
-  and `incident`.
-- The `identity-auth-architect` skill provides guidance for identity and
-  authentication design/review: OAuth 2.0/2.1, OIDC, SAML 2.0, SSO, JWT
-  validation, passkeys/WebAuthn, sessions/authorization, and Identity Providers
-  (Cognito, Keycloak, Okta, Auth0, Entra ID). It complements `web-backend`,
-  `zero-trust-access`, `cloud-security`, `kubernetes`, `devsecops`, `privacy`,
-  and `sec`.
-- The rules in `instructions/core-design-values/`, `instructions/engineering-practices/`,
-  `instructions/project-discipline/`, and `instructions/docs/` are loaded via
-  `instructions`.
+| Command | What it does |
+|---|---|
+| `/ama <question>` | Read-only answer or exploration. |
+| `/spec <request>` | Turn an ambiguous request into requirements with testable criteria. |
+| `/arch <request>` | Compare options and propose a decision, contracts, risks, slicing. |
+| `/start-project <request>` | Plan a project and scaffold only approved non-application files. |
+| `/dev <request>` | Assess risk, implement, verify, document, report evidence. |
+| `/todo <task>` | Add or move a task file under `.opencode/todo`. |
+| `/privacy <diff>` | Independent privacy review. |
+| `/sec <diff>` | Independent security review. |
+| `/dba <review\|develop>` | Database audit or local-only database changes. |
+| `/sysadmin <request>` | Prepare CI/CD, containers, IaC, observability, and releases without remote deploys. |
+
+`@ama` (and other skill names) loads a skill explicitly in any session.
 
 ## License
 
