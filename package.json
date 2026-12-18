@@ -1,0 +1,59 @@
+{
+  "name": "@filipefariasc/silver-bullet",
+  "version": "0.1.0",
+  "description": "OpenCode-native agents, commands, skills, and instructions for Bala D. Prata, installable through npm and npm-compatible registries.",
+  "keywords": [
+    "opencode",
+    "ai",
+    "agents",
+    "skills",
+    "instructions",
+    "developer-tools",
+    "spec-driven-development"
+  ],
+  "homepage": "https://github.com/FilipeFariasC/bala-d-prata#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FilipeFariasC/bala-d-prata.git"
+  },
+  "bugs": {
+    "url": "https://github.com/FilipeFariasC/bala-d-prata/issues"
+  },
+  "license": "MPL-2.0",
+  "author": {
+    "name": "Filipe Farias"
+  },
+  "type": "module",
+  "bin": {
+    "silver-bullet": "bin/silver-bullet.mjs"
+  },
+  "files": [
+    "agents",
+    "commands",
+    "instructions",
+    "skills",
+    "setup",
+    "scripts",
+    "config",
+    "bin",
+    "install.sh",
+    "README.md",
+    "README.md.en",
+    "LICENSE",
+    "!**/__pycache__",
+    "!**/*.pyc"
+  ],
+  "scripts": {
+    "test": "sh scripts/test-package.sh",
+    "check": "npm run test",
+    "pack": "npm pack --dry-run",
+    "help": "node bin/silver-bullet.mjs --help"
+  },
+  "prepublishOnly": "npm run test",
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

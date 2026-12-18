@@ -105,6 +105,7 @@ posteriores.
 | `design-patterns` | Seleção de padrões, rotas de refactoring, revisão de abstrações. |
 | `consortium` | Seleção e conformidade de standards IEEE/W3C/WHATWG/IETF/Ecma/Unicode. |
 | `documentation` | README, specs, ADRs, runbooks, postmortems, diagramas. |
+| `openspec-setup` | Configuração do CLI OpenSpec, specs/changes, `.agents/skills/`, upgrade/validação. |
 | `testing` | Testes de aceitação/E2E a partir de critérios, isolamento, anti-flakiness. |
 | `versioning` | SemVer/CalVer, compatibilidade de API/schema, depreciação, releases. |
 | `shell` | Scripts POSIX `sh` e análise read-only de sistemas Unix/BSD. |
@@ -218,6 +219,16 @@ Requer OpenCode V2. O instalador nunca usa `sudo`.
 ./install.sh --copy     # copiar em vez de symlink
 ./install.sh --help     # todas as opções
 ```
+
+Ou pelo npm:
+
+```sh
+npm install --global @filipefariasc/silver-bullet
+silver-bullet install --project
+```
+
+O OpenSpec é opcional e instalado separadamente. A skill `openspec-setup` usa
+o CLI oficial e não o empacota.
 
 Para o checkout deste repositório:
 

@@ -102,6 +102,7 @@ writing agents; `dev`, `sysadmin`, and `dba` are separate, later handoffs.
 | `design-patterns` | Pattern selection, refactoring paths, over-abstraction review. |
 | `consortium` | IEEE/W3C/WHATWG/IETF/Ecma/Unicode standards selection and conformance. |
 | `documentation` | README, specs, ADRs, runbooks, postmortems, diagrams. |
+| `openspec-setup` | OpenSpec CLI setup, specs/changes, `.agents/skills/`, upgrade/validation. |
 | `testing` | Acceptance/E2E tests from criteria, isolation, anti-flakiness. |
 | `versioning` | SemVer/CalVer, API/schema compatibility, deprecation, releases. |
 | `shell` | POSIX `sh` scripting and read-only Unix/BSD system analysis. |
@@ -215,6 +216,16 @@ Requires OpenCode V2. The installer never uses `sudo`.
 ./install.sh --copy     # copy instead of symlink
 ./install.sh --help     # all options
 ```
+
+Or through npm:
+
+```sh
+npm install --global @filipefariasc/silver-bullet
+silver-bullet install --project
+```
+
+OpenSpec is optional and installed separately. The `openspec-setup` skill uses
+the official OpenSpec CLI and does not bundle it.
 
 For this repository's own checkout:
 

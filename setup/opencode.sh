@@ -114,6 +114,7 @@ pairs='
 .opencode/skills/golang|skills/golang
 .opencode/skills/godot|skills/godot
 .opencode/skills/identity-auth-architect|skills/identity-auth-architect
+.opencode/skills/openspec-setup|skills/openspec-setup
 .opencode/commands/ama.md|commands/ama/ama.md
 .opencode/commands/arch.md|commands/arch/arch.md
 .opencode/commands/dba.md|commands/dba/dba.md

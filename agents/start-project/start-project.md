@@ -103,7 +103,7 @@ Load skills on demand; do not load the whole catalog:
   `cloudflare`, `gcp`, `digitalocean`, `cloud-security`, `ci-cd-security`,
   `zero-trust-access`, `identity-auth-architect`, `network`, `devsecops`.
 - Cross-cutting: `documentation`, `testing`, `versioning`, `dba`, `git`, `mise`,
-  `project-scaffolding`, `agent-vcs-isolation`.
+  `project-scaffolding`, `agent-vcs-isolation`, `openspec-setup`.
 
 Use the `project-scaffolding` skill as the canonical layout, manifest, and
 materialization contract. This agent remains the interactive orchestrator; the
