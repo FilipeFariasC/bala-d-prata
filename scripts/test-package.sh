@@ -29,7 +29,7 @@ if (pkg.dependencies && pkg.dependencies["@fission-ai/openspec"]) {
   console.error("FAIL: OpenSpec must not be bundled as a dependency");
   process.exit(1);
 }
-for (const required of ["agents", "commands", "instructions", "skills", "setup", "scripts", "config", "bin", "install.sh"]) {
+for (const required of ["agents", "commands", "instructions", "skills", "setup", "scripts", "config", "bin", "install.sh", "CHANGELOG.md", "config/diagram-icons.json"]) {
   if (!fs.existsSync(required)) {
     console.error(`FAIL: package files entry missing: ${required}`);
     process.exit(1);
@@ -40,6 +40,7 @@ NODE
 node bin/silver-bullet.mjs --help >/dev/null || fail "CLI help failed"
 sh install.sh --help >/dev/null || fail "installer help failed"
 sh scripts/check-skills.sh >/dev/null || fail "skill structure check failed"
+node scripts/validate-icon-catalog.mjs || fail "icon catalog validation failed"
 
 if command -v npm >/dev/null 2>&1; then
   npm pack --dry-run >/dev/null || fail "npm pack dry-run failed"

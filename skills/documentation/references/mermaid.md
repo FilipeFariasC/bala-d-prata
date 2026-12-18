@@ -35,6 +35,14 @@ sequenceDiagram
 - Validate with Mermaid CLI (`mmdc`) when available.
 - Be aware of renderer differences; keep syntax portable.
 
+## Icons
+
+Mermaid Chart supports icon packs via `icon: "pack:code"`: `fa:` (Font
+Awesome), `aws:`, `azure:`, and `gcp:`. The supported set, codes, and remote
+asset URLs are cataloged in `config/diagram-icons.json` (see also
+`skills/documentation/references/d2.md`).
+
+
 ## Local validation/render
 
 ```sh

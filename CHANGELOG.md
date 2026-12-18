@@ -1,0 +1,41 @@
+# Changelog
+
+All notable changes to `@filipefariasc/silver-bullet` are documented in this
+file. The format is based on [Keep a Changelog](https://keepachangelog.com/),
+and this project adheres to [Semantic Versioning](https://semver.org/).
+
+## [0.1.2] - 2026-12-18
+
+### Added
+
+- `config/diagram-icons.json`: icon metadata catalog in a common schema
+  covering the D2 hosted icon library (official AWS, Azure, and GCP
+  architecture icon packs plus generic tech/infra/dev packs), Mermaid's Font
+  Awesome (`fa:`), Google Cloud (`gcp:`), Azure (`azure:`), and AWS (`aws:`)
+  icon packs, and the official cloud icon sources. 1,865 icons with
+  providers, categories, topics, tags, cross-provider concept index, usage
+  syntax, and remote asset URLs.
+- Remote-only asset policy: the catalog stores metadata and links only; no
+  icon files are downloaded, embedded, or redistributed.
+- `scripts/build-icon-catalog.mjs`: reproducible generator that scrapes the
+  public sources (run with `npm run catalog`; requires network access).
+- `scripts/validate-icon-catalog.mjs`: offline catalog validation, wired into
+  the package checks.
+
+## [0.1.1] - 2026-12-18
+
+### Changed
+
+- Renamed the English README from `README.md.en` to `README.en.md` and
+  updated every reference (language switch link, package `files` list,
+  documentation audit, and skill checks).
+
+## [0.1.0] - 2026-12-17
+
+### Added
+
+- Initial public release of `@filipefariasc/silver-bullet`: OpenCode-native
+  agents, commands, skills, and instructions for Bala D. Prata, the shell
+  installer (`install.sh`), the npm CLI wrapper (`silver-bullet`), offline
+  package and install checks, and the `openspec-setup` skill integrating the
+  official OpenSpec CLI (installed separately, never bundled).
