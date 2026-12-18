@@ -36,5 +36,5 @@
 ## References
 
 - `web-frontend/references/semantic-html-accessibility.md`
-- `web-frontend/references/i18n.md`
+- `i18n` skill
 - `web-frontend/references/forms-validation.md`

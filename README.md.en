@@ -110,8 +110,16 @@ writing agents; `dev`, `sysadmin`, and `dba` are separate, later handoffs.
 
 | Skill | Focus |
 |---|---|
-| `web-frontend` | Semantic HTML, WCAG 2.2, i18n/RTL, CWV, forms, Angular/Vue/Svelte/Tailwind. |
-| `web-backend` | HTTP APIs, validation, auth/session/CSRF, SSR, Express/NestJS/Rails. |
+| `web-frontend` | Frontend policy: accessibility, CWV, SEO, forms, Hotwire integration. |
+| `web-backend` | Backend policy: validation, auth/session/CSRF, SSR, data boundaries. |
+| `html` | WHATWG HTML semantics, forms, media, tables, embedding, validation. |
+| `css` | Cascade, layers, Flexbox/Grid, responsive, container queries, theming. |
+| `javascript` | ECMAScript, modules, async/promises, DOM APIs, browser runtime. |
+| `angular` | Angular components, signals, routing, forms, SSR, testing. |
+| `vue` | Vue/Nuxt, Composition API, Pinia, router, SSR/hydration. |
+| `svelte` | Svelte/SvelteKit, runes/stores, load, form actions, adapters. |
+| `tailwind` | Tailwind v3/v4 config, tokens, variants, purge safety, migration. |
+| `i18n` | ICU messages, plurals, CLDR formatting, RTL/bidi, routing, workflows. |
 | `web-components` | Shadow DOM, slots, CSS parts, ARIA, custom elements, design systems. |
 | `brand-identity` | Brand source of truth, design tokens, UI/UX, logos/SVGs, email, microcopy. |
 | `pwa` | Manifest, installability, service workers, offline, push, iOS constraints. |
@@ -162,6 +170,9 @@ writing agents; `dev`, `sysadmin`, and `dba` are separate, later handoffs.
 | `gradle` | Kotlin DSL, Version Catalogs, build-logic, toolchains, Configuration Cache. |
 | `golang` | Idiomatic Go services, libraries, CLIs, concurrency, error handling. |
 | `godot` | Godot 4.x, typed GDScript, composition, game patterns, performance. |
+| `nestjs` | Modules/DI, controllers, DTO validation, guards, interceptors, testing. |
+| `ruby` | Language idioms, gems/Bundler, RSpec/Minitest, RuboCop, security. |
+| `rails` | MVC, Active Record, migrations, jobs, mailers, Cable, Hotwire, upgrades. |
 | `reactive` | RxJS and WebFlux/Reactor streams, backpressure, schedulers. |
 | `multitenant` | Tenant isolation, data partitioning, control/application planes. |
 

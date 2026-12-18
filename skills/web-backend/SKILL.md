@@ -1,6 +1,6 @@
 ---
 name: web-backend
-description: "Senior backend guidance for HTTP API design, input validation with Zod or strong parameters, auth/session/CSRF, security headers/CORS, SSR/templates, i18n, data access, performance, async/realtime, testing, linting/type-checking, and CI/CD. Use when building or reviewing Express, NestJS, or Ruby on Rails APIs and server-rendered applications."
+description: "Senior backend policy for web applications: HTTP API behavior, input validation with Zod or strong parameters, auth/session/CSRF, security headers/CORS, SSR/templates, data-access boundaries, performance, async/realtime guarantees, testing, linting/type-checking, and CI/CD. Routes protocol/API design to http/rest, frameworks to NestJS/Rails/Express, localization to i18n, and database work to dba. Use when building or reviewing server-rendered applications and APIs."
 ---
 
 # Web Backend
@@ -75,12 +75,13 @@ repository rules; it does not replace them. Apply `core-design-values`,
 
 ## i18n
 
-- Locale negotiation (`Accept-Language`, user preference, URL strategy).
-- Translate errors, emails, notifications; use ICU/message catalogs.
-- Time zones explicit (store UTC, display user/local zone).
-- Currency/number formatting with locale-aware libraries.
-- Support localized content and `hreflang` metadata where relevant.
-  Details: `references/i18n.md`.
+- Load the `i18n` skill for locale negotiation, ICU messages, pluralization,
+  CLDR formatting, time zones, RTL, routing, and testing rules.
+- This skill owns only the backend integration: negotiated locale per request,
+  localized user-facing errors/emails/notifications, and stable unlocalized
+  logs and metrics.
+- Never branch application logic on translated strings; use stable codes.
+- Keep timestamps in UTC and convert explicitly at the boundary.
 
 ## Performance
 
@@ -103,9 +104,9 @@ repository rules; it does not replace them. Apply `core-design-values`,
 
 - Jobs idempotent; retries with backoff/jitter; DLQ; poison-message handling.
 - WebSockets/SSE: authz, backpressure, heartbeat, reconnect, message limits.
-- NestJS: RxJS streams/interceptors with error handling and cleanup.
-- Rails: Active Job, Solid Queue/Sidekiq, Action Cable/Turbo Streams; idempotent jobs.
-  Details: `references/async-realtime.md`.
+- Keep framework queue/stream mechanics in `nestjs` or `rails`; this skill owns
+  the cross-cutting delivery guarantees.
+- Details: `references/async-realtime.md`.
 
 ## Testing
 
@@ -119,21 +120,29 @@ repository rules; it does not replace them. Apply `core-design-values`,
 ## Tooling and CI/CD
 
 - **Node:** ESLint, Prettier, TypeScript strict, `tsc --noEmit`, tests, build.
-- **Rails:** RuboCop, Brakeman, Bundler Audit, `rails test`/RSpec, assets build, migration checks.
+- **Ruby/Rails:** load `ruby` and `rails` for RuboCop, Brakeman, Bundler Audit,
+  test, asset, and migration commands.
 - CI: install(lockfile) → lint → type/static analysis → unit → integration → build → security scans → deploy.
 - Protected environments, rollback, migrations before/with compatible code.
 - Route deep pipeline hardening to `ci-cd-security`. Details: `references/tooling-ci.md`.
 
-## Framework routing
+## Skill routing
 
-| Need | Reference |
+| Need | Load |
 |---|---|
 | Express.js | `references/express.md` |
-| NestJS | `references/nestjs.md` |
-| Ruby on Rails | `references/rails.md` |
-| Browser/UI behavior | load `web-frontend` |
-| PWA delivery, service worker headers, push endpoints, VAPID, offline sync APIs | load `pwa` |
-| Rails full-stack Hotwire/Turbo/Stimulus | load `web-frontend` + `references/rails.md` |
+| NestJS | `nestjs` |
+| Ruby language | `ruby` |
+| Ruby on Rails | `rails` |
+| Browser/UI behavior | `web-frontend` |
+| PWA delivery, service worker headers, push endpoints, VAPID, offline sync APIs | `pwa` |
+| Localization | `i18n` |
+| HTTP protocol details | `http` |
+| REST API design | `rest` |
+| Rails full-stack Hotwire/Turbo/Stimulus | `rails` + `web-frontend` |
+
+This skill owns cross-cutting backend policy. Framework and platform skills
+own their mechanics; do not duplicate their rules here.
 
 ## Review checklist
 

@@ -1,6 +1,6 @@
 # Hotwire, Turbo, and Stimulus
 
-For Rails/Hotwire frontends. Also load `web-backend/references/rails.md` for server-side Rails behavior.
+For Rails/Hotwire frontends. Also load the `rails` skill for server-side Rails behavior.
 
 ## Turbo Drive
 

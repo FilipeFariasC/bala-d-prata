@@ -1,6 +1,6 @@
 ---
 name: web-frontend
-description: "Senior frontend guidance for semantic HTML, accessibility/ARIA (WCAG 2.2), i18n/RTL, Core Web Vitals, SEO, performance, forms and client-side Zod validation, XSS/CSRF handling, reactive patterns, Hotwire/Turbo/Stimulus, Playwright, linting/type-checking, and CI/CD. Use when building or reviewing Angular, Vue, Svelte, Tailwind, or Rails/Hotwire frontends."
+description: "Senior frontend policy for browser UI: accessibility/ARIA (WCAG 2.2), Core Web Vitals, SEO, performance budgets, forms and client-side Zod validation, XSS/CSRF handling, reactive patterns, Hotwire/Turbo/Stimulus integration, Playwright, linting/type-checking, and CI/CD. Routes HTML/CSS/JavaScript, Angular/Vue/Svelte/Tailwind, i18n, PWA, Web Components, and backend work to their focused skills. Use when building or reviewing web frontends."
 ---
 
 # Web Frontend
@@ -56,12 +56,13 @@ repository rules; it does not replace them. Apply `core-design-values`,
 
 ## i18n and localization
 
-- Use `Intl.DateTimeFormat`, `NumberFormat`, `PluralRules`,
-  `RelativeTimeFormat`, `ListFormat`, `Collator`.
-- Message catalogs with keys; no string concatenation; plural/gender/context.
+- Load the `i18n` skill for locale negotiation, ICU messages, pluralization,
+  CLDR formatting, time zones, RTL/bidi, routing, and testing rules.
+- This skill owns only the frontend integration: `lang`/`dir` markup, localized
+  metadata, message loading, and UI layout under text expansion.
 - Set `<html lang>` and `dir`; support RTL layout and mirroring.
-- Translate UI, metadata, errors, empty states; pseudo-localize.
-- Localized routes, `hreflang`, canonical URLs. Details: `references/i18n.md`.
+- Use `Intl` APIs for dates, numbers, plurals, relative time, lists, and sorting.
+- Pseudo-localize and test long translations before shipping.
 
 ## Performance and Core Web Vitals
 
@@ -99,9 +100,8 @@ repository rules; it does not replace them. Apply `core-design-values`,
 
 - Single source of truth; derive state; effects only for side effects.
 - Cancel async work (`AbortController`, framework cleanup); handle races/stale responses.
-- Angular: signals/`computed`/`effect`, RxJS interop, `takeUntilDestroyed`.
-- Vue: `ref`/`reactive`/`computed`/`watch`, Pinia, cleanup.
-- Svelte: runes (`$state`, `$derived`, `$effect`) or stores; lifecycle cleanup.
+- Keep framework state in the framework's own primitive; load `angular`, `vue`,
+  or `svelte` for version-specific reactivity rules.
 - SSR/hydration: avoid browser-only APIs during render; match server/client state.
   Details: `references/reactive-patterns.md`.
 
@@ -111,7 +111,7 @@ repository rules; it does not replace them. Apply `core-design-values`,
 - Announce dynamic updates with `aria-live`; manage focus after stream replacements.
 - Stimulus controllers for keyboard, focus trap, ARIA state, and cleanup.
 - Turbo forms: accessible validation errors, disabled states, idempotent submits.
-- For full-stack Rails tasks, also load `web-backend`.
+- For full-stack Rails tasks, load `rails` and `ruby` for server conventions.
   Details: `references/hotwire-turbo-stimulus.md`.
 
 ## Testing with Playwright
@@ -133,18 +133,25 @@ repository rules; it does not replace them. Apply `core-design-values`,
 - CI: install(lockfile) → lint → typecheck → unit → build → Playwright → a11y →
   Lighthouse/bundle budget → security scans. Details: `references/tooling-ci.md`.
 
-## Framework routing
+## Skill routing
 
-| Need | Reference |
+| Need | Load |
 |---|---|
-| Angular | `references/angular.md` |
-| Vue | `references/vue.md` |
-| Svelte/SvelteKit | `references/svelte.md` |
-| Tailwind | `references/tailwind.md` |
-| Rails Hotwire/Turbo/Stimulus | `references/hotwire-turbo-stimulus.md` |
-| Custom elements, Shadow DOM, Web Components | load `web-components` |
-| PWA, service worker, offline, installability, push, background sync | load `pwa` |
-| Express/NestJS/Rails server | load `web-backend` |
+| HTML semantics, forms, media, embedding | `html` |
+| Cascade, layout, responsive, theming | `css` |
+| Language, DOM, async, browser APIs | `javascript` |
+| Angular | `angular` |
+| Vue/Nuxt | `vue` |
+| Svelte/SvelteKit | `svelte` |
+| Tailwind | `tailwind` |
+| Localization | `i18n` |
+| Rails Hotwire/Turbo/Stimulus | `rails` + this skill |
+| Custom elements, Shadow DOM, Web Components | `web-components` |
+| PWA, service worker, offline, installability, push, background sync | `pwa` |
+| Express/NestJS/Rails server | `web-backend` (+ `nestjs`/`rails`) |
+
+This skill owns cross-cutting frontend policy. Framework and platform skills
+own their mechanics; do not duplicate their rules here.
 
 ## Review checklist
 

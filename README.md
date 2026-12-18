@@ -113,8 +113,16 @@ posteriores.
 
 | Skill | Foco |
 |---|---|
-| `web-frontend` | HTML semântico, WCAG 2.2, i18n/RTL, CWV, formulários, Angular/Vue/Svelte/Tailwind. |
-| `web-backend` | APIs HTTP, validação, auth/sessão/CSRF, SSR, Express/NestJS/Rails. |
+| `web-frontend` | Política frontend: acessibilidade, CWV, SEO, formulários, integração Hotwire. |
+| `web-backend` | Política backend: validação, auth/sessão/CSRF, SSR, fronteiras de dados. |
+| `html` | Semântica WHATWG HTML, formulários, mídia, tabelas, embedding, validação. |
+| `css` | Cascade, layers, Flexbox/Grid, responsivo, container queries, temas. |
+| `javascript` | ECMAScript, módulos, async/promises, APIs DOM, runtime do navegador. |
+| `angular` | Componentes Angular, signals, rotas, forms, SSR, testes. |
+| `vue` | Vue/Nuxt, Composition API, Pinia, router, SSR/hidratação. |
+| `svelte` | Svelte/SvelteKit, runes/stores, load, form actions, adapters. |
+| `tailwind` | Config Tailwind v3/v4, tokens, variantes, purge, migração. |
+| `i18n` | Mensagens ICU, plurais, formatação CLDR, RTL/bidi, rotas, fluxo. |
 | `web-components` | Shadow DOM, slots, CSS parts, ARIA, custom elements, design systems. |
 | `brand-identity` | Fonte de verdade da marca, design tokens, UI/UX, logos/SVGs, e-mail, microcopy. |
 | `pwa` | Manifest, installability, service workers, offline, push, restrições de iOS. |
@@ -165,6 +173,9 @@ posteriores.
 | `gradle` | Kotlin DSL, Version Catalogs, build-logic, toolchains, Configuration Cache. |
 | `golang` | Serviços, bibliotecas e CLIs Go idiomáticos, concorrência, erros. |
 | `godot` | Godot 4.x, GDScript tipado, composição, padrões de jogos, performance. |
+| `nestjs` | Módulos/DI, controllers, validação DTO, guards, interceptors, testes. |
+| `ruby` | Idiomas da linguagem, gems/Bundler, RSpec/Minitest, RuboCop, segurança. |
+| `rails` | MVC, Active Record, migrations, jobs, mailers, Cable, Hotwire, upgrades. |
 | `reactive` | Streams RxJS e WebFlux/Reactor, backpressure, schedulers. |
 | `multitenant` | Isolamento de tenants, particionamento, control/application planes. |
 

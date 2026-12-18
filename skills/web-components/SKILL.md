@@ -76,7 +76,7 @@ Feature-detect; do not UA-sniff. Snapshot (Dec 2026, re-verify):
 - Honor host `lang`/`dir`; do not hardcode direction or locale.
 - Use `Intl` for dates/numbers/plurals. Keep user-visible strings externalizable/injectable.
 - Use logical CSS properties. Mirror directional icons only when appropriate.
-- Details: `references/styling-accessibility-i18n.md` and `web-frontend/references/i18n.md`.
+- Details: `references/styling-accessibility-i18n.md` and the `i18n` skill.
 
 ## Events and slots
 

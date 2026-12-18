@@ -29,4 +29,4 @@ bin/rails test # if Minitest project
 
 ## Cross-reference
 
-For Rails-specific guidance, see `web-backend/references/rails.md` and `web-backend/references/testing.md`. Keep Capybara selectors user-facing and avoid sleeps.
+For Rails-specific guidance, see the `rails` skill and `web-backend/references/testing.md`. Keep Capybara selectors user-facing and avoid sleeps.

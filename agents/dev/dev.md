@@ -49,11 +49,22 @@ Load applicable skills when the task matches:
 
 | Signal | Skill |
 |---|---|
-| Angular, Vue, Svelte, Tailwind, Hotwire/Turbo/Stimulus, browser UI | `web-frontend` |
+| Browser UI, accessibility, CWV, SEO, Hotwire/Turbo/Stimulus, frontend integration | `web-frontend` |
+| HTML semantics, forms, media, tables, embedding | `html` |
+| CSS cascade, layout, responsive, container queries, theming | `css` |
+| JavaScript, ECMAScript, DOM APIs, async/promises, browser runtime | `javascript` |
+| Angular components, signals, routing, forms, SSR | `angular` |
+| Vue/Nuxt, Composition API, Pinia, Vue Router, SSR | `vue` |
+| Svelte/SvelteKit, runes/stores, load, form actions, adapters | `svelte` |
+| Tailwind v3/v4 config, tokens, variants, purge, migration | `tailwind` |
+| Localization, ICU messages, plurals, CLDR formatting, RTL/bidi, translation workflow | `i18n` |
 | Custom elements, Shadow DOM, slots, CSS parts, Web Components, design-system components | `web-components` |
 | Brand identity, design tokens, UI/UX consistency, logos/SVGs, email templates, social assets, microcopy | `brand-identity` |
 | PWA, service worker, manifest, installability, offline, push, background sync | `pwa` |
-| Express, NestJS, Rails server, HTTP API | `web-backend` |
+| Server application policy, HTTP API behavior, auth/session/CSRF, SSR | `web-backend` |
+| NestJS modules, DI, pipes, guards, interceptors, testing | `nestjs` |
+| Ruby language, gems, Bundler, RSpec/Minitest, RuboCop | `ruby` |
+| Ruby on Rails MVC, Active Record, migrations, jobs, mailers, Cable | `rails` |
 | Pure Java, JDK, JVM diagnostics, Java 8/11/17/21/25 | `java` |
 | Spring Framework/Boot, Spring Web/Data/Security/Cloud/Batch/messaging | `spring` |
 | Gradle, Kotlin DSL, Version Catalogs, build-logic, Java toolchains, multi-project builds, Configuration Cache | `gradle` |
