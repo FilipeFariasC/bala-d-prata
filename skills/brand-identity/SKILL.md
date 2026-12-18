@@ -1,6 +1,6 @@
 ---
 name: brand-identity
-description: "Enforces end-to-end brand identification, design tokens, and UI/UX consistency across websites, web apps, HTML emails, logos/SVGs, social assets, and microcopy. Load whenever creating or modifying UI components, stylesheets, landing pages, email templates, brand assets, design systems, or user-facing copy."
+description: "Enforces end-to-end brand identification, design tokens, and UI/UX consistency across websites, web apps, HTML emails, logos/SVGs, social assets, and microcopy. Provides a scaffoldable brand/ specification package for human and AI design work. Load whenever creating or modifying UI components, stylesheets, landing pages, email templates, brand assets, design systems, or user-facing copy."
 ---
 
 # Brand Identity and UI/UX Consistency
@@ -74,6 +74,65 @@ Treat an approved, current source as authoritative for brand intent. Treat
 token/component code as authoritative for implementation behavior. If they
 conflict, report both and ask which one is being changed. Never sample a brand
 color from a compressed screenshot when a source asset or token exists.
+
+## Brand specification directory
+
+The `brand/` directory is a **scaffoldable specification package**, not a new
+independent authority. It packages design rules, identity metadata, tokens,
+semantics, assets, voice, examples, and SEO metadata for both humans and AI
+agents.
+
+- Existing approved brand sources remain authoritative.
+- Create or migrate into `brand/` only when the owner approves the package.
+- The scaffold starts with `status: provisional`; it is not an official source.
+- Machine-readable files use JSON so they can be validated offline.
+- Markdown carries prose rationale, intent, and human review guidance.
+- Generated files are marked in `manifest.json` and are never hand-edited.
+
+```text
+brand/
+├── README.md              # human guide
+├── AGENTS.md              # AI operating contract
+├── manifest.json          # source registry, status, generated outputs
+├── design/                # visual intent, rationale, do's and don'ts
+├── identity/              # brand metadata, canonical organization, Schema.org
+├── tokens/                # raw palette, spacing scale, typography, themes
+├── semantics/             # intent/role aliases, states, component overrides
+├── assets/                # approved assets, provenance, license, checksums
+├── voice-and-tone/        # voice, tone matrix, terminology, microcopy
+├── examples/              # reusable component/page/email/social examples
+├── seo/                   # page metadata, Open Graph, JSON-LD usage
+└── schemas/               # offline validation schemas
+```
+
+## Human and AI usage
+
+- Humans read `README.md` first, then the topic relevant to their change.
+- AI agents read `manifest.json` and `AGENTS.md` before editing any topic.
+- Read order: design -> identity -> tokens -> semantics -> assets -> voice ->
+  examples -> SEO.
+- Reference token IDs, asset IDs, and canonical terms instead of repeating raw
+  values.
+- Do not invent brand values or approval. Missing values remain provisional
+  until the owner supplies them.
+- Do not place secrets, personal data, or unlicensed assets in the package.
+
+## Scaffolding and validation
+
+```sh
+sh scripts/init-brand.sh [--target <dir>] [--force]
+sh scripts/validate-brand.sh <brand-dir> [--require-approved]
+```
+
+`init-brand.sh` copies the template into `<target>/brand/`. It refuses to
+overwrite an existing directory unless `--force` is used; forced runs create a
+timestamped backup first.
+
+`validate-brand.sh` is offline and read-only. It checks required files, JSON
+syntax, token alias resolution, asset paths/checksums, example references,
+generated-file markers, secret patterns, and provisional placeholders.
+`--require-approved` fails on provisional status, unresolved placeholders,
+unapproved assets, or missing review metadata.
 
 ## Design token system
 
@@ -228,11 +287,15 @@ Run the checklist in `references/audit-checklist.md` before handoff. At minimum:
 
 ```sh
 sh scripts/check-brand-identity.sh
+sh scripts/init-brand.sh [--target <dir>] [--force]
+sh scripts/validate-brand.sh <brand-dir> [--require-approved]
 ```
 
 The checker is offline and read-only. It verifies the skill contract, linked
-references, required headings, repository registration, and documentation
-wiring.
+references, required headings, repository registration, documentation wiring,
+and the `brand/` template structure. The init script scaffolds a project
+package without overwriting existing work. The validator checks the package
+offline.
 
 ## References
 
@@ -250,6 +313,8 @@ wiring.
   voice, tone, microcopy, terminology, and inclusive language.
 - `references/audit-checklist.md` - severity model, pre-delivery checks,
   evidence, report format, and release gate.
+- `brand/` - scaffoldable human + AI brand specification package: design,
+  identity, tokens, semantics, assets, voice, examples, SEO, and schemas.
 
 ## Related skills
 

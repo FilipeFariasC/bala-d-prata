@@ -1,0 +1,61 @@
+{
+  "$schema": "../schemas/assets.schema.json",
+  "schemaVersion": "1.0.0",
+  "status": "provisional",
+  "assets": [
+    {
+      "id": "logo-primary",
+      "path": "assets/logos/primary.svg",
+      "role": "logo",
+      "variant": "primary",
+      "format": "svg",
+      "width": 120,
+      "height": 32,
+      "accessibleName": "<brand name>",
+      "clearSpace": "<defined by approved guide>",
+      "minimumSize": "<defined by approved guide>",
+      "darkVariant": "assets/logos/reversed.svg",
+      "license": "<license or ownership>",
+      "provenance": "<approved source>",
+      "approval": "<approving owner>",
+      "checksum": "<sha256>",
+      "status": "provisional"
+    },
+    {
+      "id": "social-open-graph",
+      "path": "assets/social/open-graph.svg",
+      "role": "social-card",
+      "variant": "primary",
+      "format": "svg",
+      "width": 1200,
+      "height": 630,
+      "accessibleName": "<social card description>",
+      "clearSpace": "keep text inside platform safe zone",
+      "minimumSize": "<defined by platform preview>",
+      "darkVariant": "",
+      "license": "<license or ownership>",
+      "provenance": "<approved source>",
+      "approval": "<approving owner>",
+      "checksum": "<sha256>",
+      "status": "provisional"
+    },
+    {
+      "id": "favicon-svg",
+      "path": "assets/favicons/favicon.svg",
+      "role": "favicon",
+      "variant": "primary",
+      "format": "svg",
+      "width": 64,
+      "height": 64,
+      "accessibleName": "",
+      "clearSpace": "platform safe zone",
+      "minimumSize": "16x16",
+      "darkVariant": "",
+      "license": "<license or ownership>",
+      "provenance": "<approved source>",
+      "approval": "<approving owner>",
+      "checksum": "<sha256>",
+      "status": "provisional"
+    }
+  ]
+}

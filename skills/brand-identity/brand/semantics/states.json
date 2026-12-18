@@ -1,0 +1,42 @@
+{
+  "$schema": "../schemas/semantics.schema.json",
+  "schemaVersion": "1.0.0",
+  "status": "provisional",
+  "contract": {
+    "focusVisible": {
+      "role": "color.focus.ring",
+      "requires": "visible focus indicator; never remove outline without a replacement"
+    },
+    "hover": {
+      "role": "color.action.hover",
+      "requires": "must also work for keyboard and touch equivalents"
+    },
+    "active": {
+      "role": "color.action.primary",
+      "requires": "short feedback; no color-only meaning"
+    },
+    "disabled": {
+      "role": "color.text.muted",
+      "requires": "perceivable and explained; do not hide critical information"
+    },
+    "error": {
+      "role": "color.status.danger",
+      "requires": "paired with text/icon and programmatic association"
+    },
+    "success": {
+      "role": "color.status.success",
+      "requires": "paired with text/icon"
+    },
+    "loading": {
+      "role": "motion.feedback.short",
+      "requires": "progress must be announced and cancellable where practical"
+    }
+  },
+  "a11y": {
+    "minTextContrast": "4.5:1",
+    "minLargeTextContrast": "3:1",
+    "minNonTextContrast": "3:1",
+    "targetSize": "24x24 CSS px minimum",
+    "reducedMotion": "respect prefers-reduced-motion"
+  }
+}

@@ -19,7 +19,7 @@ assert_heading() {
 
 [ -f "$SKILL_DIR/SKILL.md" ] || fail "SKILL.md is missing"
 
-expected_description='description: "Enforces end-to-end brand identification, design tokens, and UI/UX consistency across websites, web apps, HTML emails, logos/SVGs, social assets, and microcopy. Load whenever creating or modifying UI components, stylesheets, landing pages, email templates, brand assets, design systems, or user-facing copy."'
+expected_description='description: "Enforces end-to-end brand identification, design tokens, and UI/UX consistency across websites, web apps, HTML emails, logos/SVGs, social assets, and microcopy. Provides a scaffoldable brand/ specification package for human and AI design work. Load whenever creating or modifying UI components, stylesheets, landing pages, email templates, brand assets, design systems, or user-facing copy."'
 grep -Fqx "$expected_description" "$SKILL_DIR/SKILL.md" || fail "description does not match the required text"
 grep -Fqx 'name: brand-identity' "$SKILL_DIR/SKILL.md" || fail "frontmatter name is wrong"
 
@@ -27,10 +27,50 @@ for reference in $(grep -o 'references/[A-Za-z0-9._-]*\.md' "$SKILL_DIR/SKILL.md
   [ -f "$SKILL_DIR/$reference" ] || fail "missing linked reference: $reference"
 done
 
+for brand_file in \
+  README.md \
+  AGENTS.md \
+  manifest.json \
+  design/visual-intent.md \
+  design/dos-and-donts.md \
+  identity/brand.json \
+  identity/organization.json \
+  identity/schema-org.jsonld \
+  tokens/primitives.json \
+  tokens/typography.json \
+  tokens/themes.json \
+  semantics/roles.json \
+  semantics/states.json \
+  semantics/components.json \
+  assets/manifest.json \
+  voice-and-tone/voice.md \
+  voice-and-tone/tone-matrix.md \
+  voice-and-tone/terminology.md \
+  voice-and-tone/microcopy.md \
+  examples/index.json \
+  seo/metadata-template.json \
+  seo/examples.json \
+  schemas/manifest.schema.json \
+  schemas/identity.schema.json \
+  schemas/tokens.schema.json \
+  schemas/semantics.schema.json \
+  schemas/assets.schema.json \
+  schemas/seo.schema.json \
+  schemas/examples.schema.json
+do
+  [ -f "$SKILL_DIR/brand/$brand_file" ] || fail "missing brand specification file: brand/$brand_file"
+done
+
+sh "$SKILL_DIR/scripts/validate-brand.sh" "$SKILL_DIR/brand" >/dev/null ||
+  fail "brand specification template failed validation"
+
 for section in \
   'Scope and boundaries' \
   'Operating contract' \
   'Discovery protocol' \
+  'Brand specification directory' \
+  'Human and AI usage' \
+  'Scaffolding and validation' \
   'Design token system' \
   'UI and UX governance' \
   'Logos and vector assets' \

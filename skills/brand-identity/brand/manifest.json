@@ -1,0 +1,55 @@
+{
+  "$schema": "./schemas/manifest.schema.json",
+  "schemaVersion": "1.0.0",
+  "specVersion": "0.1.0",
+  "status": "provisional",
+  "owner": "Unassigned brand owner",
+  "lastReviewed": "YYYY-MM-DD",
+  "canonical": false,
+  "sourceOfTruth": [
+    {
+      "id": "source-001",
+      "path": "design/visual-intent.md",
+      "role": "brand-intent",
+      "status": "provisional"
+    },
+    {
+      "id": "source-002",
+      "path": "identity/brand.json",
+      "role": "brand-metadata",
+      "status": "provisional"
+    },
+    {
+      "id": "source-003",
+      "path": "identity/organization.json",
+      "role": "canonical-organization",
+      "status": "provisional"
+    }
+  ],
+  "topics": {
+    "design": ["design/visual-intent.md", "design/dos-and-donts.md"],
+    "identity": ["identity/brand.json", "identity/organization.json"],
+    "tokens": ["tokens/primitives.json", "tokens/typography.json", "tokens/themes.json"],
+    "semantics": ["semantics/roles.json", "semantics/states.json", "semantics/components.json"],
+    "assets": ["assets/manifest.json"],
+    "voiceAndTone": [
+      "voice-and-tone/voice.md",
+      "voice-and-tone/tone-matrix.md",
+      "voice-and-tone/terminology.md",
+      "voice-and-tone/microcopy.md"
+    ],
+    "examples": ["examples/index.json"],
+    "seo": ["seo/metadata-template.json", "seo/examples.json"]
+  },
+  "generated": [
+    {
+      "path": "identity/schema-org.jsonld",
+      "source": ["identity/organization.json", "identity/brand.json"],
+      "status": "generated"
+    }
+  ],
+  "validation": {
+    "command": "sh skills/brand-identity/scripts/validate-brand.sh brand",
+    "requireApprovedCommand": "sh skills/brand-identity/scripts/validate-brand.sh brand --require-approved"
+  }
+}

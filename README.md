@@ -124,7 +124,7 @@ posteriores.
 | `tailwind` | Config Tailwind v3/v4, tokens, variantes, purge, migração. |
 | `i18n` | Mensagens ICU, plurais, formatação CLDR, RTL/bidi, rotas, fluxo. |
 | `web-components` | Shadow DOM, slots, CSS parts, ARIA, custom elements, design systems. |
-| `brand-identity` | Fonte de verdade da marca, design tokens, UI/UX, logos/SVGs, e-mail, microcopy. |
+| `brand-identity` | Fonte de verdade da marca, pacote de spec `brand/`, tokens, UI/UX, logos/SVGs, e-mail, microcopy. |
 | `pwa` | Manifest, installability, service workers, offline, push, restrições de iOS. |
 | `bimi` | Logos em e-mail com DMARC, SVG Tiny PS, registros DNS, VMC/CMC. |
 

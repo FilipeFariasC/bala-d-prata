@@ -1,0 +1,23 @@
+{
+  "$schema": "../schemas/identity.schema.json",
+  "schemaVersion": "1.0.0",
+  "status": "provisional",
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "<legal or public organization name>",
+  "legalName": "<legal organization name>",
+  "alternateName": ["<alternate name>"],
+  "url": "<https://example.com>",
+  "logo": "<https://example.com/assets/logos/primary.png>",
+  "description": "<public organization description>",
+  "identifier": "<public registry identifier>",
+  "sameAs": ["<official social or registry URL>"],
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "url": "<https://example.com/support>",
+      "availableLanguage": ["en"]
+    }
+  ]
+}

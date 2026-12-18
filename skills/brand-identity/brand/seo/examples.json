@@ -1,0 +1,25 @@
+{
+  "$schema": "../schemas/seo.schema.json",
+  "schemaVersion": "1.0.0",
+  "status": "provisional",
+  "examples": [
+    {
+      "id": "seo-home",
+      "pageType": "home",
+      "template": "pageTemplates.home",
+      "title": "<brand name> — <value proposition>",
+      "canonical": "<https://example.com/>",
+      "locale": "<BCP 47 tag>",
+      "jsonLd": ["identity/schema-org.jsonld"]
+    },
+    {
+      "id": "seo-docs",
+      "pageType": "documentation",
+      "template": "pageTemplates.documentation",
+      "title": "<doc title> | <brand name>",
+      "canonical": "<https://example.com/docs/page>",
+      "locale": "<BCP 47 tag>",
+      "jsonLd": ["identity/schema-org.jsonld"]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "../schemas/examples.schema.json",
+  "schemaVersion": "1.0.0",
+  "status": "provisional",
+  "examples": [
+    {
+      "id": "button-primary",
+      "path": "examples/components/button.md",
+      "type": "component",
+      "purpose": "Primary action with all interaction states",
+      "tokens": ["color.action.primary", "color.focus.ring", "radius.control.md"],
+      "assets": [],
+      "voice": ["tone-matrix.md", "microcopy.md"]
+    },
+    {
+      "id": "landing-page",
+      "path": "examples/pages/landing-page.md",
+      "type": "page",
+      "purpose": "Marketing landing page composition and metadata",
+      "tokens": ["color.text.primary", "space.inline.md", "font.size.body"],
+      "assets": ["assets/logos/primary.svg"],
+      "voice": ["voice.md", "terminology.md"]
+    },
+    {
+      "id": "email-welcome",
+      "path": "examples/emails/welcome.md",
+      "type": "email",
+      "purpose": "Transactional welcome email structure",
+      "tokens": ["color.text.primary", "color.surface.canvas"],
+      "assets": ["assets/logos/primary.svg"],
+      "voice": ["tone-matrix.md", "microcopy.md"]
+    },
+    {
+      "id": "social-open-graph",
+      "path": "examples/social/open-graph.md",
+      "type": "social",
+      "purpose": "Open Graph image and metadata",
+      "tokens": ["font.family.sans", "color.action.primary"],
+      "assets": ["assets/social/open-graph.svg"],
+      "voice": ["terminology.md"]
+    }
+  ]
+}

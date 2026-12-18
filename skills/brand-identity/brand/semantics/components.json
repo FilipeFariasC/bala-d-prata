@@ -1,0 +1,27 @@
+{
+  "$schema": "../schemas/semantics.schema.json",
+  "schemaVersion": "1.0.0",
+  "status": "provisional",
+  "note": "Component tokens are exceptions. Prefer semantic roles directly.",
+  "button": {
+    "primary": {
+      "background": { "$type": "color", "$value": "{color.action.primary}" },
+      "foreground": { "$type": "color", "$value": "{color.surface.canvas}" },
+      "border": { "$type": "color", "$value": "{color.action.primary}" },
+      "radius": { "$type": "dimension", "$value": "{radius.control.md}" }
+    }
+  },
+  "input": {
+    "default": {
+      "border": { "$type": "color", "$value": "{color.text.muted}" }
+    },
+    "focus": {
+      "border": { "$type": "color", "$value": "{color.focus.ring}" }
+    }
+  },
+  "alert": {
+    "error": {
+      "foreground": { "$type": "color", "$value": "{color.status.danger}" }
+    }
+  }
+}

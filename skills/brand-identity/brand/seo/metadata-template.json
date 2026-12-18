@@ -1,0 +1,53 @@
+{
+  "$schema": "../schemas/seo.schema.json",
+  "schemaVersion": "1.0.0",
+  "status": "provisional",
+  "pageTemplates": {
+    "home": {
+      "title": "<short brand and value proposition>",
+      "description": "<accurate page description>",
+      "canonical": "<https://example.com/>",
+      "robots": "index,follow",
+      "locale": "<BCP 47 tag>",
+      "alternates": ["<locale BCP 47 tag + URL>"],
+      "openGraph": {
+        "type": "website",
+        "title": "<matching page title>",
+        "description": "<matching page description>",
+        "url": "<https://example.com/>",
+        "image": "<absolute HTTPS image URL from assets>",
+        "imageAlt": "<alt text from asset manifest>"
+      },
+      "twitter": {
+        "card": "summary_large_image",
+        "site": "<official account>",
+        "creator": "<official account>"
+      },
+      "includeOrganizationJsonLd": true,
+      "includeBrandJsonLd": true
+    },
+    "documentation": {
+      "title": "<doc title> | <brand name>",
+      "description": "<accurate doc description>",
+      "canonical": "<https://example.com/docs/page>",
+      "robots": "index,follow",
+      "locale": "<BCP 47 tag>",
+      "alternates": [],
+      "openGraph": {
+        "type": "article",
+        "title": "<matching doc title>",
+        "description": "<matching doc description>",
+        "url": "<https://example.com/docs/page>",
+        "image": "<absolute HTTPS image URL>",
+        "imageAlt": "<alt text>"
+      },
+      "twitter": {
+        "card": "summary",
+        "site": "<official account>",
+        "creator": ""
+      },
+      "includeOrganizationJsonLd": true,
+      "includeBrandJsonLd": false
+    }
+  }
+}

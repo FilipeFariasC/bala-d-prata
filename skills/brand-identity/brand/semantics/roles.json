@@ -1,0 +1,58 @@
+{
+  "$schema": "../schemas/semantics.schema.json",
+  "schemaVersion": "1.0.0",
+  "status": "provisional",
+  "color": {
+    "text": {
+      "primary": { "$type": "color", "$value": "{color.neutral.900}", "$description": "Default body text" },
+      "muted": { "$type": "color", "$value": "{color.neutral.600}", "$description": "Secondary text" }
+    },
+    "surface": {
+      "canvas": { "$type": "color", "$value": "{color.neutral.0}", "$description": "Page background" },
+      "raised": { "$type": "color", "$value": "{color.neutral.0}", "$description": "Cards and panels" }
+    },
+    "action": {
+      "primary": { "$type": "color", "$value": "{color.brand.500}", "$description": "Primary action" },
+      "hover": { "$type": "color", "$value": "{color.brand.600}", "$description": "Primary action hover" }
+    },
+    "status": {
+      "success": { "$type": "color", "$value": "{color.success.500}", "$description": "Success feedback" },
+      "danger": { "$type": "color", "$value": "{color.danger.500}", "$description": "Error and destructive feedback" }
+    },
+    "focus": {
+      "ring": { "$type": "color", "$value": "{color.brand.600}", "$description": "Keyboard focus indicator" }
+    }
+  },
+  "space": {
+    "inline": {
+      "sm": { "$type": "dimension", "$value": "{space.2}" },
+      "md": { "$type": "dimension", "$value": "{space.4}" },
+      "lg": { "$type": "dimension", "$value": "{space.6}" }
+    },
+    "stack": {
+      "md": { "$type": "dimension", "$value": "{space.4}" }
+    }
+  },
+  "radius": {
+    "control": {
+      "md": { "$type": "dimension", "$value": "{radius.md}" }
+    }
+  },
+  "font": {
+    "family": {
+      "sans": { "$type": "fontFamily", "$value": "{font.family.sans}" },
+      "mono": { "$type": "fontFamily", "$value": "{font.family.mono}" }
+    },
+    "size": {
+      "body": { "$type": "dimension", "$value": "{font.size.base}" }
+    },
+    "lineHeight": {
+      "body": { "$type": "number", "$value": "{font.lineHeight.normal}" }
+    }
+  },
+  "motion": {
+    "feedback": {
+      "short": { "$type": "duration", "$value": "{motion.fast}" }
+    }
+  }
+}

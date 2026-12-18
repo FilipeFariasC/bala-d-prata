@@ -1,0 +1,16 @@
+{
+  "$schema": "../schemas/identity.schema.json",
+  "schemaVersion": "1.0.0",
+  "status": "provisional",
+  "brandName": "<brand name>",
+  "slug": "<brand-slug>",
+  "tagline": "<approved tagline>",
+  "description": "<short approved description>",
+  "owner": "<approving team or person>",
+  "version": "0.1.0",
+  "lastReviewed": "YYYY-MM-DD",
+  "domains": ["<https://example.com>"],
+  "canonicalOrganization": "identity/organization.json",
+  "logoAsset": "<assets/logos/primary.svg>",
+  "approvedSources": ["<path or URL to approved brand guide>"]
+}

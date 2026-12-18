@@ -1,0 +1,34 @@
+{
+  "$schema": "../schemas/tokens.schema.json",
+  "schemaVersion": "1.0.0",
+  "status": "provisional",
+  "themes": {
+    "light": {
+      "color.text.primary": "{color.neutral.900}",
+      "color.text.muted": "{color.neutral.600}",
+      "color.surface.canvas": "{color.neutral.0}",
+      "color.action.primary": "{color.brand.500}",
+      "color.status.success": "{color.success.500}",
+      "color.status.danger": "{color.danger.500}"
+    },
+    "dark": {
+      "color.text.primary": "{color.neutral.0}",
+      "color.text.muted": "{color.neutral.400}",
+      "color.surface.canvas": "{color.neutral.900}",
+      "color.action.primary": "{color.brand.400}",
+      "color.status.success": "{color.success.400}",
+      "color.status.danger": "{color.danger.400}"
+    },
+    "high-contrast": {
+      "color.text.primary": "{color.neutral.0}",
+      "color.surface.canvas": "{color.neutral.900}",
+      "color.action.primary": "{color.neutral.0}",
+      "color.focus.ring": "{color.neutral.0}"
+    }
+  },
+  "notes": [
+    "Dark and high-contrast references must resolve to primitives or semantic aliases.",
+    "Test contrast for every state, not only the default.",
+    "Forced-colors behavior belongs in the design system implementation."
+  ]
+}

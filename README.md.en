@@ -121,7 +121,7 @@ writing agents; `dev`, `sysadmin`, and `dba` are separate, later handoffs.
 | `tailwind` | Tailwind v3/v4 config, tokens, variants, purge safety, migration. |
 | `i18n` | ICU messages, plurals, CLDR formatting, RTL/bidi, routing, workflows. |
 | `web-components` | Shadow DOM, slots, CSS parts, ARIA, custom elements, design systems. |
-| `brand-identity` | Brand source of truth, design tokens, UI/UX, logos/SVGs, email, microcopy. |
+| `brand-identity` | Brand source of truth, `brand/` spec package, tokens, UI/UX, logos/SVGs, email, microcopy. |
 | `pwa` | Manifest, installability, service workers, offline, push, iOS constraints. |
 | `bimi` | DMARC-gated email logos, SVG Tiny PS, DNS records, VMC/CMC. |
 
