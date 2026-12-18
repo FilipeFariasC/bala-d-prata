@@ -59,7 +59,7 @@ Load applicable skills when the task matches:
 | Tailwind v3/v4 config, tokens, variants, purge, migration | `tailwind` |
 | Localization, ICU messages, plurals, CLDR formatting, RTL/bidi, translation workflow | `i18n` |
 | Custom elements, Shadow DOM, slots, CSS parts, Web Components, design-system components | `web-components` |
-| Brand identity, `brand/` spec package, design tokens, UI/UX consistency, logos/SVGs, email, microcopy | `brand-identity` |
+| Brand identity, `brand/` spec package, style tiles, design tokens, UI/UX, logos/SVGs, email, microcopy | `brand-identity` |
 | PWA, service worker, manifest, installability, offline, push, background sync | `pwa` |
 | Server application policy, HTTP API behavior, auth/session/CSRF, SSR | `web-backend` |
 | NestJS modules, DI, pipes, guards, interceptors, testing | `nestjs` |

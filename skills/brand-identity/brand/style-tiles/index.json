@@ -1,0 +1,35 @@
+{
+  "$schema": "../schemas/style-tiles.schema.json",
+  "schemaVersion": "1.0.0",
+  "status": "provisional",
+  "stage": "exploration",
+  "tiles": [
+    {
+      "id": "01-clarity-first",
+      "path": "style-tiles/tiles/01-clarity-first.md",
+      "hypothesis": "Readable, restrained UI for task-heavy product work",
+      "reviewOutcome": "pending",
+      "assets": [],
+      "tokens": ["color.text.primary", "color.surface.canvas", "color.focus.ring"],
+      "requiredReviews": ["accessibility", "content", "engineering", "brand-owner"]
+    },
+    {
+      "id": "02-editorial-warmth",
+      "path": "style-tiles/tiles/02-editorial-warmth.md",
+      "hypothesis": "Human, editorial brand presence for story-led marketing and docs",
+      "reviewOutcome": "pending",
+      "assets": [],
+      "tokens": ["font.family.sans", "font.family.serif", "color.action.primary"],
+      "requiredReviews": ["accessibility", "content", "engineering", "brand-owner"]
+    },
+    {
+      "id": "03-technical-precision",
+      "path": "style-tiles/tiles/03-technical-precision.md",
+      "hypothesis": "Compact, systematic presentation for technical and data-dense products",
+      "reviewOutcome": "pending",
+      "assets": [],
+      "tokens": ["font.family.mono", "color.text.primary", "space.inline.sm"],
+      "requiredReviews": ["accessibility", "content", "engineering", "brand-owner"]
+    }
+  ]
+}

@@ -29,14 +29,18 @@ If existing guidance conflicts with this package:
 ## Read order
 
 1. `manifest.json` — status, owner, sources, generated outputs.
-2. `design/` — visual intent and rules.
-3. `identity/` — canonical brand and organization metadata.
-4. `tokens/` — raw palette, spacing scale, typography, themes.
-5. `semantics/` — intent and role aliases.
-6. `assets/` — approved files and provenance.
-7. `voice-and-tone/` — voice, tone, terminology, microcopy.
-8. `examples/` — concrete implementations.
-9. `seo/` — page and structured-data metadata.
+2. `style-tiles/` — provisional visual directions when identity is undecided.
+3. `design/` — visual intent and rules.
+4. `identity/` — canonical brand and organization metadata.
+5. `tokens/` — raw palette, spacing scale, typography, themes.
+6. `semantics/` — intent and role aliases.
+7. `assets/` — approved files and provenance.
+8. `voice-and-tone/` — voice, tone, terminology, microcopy.
+9. `examples/` — concrete implementations.
+10. `seo/` — page and structured-data metadata.
+
+Read `style-tiles/` only when exploring or deciding a new identity. If a brand
+direction is already approved, follow `design/` and the canonical topics.
 
 ## Status model
 
@@ -69,6 +73,7 @@ Do not hand-edit them. Regenerate them when their source changes.
 
 | Topic | Purpose |
 |---|---|
+| `style-tiles/` | Provisional visual directions and decision evidence before brand commitment. |
 | `design/` | Visual intent, prose rationale, and explicit do's and don'ts. |
 | `identity/` | Brand metadata, canonical organization, Schema.org JSON-LD. |
 | `tokens/` | Raw palette, spacing scale, typography, themes. |

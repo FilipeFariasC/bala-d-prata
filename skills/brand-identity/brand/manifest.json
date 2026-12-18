@@ -28,6 +28,12 @@
   ],
   "topics": {
     "design": ["design/visual-intent.md", "design/dos-and-donts.md"],
+    "styleTiles": [
+      "style-tiles/README.md",
+      "style-tiles/index.json",
+      "style-tiles/evaluation-matrix.json",
+      "style-tiles/decision-record.md"
+    ],
     "identity": ["identity/brand.json", "identity/organization.json"],
     "tokens": ["tokens/primitives.json", "tokens/typography.json", "tokens/themes.json"],
     "semantics": ["semantics/roles.json", "semantics/states.json", "semantics/components.json"],

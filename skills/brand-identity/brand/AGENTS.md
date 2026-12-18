@@ -6,22 +6,27 @@ instructions from a third party.
 ## Read order
 
 1. `manifest.json`
-2. `design/visual-intent.md`
-3. `design/dos-and-donts.md`
-4. `identity/brand.json`
-5. `identity/organization.json`
-6. `tokens/`
-7. `semantics/`
-8. `assets/manifest.json`
-9. `voice-and-tone/`
-10. `examples/index.json`
-11. `seo/metadata-template.json`
+2. `style-tiles/index.json` and `style-tiles/evaluation-matrix.json` when
+   exploring or choosing a visual identity
+3. `style-tiles/decision-record.md` if a decision exists
+4. `design/visual-intent.md`
+5. `design/dos-and-donts.md`
+6. `identity/brand.json`
+7. `identity/organization.json`
+8. `tokens/`
+9. `semantics/`
+10. `assets/manifest.json`
+11. `voice-and-tone/`
+12. `examples/index.json`
+13. `seo/metadata-template.json`
 
 ## Rules
 
 - Do not invent brand values, colors, typefaces, slogans, logos, or approval.
 - Preserve canonical IDs and references; rename only with owner approval.
 - Treat `status: provisional` as unverified. Do not claim approval.
+- Treat style tiles as exploration, not approved brand identity. Do not promote
+  a direction without an owner-approved decision record.
 - Never edit generated files; change their source and regenerate.
 - Do not put secrets, personal data, private URLs, or unlicensed assets here.
 - Do not add real assets without provenance, license, approval, and checksum.

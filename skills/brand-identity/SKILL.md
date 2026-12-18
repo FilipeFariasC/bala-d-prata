@@ -1,6 +1,6 @@
 ---
 name: brand-identity
-description: "Enforces end-to-end brand identification, design tokens, and UI/UX consistency across websites, web apps, HTML emails, logos/SVGs, social assets, and microcopy. Provides a scaffoldable brand/ specification package for human and AI design work. Load whenever creating or modifying UI components, stylesheets, landing pages, email templates, brand assets, design systems, or user-facing copy."
+description: "Enforces end-to-end brand identification, design tokens, and UI/UX consistency across websites, web apps, HTML emails, logos/SVGs, social assets, and microcopy. Provides a scaffoldable brand/ specification package with provisional style tiles for exploring visual directions before brand commitment. Load whenever creating or modifying UI components, stylesheets, landing pages, email templates, brand assets, design systems, or user-facing copy."
 ---
 
 # Brand Identity and UI/UX Consistency
@@ -94,6 +94,7 @@ brand/
 ├── README.md              # human guide
 ├── AGENTS.md              # AI operating contract
 ├── manifest.json          # source registry, status, generated outputs
+├── style-tiles/           # provisional visual directions before commitment
 ├── design/                # visual intent, rationale, do's and don'ts
 ├── identity/              # brand metadata, canonical organization, Schema.org
 ├── tokens/                # raw palette, spacing scale, typography, themes
@@ -109,13 +110,49 @@ brand/
 
 - Humans read `README.md` first, then the topic relevant to their change.
 - AI agents read `manifest.json` and `AGENTS.md` before editing any topic.
-- Read order: design -> identity -> tokens -> semantics -> assets -> voice ->
-  examples -> SEO.
+- Read order: style tiles (only for exploration) -> design -> identity ->
+  tokens -> semantics -> assets -> voice -> examples -> SEO.
 - Reference token IDs, asset IDs, and canonical terms instead of repeating raw
   values.
 - Do not invent brand values or approval. Missing values remain provisional
   until the owner supplies them.
 - Do not place secrets, personal data, or unlicensed assets in the package.
+
+## Brand style tiles
+
+Style tiles are provisional visual directions used **before** committing to a
+specific brand identity. They sit between a mood board and the approved design
+system: a mood board collects inspiration, a style tile tests a concrete
+direction with rationale and specimens, and the approved `brand/` package is
+the delivery contract.
+
+Use style tiles only when a new visual identity is explicitly being explored:
+
+- the brand direction is genuinely undecided;
+- a rebrand is authorized; or
+- stakeholders need to compare distinct alternatives before implementation.
+
+Do not create competing tiles when an approved brand already exists and the task
+is implementation.
+
+A senior-style tile set follows these rules:
+
+1. Write a distinct hypothesis per tile; avoid color-only variants.
+2. Use 2–4 directions, each with a named audience and problem.
+3. Include real UI specimens: button, link, form error, alert/empty state, card.
+4. Include voice samples: hero, CTA, empty, error, and success copy.
+5. Verify WCAG 2.2 AA contrast, focus, keyboard, target size, reduced motion,
+   zoom/reflow, forced colors, and color-independent meaning.
+6. Test long translations, RTL, CJK, enlarged text, and font coverage.
+7. Consider performance, email resilience, and offline/local-first constraints.
+8. Record provenance and license for every reference asset.
+9. Evaluate with evidence, not aesthetic preference alone.
+10. Promote only the owner-approved direction into `design/`, `tokens/`,
+    `semantics/`, `assets/`, `voice-and-tone/`, and `seo/`.
+
+The template provides `style-tiles/index.json`, `evaluation-matrix.json`,
+`decision-record.md`, and three illustrative directions. They are examples of
+the format, not recommendations. Rejected tiles remain as history.
 
 ## Scaffolding and validation
 

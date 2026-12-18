@@ -1,0 +1,72 @@
+{
+  "$schema": "../schemas/style-tiles.schema.json",
+  "schemaVersion": "1.0.0",
+  "status": "provisional",
+  "decision": "pending",
+  "ratings": ["unverified", "fail", "pass", "strong"],
+  "criteria": [
+    "audience-task-fit",
+    "visual-rationale",
+    "accessibility",
+    "content-and-voice",
+    "localization-and-rtl",
+    "performance-and-resilience",
+    "token-feasibility",
+    "channel-adaptability",
+    "asset-feasibility",
+    "evidence-and-review"
+  ],
+  "evaluations": [
+    {
+      "tileId": "01-clarity-first",
+      "ratings": {
+        "audience-task-fit": "unverified",
+        "visual-rationale": "unverified",
+        "accessibility": "unverified",
+        "content-and-voice": "unverified",
+        "localization-and-rtl": "unverified",
+        "performance-and-resilience": "unverified",
+        "token-feasibility": "unverified",
+        "channel-adaptability": "unverified",
+        "asset-feasibility": "unverified",
+        "evidence-and-review": "unverified"
+      },
+      "evidence": [],
+      "openQuestions": ["Confirm audience fit with research", "Run contrast and keyboard checks"]
+    },
+    {
+      "tileId": "02-editorial-warmth",
+      "ratings": {
+        "audience-task-fit": "unverified",
+        "visual-rationale": "unverified",
+        "accessibility": "unverified",
+        "content-and-voice": "unverified",
+        "localization-and-rtl": "unverified",
+        "performance-and-resilience": "unverified",
+        "token-feasibility": "unverified",
+        "channel-adaptability": "unverified",
+        "asset-feasibility": "unverified",
+        "evidence-and-review": "unverified"
+      },
+      "evidence": [],
+      "openQuestions": ["Verify font license", "Test serif readability at small sizes"]
+    },
+    {
+      "tileId": "03-technical-precision",
+      "ratings": {
+        "audience-task-fit": "unverified",
+        "visual-rationale": "unverified",
+        "accessibility": "unverified",
+        "content-and-voice": "unverified",
+        "localization-and-rtl": "unverified",
+        "performance-and-resilience": "unverified",
+        "token-feasibility": "unverified",
+        "channel-adaptability": "unverified",
+        "asset-feasibility": "unverified",
+        "evidence-and-review": "unverified"
+      },
+      "evidence": [],
+      "openQuestions": ["Check mono readability for non-technical users", "Test dense layout at 200% zoom"]
+    }
+  ]
+}

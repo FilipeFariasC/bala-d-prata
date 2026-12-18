@@ -37,6 +37,14 @@ if sh "$VALIDATE" "$tmp/brand" >/dev/null 2>&1; then
 fi
 
 sh "$INIT" --target "$tmp" --force >/dev/null || fail "reset init failed"
+sed 's/"id": "02-editorial-warmth"/"id": "01-clarity-first"/' \
+  "$tmp/brand/style-tiles/index.json" > "$tmp/brand/style-tiles/index.dup.json"
+mv "$tmp/brand/style-tiles/index.dup.json" "$tmp/brand/style-tiles/index.json"
+if sh "$VALIDATE" "$tmp/brand" >/dev/null 2>&1; then
+  fail "validator accepted duplicate style tile ids"
+fi
+
+sh "$INIT" --target "$tmp" --force >/dev/null || fail "second reset init failed"
 rm -f "$tmp/brand/assets/logos/primary.svg"
 if sh "$VALIDATE" "$tmp/brand" >/dev/null 2>&1; then
   fail "validator accepted a missing asset"

@@ -50,6 +50,12 @@ notes = []
 
 required_files = [
     "README.md", "AGENTS.md", "manifest.json",
+    "style-tiles/README.md", "style-tiles/index.json",
+    "style-tiles/evaluation-matrix.json", "style-tiles/decision-record.md",
+    "style-tiles/assets/README.md",
+    "style-tiles/tiles/01-clarity-first.md",
+    "style-tiles/tiles/02-editorial-warmth.md",
+    "style-tiles/tiles/03-technical-precision.md",
     "design/visual-intent.md", "design/dos-and-donts.md",
     "identity/brand.json", "identity/organization.json", "identity/schema-org.jsonld",
     "tokens/primitives.json", "tokens/typography.json", "tokens/themes.json",
@@ -65,7 +71,7 @@ required_files = [
     "schemas/manifest.schema.json", "schemas/identity.schema.json",
     "schemas/tokens.schema.json", "schemas/semantics.schema.json",
     "schemas/assets.schema.json", "schemas/seo.schema.json",
-    "schemas/examples.schema.json",
+    "schemas/examples.schema.json", "schemas/style-tiles.schema.json",
 ]
 
 for rel in required_files:
@@ -204,6 +210,52 @@ for example in index.get("examples", []):
         if not os.path.isfile(voice_path):
             errors.append(f"example voice reference is missing: {voice_ref}")
 
+style_index = json_data.get("style-tiles/index.json", {})
+if style_index.get("stage") not in {"exploration", "decided"}:
+    errors.append("style-tiles/index.json has invalid stage")
+
+tile_ids = set()
+for tile in style_index.get("tiles", []):
+    tile_id = tile.get("id", "")
+    if not tile_id:
+        errors.append("style tile has no id")
+        continue
+    if tile_id in tile_ids:
+        errors.append(f"duplicate style tile id: {tile_id}")
+    tile_ids.add(tile_id)
+
+    rel = tile.get("path", "")
+    if not rel or not os.path.isfile(os.path.join(root, rel)):
+        errors.append(f"style tile file is missing: {rel or tile_id}")
+    hypothesis = str(tile.get("hypothesis", "")).strip()
+    if len(hypothesis) < 10:
+        errors.append(f"style tile hypothesis is too short: {tile_id}")
+    if tile.get("reviewOutcome") not in {"pending", "selected", "rejected", "needs-iteration"}:
+        errors.append(f"style tile has invalid reviewOutcome: {tile_id}")
+    if not tile.get("requiredReviews"):
+        errors.append(f"style tile has no required reviews: {tile_id}")
+    for asset in tile.get("assets", []):
+        if asset not in asset_paths:
+            errors.append(f"style tile references unknown asset: {tile_id}: {asset}")
+        elif not os.path.isfile(os.path.join(root, asset)):
+            errors.append(f"style tile asset file is missing: {asset}")
+    for token in tile.get("tokens", []):
+        if token not in allowed_tokens:
+            errors.append(f"style tile references unknown token: {tile_id}: {token}")
+
+evaluation_matrix = json_data.get("style-tiles/evaluation-matrix.json", {})
+criteria = set(evaluation_matrix.get("criteria", []))
+rating_values = set(evaluation_matrix.get("ratings", []))
+for evaluation in evaluation_matrix.get("evaluations", []):
+    tile_id = evaluation.get("tileId", "")
+    if tile_id not in tile_ids:
+        errors.append(f"evaluation references unknown tile: {tile_id}")
+    for criterion, rating in evaluation.get("ratings", {}).items():
+        if criterion not in criteria:
+            errors.append(f"evaluation uses unknown criterion: {criterion}")
+        if rating not in rating_values:
+            errors.append(f"evaluation uses invalid rating: {rating}")
+
 seo_examples = json_data.get("seo/examples.json", {})
 for example in seo_examples.get("examples", []):
     for rel in example.get("jsonLd", []):
@@ -252,6 +304,20 @@ if require_approved:
     for asset in asset_manifest.get("assets", []):
         if asset.get("status") != "approved":
             errors.append(f"asset is not approved: {asset.get('id', asset.get('path', 'unknown'))}")
+    if style_index.get("stage") != "decided":
+        errors.append("approved package requires a decided style-tile stage")
+    if evaluation_matrix.get("decision") == "pending":
+        errors.append("approved package requires a completed style-tile decision")
+    for tile in style_index.get("tiles", []):
+        if tile.get("reviewOutcome") == "pending":
+            errors.append(f"style tile review is pending: {tile.get('id', 'unknown')}")
+    decision_path = os.path.join(root, "style-tiles/decision-record.md")
+    if os.path.isfile(decision_path):
+        with open(decision_path, "r", encoding="utf-8", errors="replace") as handle:
+            decision_text = handle.read()
+        for heading in ("## Context", "## Evidence", "## Decision", "## Risks and follow-up"):
+            if heading not in decision_text:
+                errors.append(f"decision record missing heading: {heading}")
     if placeholder_files:
         errors.append("unresolved placeholders in approved package: " + ", ".join(sorted(placeholder_files)[:5]))
 else:

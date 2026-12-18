@@ -19,7 +19,7 @@ assert_heading() {
 
 [ -f "$SKILL_DIR/SKILL.md" ] || fail "SKILL.md is missing"
 
-expected_description='description: "Enforces end-to-end brand identification, design tokens, and UI/UX consistency across websites, web apps, HTML emails, logos/SVGs, social assets, and microcopy. Provides a scaffoldable brand/ specification package for human and AI design work. Load whenever creating or modifying UI components, stylesheets, landing pages, email templates, brand assets, design systems, or user-facing copy."'
+expected_description='description: "Enforces end-to-end brand identification, design tokens, and UI/UX consistency across websites, web apps, HTML emails, logos/SVGs, social assets, and microcopy. Provides a scaffoldable brand/ specification package with provisional style tiles for exploring visual directions before brand commitment. Load whenever creating or modifying UI components, stylesheets, landing pages, email templates, brand assets, design systems, or user-facing copy."'
 grep -Fqx "$expected_description" "$SKILL_DIR/SKILL.md" || fail "description does not match the required text"
 grep -Fqx 'name: brand-identity' "$SKILL_DIR/SKILL.md" || fail "frontmatter name is wrong"
 
@@ -31,6 +31,14 @@ for brand_file in \
   README.md \
   AGENTS.md \
   manifest.json \
+  style-tiles/README.md \
+  style-tiles/index.json \
+  style-tiles/evaluation-matrix.json \
+  style-tiles/decision-record.md \
+  style-tiles/assets/README.md \
+  style-tiles/tiles/01-clarity-first.md \
+  style-tiles/tiles/02-editorial-warmth.md \
+  style-tiles/tiles/03-technical-precision.md \
   design/visual-intent.md \
   design/dos-and-donts.md \
   identity/brand.json \
@@ -56,7 +64,8 @@ for brand_file in \
   schemas/semantics.schema.json \
   schemas/assets.schema.json \
   schemas/seo.schema.json \
-  schemas/examples.schema.json
+  schemas/examples.schema.json \
+  schemas/style-tiles.schema.json
 do
   [ -f "$SKILL_DIR/brand/$brand_file" ] || fail "missing brand specification file: brand/$brand_file"
 done
@@ -70,6 +79,7 @@ for section in \
   'Discovery protocol' \
   'Brand specification directory' \
   'Human and AI usage' \
+  'Brand style tiles' \
   'Scaffolding and validation' \
   'Design token system' \
   'UI and UX governance' \
