@@ -9,6 +9,8 @@ import { join } from "node:path";
 const ROOT = new URL("../", import.meta.url).pathname;
 const CATALOG = join(ROOT, "config", "diagram-icons.json");
 
+// Topics that must exist with a selected candidate. Includes the user-facing
+// concepts and concrete services that have several icons across tools.
 const REQUIRED_TOPICS = [
   "api-gateway",
   "serverless",
@@ -18,7 +20,16 @@ const REQUIRED_TOPICS = [
   "aws",
   "azure",
   "gcp",
+  "aws-lambda",
+  "aws-api-gateway",
+  "azure-functions",
+  "gcp-cloud-functions",
 ];
+
+// Mermaid codes must be documented: gcp names come from the Iconify gcp
+// collection and fa codes from the Mermaid docs table. aws:/azure: codes can
+// not be verified, so no icon may use them.
+const MERMAID_CODE_PATTERN = /^(gcp|fa):[a-z0-9-]+$/;
 
 const problems = [];
 function fail(message) {
@@ -45,7 +56,7 @@ try {
 
 // --- header and policy ------------------------------------------------------
 
-if (catalog.schemaVersion !== "1.0.0") {
+if (catalog.schemaVersion !== "2.0.0") {
   fail(`unexpected schemaVersion: ${catalog.schemaVersion}`);
 }
 if (!isIsoDate(catalog.generatedAt)) {
@@ -56,6 +67,9 @@ if (catalog.policy?.assets !== "remote-urls-only") {
 }
 if (catalog.policy?.iconFilesBundled !== false) {
   fail("policy.iconFilesBundled must be false");
+}
+if (!catalog.policy?.usableOnly) {
+  fail("policy.usableOnly must document the usable-reference rule");
 }
 
 // --- sources ----------------------------------------------------------------
@@ -80,20 +94,40 @@ for (const set of catalog.iconSets ?? []) {
   }
 }
 
+// --- draw.io libraries ------------------------------------------------------
+
+const drawioIds = new Set();
+for (const library of catalog.drawioLibraries ?? []) {
+  if (!library.id || drawioIds.has(library.id)) fail(`draw.io set id missing or duplicated: ${library.id}`);
+  drawioIds.add(library.id);
+  if (!isHttpsUrl(library.pageUrl)) fail(`draw.io set ${library.id}: pageUrl is not https`);
+  if (library.libraryUrl !== null && !isHttpsUrl(library.libraryUrl)) {
+    fail(`draw.io set ${library.id}: libraryUrl must be an https URL or null`);
+  }
+  if (library.openInDrawio !== null && !isHttpsUrl(library.openInDrawio)) {
+    fail(`draw.io set ${library.id}: openInDrawio must be an https URL or null`);
+  }
+  if (!library.license) fail(`draw.io set ${library.id}: missing license`);
+}
+if ((catalog.drawioLibraries ?? []).length < 1000) {
+  fail(`expected at least 1000 draw.io sets, found ${catalog.drawioLibraries.length}`);
+}
+
 // --- icons ------------------------------------------------------------------
 
-const ids = new Set();
-let cloudCounts = { aws: 0, azure: 0, gcp: 0 };
+const iconsById = new Map();
 let mermaidGcp = 0;
 let mermaidFa = 0;
 let d2Usage = 0;
+let drawioUsage = 0;
+const providerCounts = {};
 
 for (const icon of catalog.icons ?? []) {
-  if (!icon.id || ids.has(icon.id)) fail(`icon id missing or duplicated: ${icon.id ?? "(none)"}`);
-  ids.add(icon.id);
+  if (!icon.id || iconsById.has(icon.id)) fail(`icon id missing or duplicated: ${icon.id ?? "(none)"}`);
+  iconsById.set(icon.id, icon);
   if (!icon.name) fail(`${icon.id}: missing name`);
   if (!icon.provider) fail(`${icon.id}: missing provider`);
-  if (!isHttpsUrl(icon.assetUrl)) fail(`${icon.id}: assetUrl must be an https URL`);
+  providerCounts[icon.provider] = (providerCounts[icon.provider] ?? 0) + 1;
   if (!Array.isArray(icon.topics) || icon.topics.length === 0) fail(`${icon.id}: no topics`);
   if (!Array.isArray(icon.tags) || icon.tags.length === 0) fail(`${icon.id}: no tags`);
   for (const topic of icon.topics ?? []) {
@@ -101,43 +135,99 @@ for (const icon of catalog.icons ?? []) {
       fail(`${icon.id}: topic not lowercase: ${topic}`);
     }
   }
-  for (const topic of icon.topics ?? []) {
-    if (topic in cloudCounts) cloudCounts[topic] += 1;
+
+  if (icon.assetUrl !== undefined && !isHttpsUrl(icon.assetUrl)) {
+    fail(`${icon.id}: assetUrl must be an https URL`);
   }
-  if (icon.tool === "mermaid") {
-    if (!icon.usage?.mermaid) fail(`${icon.id}: mermaid icon without usage.mermaid`);
-    else if (icon.usage.mermaid.startsWith('icon: "gcp:')) mermaidGcp += 1;
-    else if (icon.usage.mermaid.startsWith('icon: "fa:')) mermaidFa += 1;
+  if (icon.accessibility?.usable !== true) {
+    fail(`${icon.id}: accessibility.usable must be true (only usable references ship)`);
   }
-  if (icon.tool === "d2" && icon.usage?.d2) d2Usage += 1;
+  const reference = icon.accessibility?.reference;
+  if (reference !== "url" && reference !== "code") {
+    fail(`${icon.id}: accessibility.reference must be url or code`);
+  }
+
+  if (icon.tool === "d2") {
+    if (!icon.usage?.d2) fail(`${icon.id}: d2 icon without usage.d2`);
+    else d2Usage += 1;
+  } else if (icon.tool === "mermaid") {
+    const code = icon.usage?.mermaid;
+    if (!code) {
+      fail(`${icon.id}: mermaid icon without usage.mermaid`);
+    } else if (!MERMAID_CODE_PATTERN.test(code.replace(/^icon: "/, "").replace(/"$/, ""))) {
+      fail(`${icon.id}: unverifiable mermaid code: ${code}`);
+    } else if (code.includes("gcp:")) {
+      mermaidGcp += 1;
+    } else if (code.includes("fa:")) {
+      mermaidFa += 1;
+    }
+  } else if (icon.tool === "drawio") {
+    if (!icon.usage?.drawioLibrary || !icon.usage?.drawioAsset) {
+      fail(`${icon.id}: drawio icon without usage.drawioLibrary/drawioAsset`);
+    } else {
+      drawioUsage += 1;
+    }
+  } else {
+    fail(`${icon.id}: unknown tool: ${icon.tool}`);
+  }
+
+  // A URL reference must carry an asset URL; a code reference must carry a code.
+  if (reference === "url" && !isHttpsUrl(icon.assetUrl)) {
+    fail(`${icon.id}: url reference without https assetUrl`);
+  }
 }
 
-if ((catalog.icons ?? []).length < 1000) {
-  fail(`catalog has only ${catalog.icons.length} icons`);
+if (iconsById.size < 1000) {
+  fail(`catalog has only ${iconsById.size} icons`);
 }
-
-// The Mermaid docs cross-check: gcp:api is the documented example code and the
-// Font Awesome count is documented as 164 supported icons.
 if (mermaidGcp !== 221) fail(`expected 221 mermaid gcp icons, found ${mermaidGcp}`);
 if (mermaidFa !== 164) fail(`expected 164 mermaid font-awesome icons, found ${mermaidFa}`);
-if (!(catalog.icons ?? []).some((icon) => icon.usage?.iconify === "gcp:api")) {
-  fail("mermaid gcp pack is missing the documented gcp:api icon");
-}
 if (d2Usage !== (catalog.icons ?? []).filter((icon) => icon.tool === "d2").length) {
   fail("some d2 icons are missing usage.d2");
 }
-
+if (drawioUsage === 0) fail("no usable draw.io icons");
+if (!(catalog.icons ?? []).some((icon) => icon.usage?.iconify === "gcp:api")) {
+  fail("mermaid gcp pack is missing the documented gcp:api icon");
+}
 for (const [provider, minimum] of [["aws", 500], ["azure", 200], ["gcp", 300]]) {
-  if (cloudCounts[provider] < minimum) {
-    fail(`provider ${provider}: expected at least ${minimum} icons, found ${cloudCounts[provider]}`);
+  if ((providerCounts[provider] ?? 0) < minimum) {
+    fail(`provider ${provider}: expected at least ${minimum} icons, found ${providerCounts[provider] ?? 0}`);
   }
 }
 
-// --- concepts ----------------------------------------------------------------
+// --- topics -----------------------------------------------------------------
 
-for (const topic of REQUIRED_TOPICS) {
-  const count = catalog.concepts?.[topic]?.length ?? 0;
-  if (count === 0) fail(`required topic has no icons: ${topic}`);
+const topics = catalog.topics ?? {};
+for (const [key, topic] of Object.entries(topics)) {
+  if (topic.strategy !== "first-accessible") fail(`topic ${key}: strategy must be first-accessible`);
+  if (!Array.isArray(topic.candidates) || topic.candidates.length === 0) {
+    fail(`topic ${key}: no candidates`);
+    continue;
+  }
+  const seen = new Set();
+  for (const candidate of topic.candidates) {
+    if (seen.has(candidate.iconId)) fail(`topic ${key}: duplicate candidate ${candidate.iconId}`);
+    seen.add(candidate.iconId);
+    if (!iconsById.has(candidate.iconId)) fail(`topic ${key}: unknown icon ${candidate.iconId}`);
+    if (candidate.via === "url") {
+      if (!isHttpsUrl(candidate.assetUrl)) fail(`topic ${key}: ${candidate.iconId} has no accessible URL`);
+    } else if (candidate.via === "code") {
+      const code = (candidate.code ?? "").replace(/^icon: "/, "").replace(/"$/, "");
+      if (!MERMAID_CODE_PATTERN.test(code)) {
+        fail(`topic ${key}: ${candidate.iconId} has an unverifiable code`);
+      }
+    } else {
+      fail(`topic ${key}: ${candidate.iconId} has no usable reference`);
+    }
+  }
+  if (topic.selected !== topic.candidates[0].iconId) {
+    fail(`topic ${key}: selected must be the first candidate`);
+  }
+}
+
+for (const key of REQUIRED_TOPICS) {
+  if (!topics[key]) fail(`required topic missing: ${key}`);
+  else if (!topics[key].selected) fail(`required topic has no selected icon: ${key}`);
 }
 
 // --- policy: nothing local ---------------------------------------------------
@@ -158,5 +248,6 @@ if (problems.length > 0) {
 
 console.error(
   `OK: icon catalog valid — ${catalog.icons.length} icons, ` +
-    `${Object.keys(catalog.concepts).length} topics, sources: ${catalog.sources.length}`,
+    `${Object.keys(topics).length} topics, ${catalog.drawioLibraries.length} draw.io sets, ` +
+    `${catalog.sources.length} sources`,
 );

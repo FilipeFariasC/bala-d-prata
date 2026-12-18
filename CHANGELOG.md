@@ -4,6 +4,24 @@ All notable changes to `@filipefariasc/silver-bullet` are documented in this
 file. The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Draw.io documentation reference (`skills/documentation/references/drawio.md`)
+  and Draw.io as a documentation diagram tool alongside D2 and Mermaid.
+- Draw.io icon library metadata from <https://icons.diagrams.net/> in
+  `config/diagram-icons.json`: every set indexed with its library URL, plus
+  per-icon remote asset URLs for architecture-relevant sets.
+
+### Changed
+
+- `config/diagram-icons.json` schema 2.0.0: `topics` replaces `concepts` and
+  maps each topic to an ordered candidate list; the first accessible candidate
+  is the one used.
+- Only usable references are kept: every tool reference is an accessible URL
+  (verified at generation time) or a documented code.
+
 ## [0.1.2] - 2026-12-18
 
 ### Added

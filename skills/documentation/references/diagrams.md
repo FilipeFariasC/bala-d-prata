@@ -15,8 +15,9 @@ Diagrams communicate structure, flow, and relationships. They should clarify, no
 |---|---|---|---|
 | D2 | Architecture, system/context, deployment, ER-like views | Layout control, readable source, good for polished diagrams | Less common in Markdown renderers |
 | Mermaid | Flowchart, sequence, state, class, ER, Gantt in Markdown | Native in many Markdown platforms | Layout/control can be limited for complex diagrams |
+| Draw.io | Polished architecture/network diagrams, vendor shape libraries, collaborative editing | Manual layout, rich icon sets, editor ecosystem | Binary-ish source (`.drawio` XML), not Markdown-native |
 
-See `references/d2.md` and `references/mermaid.md`.
+See `references/d2.md`, `references/mermaid.md`, and `references/drawio.md`.
 
 ## Guidelines
 

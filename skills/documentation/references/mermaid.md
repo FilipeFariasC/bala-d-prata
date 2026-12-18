@@ -39,8 +39,11 @@ sequenceDiagram
 
 Mermaid Chart supports icon packs via `icon: "pack:code"`: `fa:` (Font
 Awesome), `aws:`, `azure:`, and `gcp:`. The supported set, codes, and remote
-asset URLs are cataloged in `config/diagram-icons.json` (see also
-`skills/documentation/references/d2.md`).
+asset URLs are cataloged in `config/diagram-icons.json` under `topics` (ordered
+candidates per topic; the first accessible candidate is the one used). Only
+documented codes are listed: the full `aws:`/`azure:` code lists are not
+published, so they are documented as formats only. See also
+`skills/documentation/references/d2.md` and `drawio.md`.
 
 
 ## Local validation/render

@@ -41,6 +41,7 @@ Senior guidance for producing and maintaining project documentation. This skill 
 | Diagrams | `references/diagrams.md` | Choosing diagram type, tool, placement, and maintenance |
 | D2 | `references/d2.md` | Diagram-as-code with D2 |
 | Mermaid | `references/mermaid.md` | Diagram-as-code with Mermaid |
+| Draw.io | `references/drawio.md` | Editor-based diagrams with vendor icon libraries |
 
 ## Universal principles
 
