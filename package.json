@@ -1,6 +1,6 @@
 {
   "name": "@filipefariasc/silver-bullet",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "OpenCode-native agents, commands, skills, and instructions for Bala D. Prata, installable through npm and npm-compatible registries.",
   "keywords": [
     "opencode",
