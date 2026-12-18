@@ -62,7 +62,7 @@ done
 
 grep -Fqx '.opencode/skills/consortium|skills/consortium' "$ROOT_DIR/setup/opencode.sh" || fail "skill is not registered in setup"
 grep -Fq '`consortium`' "$ROOT_DIR/README.md" || fail "skill is not listed in README.md"
-grep -Fq '`consortium`' "$ROOT_DIR/README.md.en" || fail "skill is not listed in README.md.en"
+grep -Fq '`consortium`' "$ROOT_DIR/README.en.md" || fail "skill is not listed in README.en.md"
 grep -Fq '## Standards and interoperability' "$ROOT_DIR/instructions/engineering-practices/AGENTS.md" || fail "engineering-practices does not reference standards practice"
 
 printf 'OK: consortium skill structure verified\n'

@@ -8,7 +8,7 @@ cd "$root"
 echo "== documentation artifacts =="
 
 # Common docs
-for f in README.md README.md.en CHANGELOG.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md SUPPORT.md; do
+for f in README.md README.en.md CHANGELOG.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md SUPPORT.md; do
   [ -f "$f" ] && echo "doc: $f"
 done
 

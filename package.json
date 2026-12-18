@@ -38,7 +38,7 @@
     "bin",
     "install.sh",
     "README.md",
-    "README.md.en",
+    "README.en.md",
     "LICENSE",
     "!**/__pycache__",
     "!**/*.pyc"

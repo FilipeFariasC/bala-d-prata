@@ -44,7 +44,7 @@ for name in $split_skills; do
   grep -Fqx ".opencode/skills/$name|skills/$name" "$ROOT_DIR/setup/opencode.sh" ||
     fail "$name: not registered in setup/opencode.sh"
   grep -Fq "\`$name\`" "$ROOT_DIR/README.md" || fail "$name: not listed in README.md"
-  grep -Fq "\`$name\`" "$ROOT_DIR/README.md.en" || fail "$name: not listed in README.md.en"
+  grep -Fq "\`$name\`" "$ROOT_DIR/README.en.md" || fail "$name: not listed in README.en.md"
 done
 
 for name in html css javascript i18n angular vue svelte tailwind nestjs ruby rails; do
@@ -61,7 +61,7 @@ for stale in \
   'web-backend/references/nestjs.md' \
   'web-backend/references/rails.md'
 do
-  if grep -RIn -F -q "$stale" "$ROOT_DIR/skills" "$ROOT_DIR/agents" "$ROOT_DIR/README.md" "$ROOT_DIR/README.md.en"; then
+  if grep -RIn -F -q "$stale" "$ROOT_DIR/skills" "$ROOT_DIR/agents" "$ROOT_DIR/README.md" "$ROOT_DIR/README.en.md"; then
     fail "stale reference remains: $stale"
   fi
 done

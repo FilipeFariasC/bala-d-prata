@@ -1,4 +1,4 @@
-> Idioma: **Português (BR)** · [English](README.md.en)
+> Idioma: **Português (BR)** · [English](README.en.md)
 
 # Bala D. Prata
 

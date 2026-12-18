@@ -86,7 +86,7 @@ done
 
 grep -Fqx '.opencode/skills/cloudflare|skills/cloudflare' "$ROOT_DIR/setup/opencode.sh" || fail "skill is not registered in setup"
 grep -Fq '`cloudflare`' "$ROOT_DIR/README.md" || fail "skill is not listed in README.md"
-grep -Fq '`cloudflare`' "$ROOT_DIR/README.md.en" || fail "skill is not listed in README.md.en"
+grep -Fq '`cloudflare`' "$ROOT_DIR/README.en.md" || fail "skill is not listed in README.en.md"
 grep -Fq '`cloudflare`' "$ROOT_DIR/agents/dev/dev.md" || fail "skill is not routed in agents/dev/dev.md"
 grep -Fq 'check-cloudflare-skill.sh' "$ROOT_DIR/scripts/test-install.sh" || fail "checker is not wired into test-install.sh"
 
