@@ -173,6 +173,7 @@ posteriores.
 | `spring` | Spring Framework/Boot, Web, Data, Security, Cloud, Batch, messaging. |
 | `gradle` | Kotlin DSL, Version Catalogs, build-logic, toolchains, Configuration Cache. |
 | `golang` | Serviços, bibliotecas e CLIs Go idiomáticos, concorrência, erros. |
+| `python` | Python 3 sênior: tipagem, arquitetura, concorrência, segurança, testes. |
 | `godot` | Godot 4.x, GDScript tipado, composição, padrões de jogos, performance. |
 | `nestjs` | Módulos/DI, controllers, validação DTO, guards, interceptors, testes. |
 | `ruby` | Idiomas da linguagem, gems/Bundler, RSpec/Minitest, RuboCop, segurança. |

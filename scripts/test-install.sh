@@ -214,6 +214,8 @@ assert_link "$t/.opencode/skills/soap-xml"
 assert_file "$t/.opencode/skills/soap-xml/SKILL.md"
 assert_link "$t/.opencode/skills/http"
 assert_file "$t/.opencode/skills/http/SKILL.md"
+assert_link "$t/.opencode/skills/python"
+assert_file "$t/.opencode/skills/python/SKILL.md"
 assert_link "$t/.opencode/agents/start-project.md"
 assert_file "$t/.opencode/agents/start-project.md"
 assert_link "$t/.opencode/commands/start-project.md"
@@ -757,6 +759,14 @@ pass "orca flag rejected outside install"
 # --- project scaffolding scripts ---
 sh "$REPO_DIR/skills/project-scaffolding/scripts/test-scaffold-scripts.sh" >/dev/null || fail "project scaffolding script tests"
 pass "project scaffolding scripts"
+
+# --- python skill ---
+sh "$REPO_DIR/skills/python/scripts/check-python-skill.sh" >/dev/null || fail "python skill check"
+pass "python skill check"
+sh "$REPO_DIR/skills/python/scripts/test-python-scripts.sh" >/dev/null || fail "python skill script tests"
+pass "python skill scripts"
+grep -Fq '.opencode/skills/python|skills/python' "$SETUP_SH" || fail "python skill not registered in setup"
+grep -Fq '`python`' "$REPO_DIR/agents/dev/dev.md" || fail "dev agent does not route python"
 
 # --- openrpc scripts ---
 sh "$REPO_DIR/skills/openrpc/scripts/test-openrpc-scripts.sh" >/dev/null || fail "openrpc script tests"

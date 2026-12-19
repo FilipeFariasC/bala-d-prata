@@ -112,6 +112,7 @@ pairs='
 .opencode/skills/rpc|skills/rpc
 .opencode/skills/network|skills/network
 .opencode/skills/golang|skills/golang
+.opencode/skills/python|skills/python
 .opencode/skills/godot|skills/godot
 .opencode/skills/identity-auth-architect|skills/identity-auth-architect
 .opencode/skills/openspec-setup|skills/openspec-setup

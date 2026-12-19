@@ -170,6 +170,7 @@ writing agents; `dev`, `sysadmin`, and `dba` are separate, later handoffs.
 | `spring` | Spring Framework/Boot, Web, Data, Security, Cloud, Batch, messaging. |
 | `gradle` | Kotlin DSL, Version Catalogs, build-logic, toolchains, Configuration Cache. |
 | `golang` | Idiomatic Go services, libraries, CLIs, concurrency, error handling. |
+| `python` | Senior Python 3: typing, architecture, concurrency, security, testing. |
 | `godot` | Godot 4.x, typed GDScript, composition, game patterns, performance. |
 | `nestjs` | Modules/DI, controllers, DTO validation, guards, interceptors, testing. |
 | `ruby` | Language idioms, gems/Bundler, RSpec/Minitest, RuboCop, security. |

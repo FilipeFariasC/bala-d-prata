@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- `python` skill for senior Python 3 work: modern typing (mypy gate, pyright
+  second opinion), architecture and dependency direction, asyncio/threads/
+  processes, error and observability design, security hardening, pytest and
+  Hypothesis testing, a selectable lint/format toolchain (ruff default; black +
+  isort + flake8 and pylint documented), packaging with uv, performance, and
+  review checklists.
+- `skills/python/scripts/detect-python-stack.sh` (read-only stack inventory)
+  with offline tests and a structural skill check.
 - `typescript` stack in `project-scaffolding` with `api` (Fastify), `spa`
   (Vite), and `monorepo` (pnpm workspace + Turborepo) variants: strict ESM
   TypeScript, Biome formatting/linting, Vitest, `tsc` type checking, pinned

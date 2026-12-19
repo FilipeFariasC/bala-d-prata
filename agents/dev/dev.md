@@ -73,6 +73,7 @@ Load applicable skills when the task matches:
 | mise, mise.toml, mise.lock, project toolchains, developer environments, local CI tasks, sandboxed tasks | `mise` |
 | Project scaffolding, repository bootstrapping, starter layouts, scaffold manifests, multi-language restructuring | `project-scaffolding` |
 | Go (Golang), go.mod, services/CLIs/libraries | `golang` |
+| Python 3, pyproject.toml, uv, typing, asyncio, pytest, Python security | `python` |
 | Godot 4.x, GDScript, scenes, game architecture, gameplay/performance | `godot` |
 | RxJS, Reactor, Spring WebFlux, reactive streams, backpressure, schedulers | `reactive` |
 | gRPC, Protobuf, RPC services, streaming RPC, deadlines/cancellation | `rpc` |
