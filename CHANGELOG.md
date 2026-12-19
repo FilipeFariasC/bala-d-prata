@@ -4,7 +4,11 @@ All notable changes to `@filipefariasc/silver-bullet` are documented in this
 file. The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.2.0] - 2026-12-18
+
+Minor release (pre-1.0): `config/diagram-icons.json` changed schema
+incompatibly (`concepts` replaced by `topics`), so consumers of the catalog
+must adapt; everything else is additive.
 
 ### Added
 
@@ -44,6 +48,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   is the one used.
 - Only usable references are kept: every tool reference is an accessible URL
   (verified at generation time) or a documented code.
+
+### Fixed
+
+- `skills/brand-identity/scripts/validate-brand.sh` no longer requires the
+  style-tile markdown files.
 
 ## [0.1.2] - 2026-12-18
 
