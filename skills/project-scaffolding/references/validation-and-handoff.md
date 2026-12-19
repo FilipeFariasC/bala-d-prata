@@ -13,7 +13,10 @@ Use `scripts/validate-scaffold.sh` to check:
 - `mise.toml` exists unless explicitly disabled;
 - no duplicate/mixed dependency lockfiles;
 - no generated artifacts introduced by templates;
-- POSIX shell entry points pass `sh -n`, where applicable.
+- POSIX shell entry points pass `sh -n`, where applicable;
+- TypeScript projects pin pnpm in `packageManager`, declare `engines`, use ESM,
+  keep a strict tsconfig, pin Node in `mise.toml`, and have no
+  `node_modules/` at scaffold time.
 
 Missing dependency lockfiles are expected immediately after scaffolding. Use
 `--require-lockfiles` only when a later workflow should have generated them.

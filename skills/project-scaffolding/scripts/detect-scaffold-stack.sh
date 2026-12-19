@@ -45,11 +45,11 @@ else
 fi
 
 echo "== stack files =="
-for f in pom.xml build.gradle build.gradle.kts settings.gradle settings.gradle.kts gradle/libs.versions.toml go.mod go.work pyproject.toml uv.lock requirements.txt requirements-dev.txt setup.cfg tox.ini noxfile.py .python-version Gemfile Gemfile.lock .ruby-version project.godot package.json pnpm-lock.yaml yarn.lock package-lock.json mise.toml mise.lock .tool-versions; do
+for f in pom.xml build.gradle build.gradle.kts settings.gradle settings.gradle.kts gradle/libs.versions.toml go.mod go.work pyproject.toml uv.lock requirements.txt requirements-dev.txt setup.cfg tox.ini noxfile.py .python-version Gemfile Gemfile.lock .ruby-version project.godot package.json pnpm-lock.yaml yarn.lock package-lock.json pnpm-workspace.yaml tsconfig.json tsconfig.base.json biome.json turbo.json vite.config.ts vitest.config.ts mise.toml mise.lock .tool-versions; do
   [ -e "$f" ] && echo "file: $f"
 done
 
-for d in src cmd internal pkg app config lib test tests scenes scripts assets addons bin docs; do
+for d in src cmd internal pkg app apps packages config lib test tests scenes scripts assets addons bin docs; do
   [ -d "$d" ] && echo "dir: $d"
 done
 
@@ -57,7 +57,7 @@ echo "== stack signals =="
 signal_count() {
   pattern=$1
   found=0
-  for f in README.md pyproject.toml go.mod pom.xml build.gradle.kts Gemfile project.godot mise.toml .python-version .ruby-version; do
+  for f in README.md pyproject.toml go.mod pom.xml build.gradle.kts Gemfile project.godot package.json tsconfig.json mise.toml .python-version .ruby-version; do
     [ -f "$f" ] || continue
     if grep -nE "$pattern" "$f" >/dev/null 2>&1; then
       found=$((found + 1))
@@ -71,8 +71,9 @@ godot=$(signal_count 'godot|GDScript|project.godot')
 rails=$(signal_count 'rails|Rails')
 pytest=$(signal_count 'pytest')
 shell=$(signal_count 'POSIX|/bin/sh')
+node=$(signal_count 'node|Node|typescript|TypeScript|pnpm')
 
-echo "signal: spring=$spring godot=$godot rails=$rails pytest=$pytest shell=$shell"
+echo "signal: spring=$spring godot=$godot rails=$rails pytest=$pytest shell=$shell node=$node"
 
 echo "== lockfiles =="
 lock_count=0

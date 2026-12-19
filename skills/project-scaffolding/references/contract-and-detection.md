@@ -9,6 +9,7 @@ The scaffold design must use confirmed context:
 - Stack and variant.
 - Language/runtime version where required.
 - Module path or namespace where required.
+- Package manager and workspace layout (single package or monorepo) for Node.js projects.
 - Architecture shape: single package, application/library split, or monorepo.
 - VCS preference.
 - Local/cloud constraints relevant to starter configuration.
@@ -48,6 +49,7 @@ Read-only signals:
 | POSIX Shell | `*.sh` with `#!/bin/sh`, `shellcheck`/`shfmt` config, `bin/`, `lib/` |
 | Ruby/Rails | `Gemfile`, `Gemfile.lock`, `.ruby-version`, `config/application.rb`, `app/` |
 | Godot | `project.godot`, `*.gd`, `*.tscn`, `.godot/` |
+| JavaScript/TypeScript | `package.json`, `tsconfig.json`, `tsconfig.base.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `turbo.json`, `biome.json`, `vite.config.ts`, `vitest.config.ts` |
 | Node | `package.json`, lockfiles, `pnpm-workspace.yaml`, `.yarnrc*` |
 | mise | `mise.toml`, `.mise.toml`, `mise.lock` |
 

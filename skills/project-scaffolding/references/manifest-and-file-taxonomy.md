@@ -25,7 +25,8 @@ invalidates approval and requires a new plan.
 - Placeholder-only `.env.example`.
 - Build and dependency manifests: `pom.xml`, `build.gradle.kts`,
   `settings.gradle.kts`, `gradle/libs.versions.toml`, `go.mod`, `pyproject.toml`,
-  `Gemfile`, `project.godot`.
+  `Gemfile`, `project.godot`, `package.json`, `tsconfig.json`,
+  `tsconfig.base.json`, `turbo.json`, `pnpm-workspace.yaml`.
 - Tooling configuration: formatter, linter, type-check, and test-tool config.
 - Local tooling: `mise.toml`.
 - Empty layout directories via `.gitkeep`.
@@ -46,7 +47,10 @@ plan must name the exact command and approval boundary for generation.
 
 ## Forbidden artifacts
 
-- Application code of any kind.
+- Application code of any kind. Sole exception: the reviewed TypeScript
+  `--baseline` modules (`env.ts`, `logger.ts`, `security-headers.ts`,
+  `health.ts`, entry points) and their tests, approved as a separate manifest
+  group. See `javascript-typescript.md`.
 - “Hello World” entry points.
 - Routes, controllers, serializers, DTO source files, business rules, UI
   components, game scenes, or GDScript source.

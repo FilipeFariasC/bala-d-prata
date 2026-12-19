@@ -93,6 +93,7 @@ if [ -z "$stack" ]; then
   if [ -d bin ] && [ -d lib ]; then stack='shell'; fi
   if [ -f Gemfile ]; then stack='rails'; fi
   if [ -f project.godot ]; then stack='godot'; fi
+  if [ -f package.json ]; then stack='typescript'; fi
 fi
 
 case "$stack" in
@@ -136,6 +137,30 @@ case "$stack" in
   godot)
     check_file project.godot
     for d in scenes scripts assets addons tests; do check_dir "$d"; done
+    ;;
+  typescript)
+    check_file package.json
+    check_file biome.json
+    check_file .node-version
+    if [ -f tsconfig.json ]; then
+      check_file tsconfig.json
+      grep -q '"strict": true' tsconfig.json || fail "tsconfig.json must enable strict"
+    elif [ -f tsconfig.base.json ]; then
+      check_file tsconfig.base.json
+      grep -q '"strict": true' tsconfig.base.json || fail "tsconfig.base.json must enable strict"
+    else
+      fail "missing tsconfig.json or tsconfig.base.json"
+    fi
+    if grep -q '"packageManager": "pnpm@' package.json; then
+      pass "pnpm pinned in packageManager"
+    else
+      fail "package.json must pin pnpm in packageManager"
+    fi
+    grep -q '"engines"' package.json || fail "package.json must declare engines"
+    grep -q '"type": "module"' package.json || fail "package.json must use ESM"
+    if [ -f mise.toml ]; then
+      grep -q '^node = ' mise.toml || fail "mise.toml must pin node"
+    fi
     ;;
   '')
     warn "stack not detected; stack-specific checks skipped"

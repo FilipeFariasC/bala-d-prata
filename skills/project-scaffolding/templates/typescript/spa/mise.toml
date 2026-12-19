@@ -1,0 +1,44 @@
+[settings]
+lockfile = true
+
+[tools]
+node = "__VERSION__"
+pnpm = "12.30.1"
+
+[tasks.setup]
+description = "Install Node dependencies"
+run = "pnpm install"
+
+[tasks.fmt]
+description = "Format sources"
+run = "pnpm run fmt"
+deny_net = true
+allow_write = ["."]
+
+[tasks.lint]
+description = "Run Biome format check and lint"
+run = "pnpm run fmt:check && pnpm run lint"
+deny_net = true
+allow_write = ["."]
+
+[tasks.typecheck]
+description = "Type-check with tsc"
+run = "pnpm run typecheck"
+deny_net = true
+allow_write = ["."]
+
+[tasks.test]
+description = "Run Vitest"
+run = "pnpm run test"
+deny_net = true
+allow_write = ["."]
+
+[tasks.build]
+description = "Build the web app"
+run = "pnpm run build"
+deny_net = true
+allow_write = ["."]
+
+[tasks.ci]
+description = "Run local verification"
+depends = ["lint", "typecheck", "test", "build"]

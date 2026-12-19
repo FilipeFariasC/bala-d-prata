@@ -97,7 +97,7 @@ writing agents; `dev`, `sysadmin`, and `dba` are separate, later handoffs.
 | `mise` | Toolchains, tasks, locked installs, trust, sandboxing. |
 | `node-package-manager` | pnpm/Yarn/npm detection, lockfiles, workspaces, CI installs. |
 | `varlock` | `.env.schema`, typed env validation, secret plugins, leak detection. |
-| `project-scaffolding` | Multi-language repository layouts, manifests, starter configs. |
+| `project-scaffolding` | Multi-language repository layouts, manifests, starter configs (incl. Node.js/TypeScript). |
 | `project-todo` | One task file per task under `.opencode/todo`. |
 | `design-patterns` | Pattern selection, refactoring paths, over-abstraction review. |
 | `consortium` | IEEE/W3C/WHATWG/IETF/Ecma/Unicode standards selection and conformance. |
@@ -241,7 +241,7 @@ For this repository's own checkout:
 | `/ama <question>` | Read-only answer or exploration. |
 | `/spec <request>` | Turn an ambiguous request into requirements with testable criteria. |
 | `/arch <request>` | Compare options and propose a decision, contracts, risks, slicing. |
-| `/start-project <request>` | Plan a project and scaffold only approved non-application files. |
+| `/start-project <request>` | Plan a project and scaffold only approved non-application files (opt-in TS baseline modules). |
 | `/dev <request>` | Assess risk, implement, verify, document, report evidence. |
 | `/todo <task>` | Add or move a task file under `.opencode/todo`. |
 | `/privacy <diff>` | Independent privacy review. |

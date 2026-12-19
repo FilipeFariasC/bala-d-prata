@@ -100,7 +100,7 @@ posteriores.
 | `mise` | Toolchains, tasks, instalações com lock, trust, sandboxing. |
 | `node-package-manager` | Detecção de pnpm/Yarn/npm, lockfiles, workspaces, CI. |
 | `varlock` | `.env.schema`, validação tipada de env, plugins de segredos, leak detection. |
-| `project-scaffolding` | Layouts multi-linguagem, manifestos, configs iniciais. |
+| `project-scaffolding` | Layouts multi-linguagem, manifestos, configs iniciais (incl. Node.js/TypeScript). |
 | `project-todo` | Uma tarefa por arquivo em `.opencode/todo`. |
 | `design-patterns` | Seleção de padrões, rotas de refactoring, revisão de abstrações. |
 | `consortium` | Seleção e conformidade de standards IEEE/W3C/WHATWG/IETF/Ecma/Unicode. |
@@ -244,7 +244,7 @@ Para o checkout deste repositório:
 | `/ama <pergunta>` | Resposta ou exploração somente leitura. |
 | `/spec <pedido>` | Transforma pedido ambíguo em requisitos com critérios testáveis. |
 | `/arch <pedido>` | Compara opções e propõe decisão, contratos, riscos, fatiamento. |
-| `/start-project <pedido>` | Planeja o projeto e cria só arquivos não-aplicação aprovados. |
+| `/start-project <pedido>` | Planeja o projeto e cria só arquivos não-aplicação aprovados (módulos baseline TS opcionais). |
 | `/dev <pedido>` | Avalia risco, implementa, verifica, documenta, reporta evidências. |
 | `/todo <tarefa>` | Adiciona ou move um arquivo de tarefa em `.opencode/todo`. |
 | `/privacy <diff>` | Revisão independente de privacidade. |

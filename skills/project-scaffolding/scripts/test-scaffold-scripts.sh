@@ -91,6 +91,97 @@ run_stack shell-minimal shell '' '' minimal .editorconfig
 run_stack rails-app rails 3.4 '' app Gemfile
 run_stack godot-game godot 4.4 '' game project.godot
 
+# --- typescript stack ---
+ts_case() {
+  label=$1
+  variant=$2
+  shift 2
+  t="$tmp_root/$label"
+  mkdir -p "$t"
+
+  run_scaffold "$t" --stack typescript --name "demo-$label" --target app \
+    --version 26 --variant "$variant" "$@" >"$t/dry.out"
+  grep -q 'Dry run: no files written' "$t/dry.out" || fail "typescript dry-run missing for $label"
+  assert_not_exists "$t/app"
+
+  run_scaffold "$t" --stack typescript --name "demo-$label" --target app \
+    --version 26 --variant "$variant" --write "$@" >/dev/null
+  assert_file "$t/app/package.json"
+  assert_file "$t/app/mise.toml"
+  assert_file "$t/app/.node-version"
+  assert_file "$t/app/biome.json"
+  assert_file "$t/app/.gitignore"
+  assert_file "$t/app/README.md"
+  assert_not_exists "$t/app/.env"
+  grep -q '"packageManager": "pnpm@' "$t/app/package.json" || fail "$label: pnpm not pinned"
+  grep -q '"engines"' "$t/app/package.json" || fail "$label: engines missing"
+  grep -q '"type": "module"' "$t/app/package.json" || fail "$label: ESM missing"
+  grep -q '^\.env$' "$t/app/.gitignore" || fail "$label: .env not ignored"
+  grep -q '^!\.env\.example$' "$t/app/.gitignore" || fail "$label: .env.example not preserved"
+  if grep -RIl '__[A-Z_][A-Z_]*__' "$t/app" >/dev/null 2>&1; then
+    fail "unreplaced placeholders in $label scaffold"
+  fi
+
+  "$VALIDATE" "$t/app" --stack typescript >"$t/validate.out" || fail "validator failed for $label"
+  grep -q '^failures=0' "$t/validate.out" || fail "validator reported failures for $label"
+
+  "$DETECT" "$t/app" >"$t/detect.out"
+  grep -q 'file: package.json' "$t/detect.out" || fail "detector missed package.json for $label"
+
+  pass "$label scaffold"
+}
+
+ts_case ts-api api
+ts_case ts-spa spa
+ts_case ts-monorepo monorepo
+
+assert_file "$tmp_root/ts-api/app/tsconfig.json"
+assert_not_exists "$tmp_root/ts-api/app/src/server.ts"
+assert_not_exists "$tmp_root/ts-spa/app/index.html"
+assert_file "$tmp_root/ts-monorepo/app/pnpm-workspace.yaml"
+assert_file "$tmp_root/ts-monorepo/app/turbo.json"
+assert_file "$tmp_root/ts-monorepo/app/apps/api/package.json"
+assert_file "$tmp_root/ts-monorepo/app/apps/web/vite.config.ts"
+assert_file "$tmp_root/ts-monorepo/app/packages/shared/package.json"
+assert_not_exists "$tmp_root/ts-monorepo/app/apps/api/src/server.ts"
+grep -q 'No sources yet' "$tmp_root/ts-api/app/package.json" || fail "api build placeholder missing"
+
+ts_case ts-api-baseline api --baseline
+assert_file "$tmp_root/ts-api-baseline/app/src/server.ts"
+assert_file "$tmp_root/ts-api-baseline/app/src/config/env.ts"
+assert_file "$tmp_root/ts-api-baseline/app/test/health.test.ts"
+grep -q 'tsc -p tsconfig.build.json' "$tmp_root/ts-api-baseline/app/package.json" ||
+  fail "baseline api build missing"
+
+ts_case ts-spa-baseline spa --baseline
+assert_file "$tmp_root/ts-spa-baseline/app/index.html"
+assert_file "$tmp_root/ts-spa-baseline/app/src/main.ts"
+grep -q 'vite build' "$tmp_root/ts-spa-baseline/app/package.json" || fail "baseline spa build missing"
+
+ts_case ts-monorepo-baseline monorepo --baseline
+assert_file "$tmp_root/ts-monorepo-baseline/app/apps/api/src/server.ts"
+assert_file "$tmp_root/ts-monorepo-baseline/app/apps/web/index.html"
+grep -q 'turbo run build' "$tmp_root/ts-monorepo-baseline/app/package.json" ||
+  fail "baseline monorepo build missing"
+
+# --- typescript guards ---
+t="$tmp_root/ts-baseline-other-stack"
+mkdir -p "$t"
+if run_scaffold "$t" --stack go --name demo --target app --version 1.25 \
+  --module example.com/demo --baseline --write >/dev/null 2>&1; then
+  fail "--baseline accepted for go"
+fi
+assert_not_exists "$t/app"
+
+t="$tmp_root/ts-bad-version"
+mkdir -p "$t"
+if run_scaffold "$t" --stack typescript --name demo --target app --version latest \
+  --variant api --write >/dev/null 2>&1; then
+  fail "non-numeric Node version accepted"
+fi
+assert_not_exists "$t/app"
+pass "typescript guards"
+
 # --- no mise ---
 t="$tmp_root/no-mise"
 mkdir -p "$t"

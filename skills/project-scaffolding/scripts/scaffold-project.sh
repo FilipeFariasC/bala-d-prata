@@ -10,7 +10,7 @@ usage() {
 Usage: scaffold-project.sh --stack <stack> --name <name> --target <dir> [options]
 
 Required:
-  --stack <stack>       java-spring|go|python|shell|rails|godot
+  --stack <stack>       java-spring|go|python|typescript|shell|rails|godot
   --name <name>         project name (safe identifier)
   --target <dir>        '.' for a project-empty directory or a new child path
 
@@ -19,6 +19,10 @@ Optional:
                          required for all stacks except shell
   --module <path>       module path/namespace; required for go, optional for java
   --variant <variant>   stack variant; defaults to stack's standard variant
+  --baseline            typescript only: add the reviewed baseline modules
+                         (env validation, logger, security headers, health route,
+                         entry points) and their tests; default output is
+                         configuration only
   --no-mise             omit mise.toml
   --write               materialize files; without this, only print the manifest
   --help                show this help
@@ -27,14 +31,15 @@ Variants:
   java-spring: gradle (default), maven
   go:          service (default), library
   python:      app (default), library
+  typescript:  api (default), spa, monorepo
   shell:       minimal
   rails:       app
   godot:       game
 
 Safety:
   Dry-run is the default. Existing files are never overwritten. No lockfiles,
-  application source, dependencies, tools, VCS state, or network resources are
-  created or modified.
+  application source (except approved typescript --baseline modules),
+  dependencies, tools, VCS state, or network resources are created or modified.
 USAGE
 }
 
@@ -49,6 +54,7 @@ target=''
 version=''
 module_path=''
 variant=''
+baseline=0
 no_mise=0
 write=0
 
@@ -66,6 +72,7 @@ while [ $# -gt 0 ]; do
       esac
       shift 2
       ;;
+    --baseline) baseline=1; shift ;;
     --no-mise) no_mise=1; shift ;;
     --write) write=1; shift ;;
     --help|-h) usage; exit 0 ;;
@@ -89,6 +96,10 @@ case "$stack" in
   python)
     [ -n "$variant" ] || variant='app'
     case "$variant" in app|library) ;; *) die "invalid python variant: $variant" ;; esac
+    ;;
+  typescript)
+    [ -n "$variant" ] || variant='api'
+    case "$variant" in api|spa|monorepo) ;; *) die "invalid typescript variant: $variant" ;; esac
     ;;
   shell)
     [ -n "$variant" ] || variant='minimal'
@@ -123,6 +134,14 @@ if [ -n "$version" ]; then
     *[!A-Za-z0-9._+-]*|.*) die "invalid version: $version" ;;
   esac
 fi
+if [ "$stack" = 'typescript' ]; then
+  case "$version" in
+    *[!0-9.]*|.*|*.) die "invalid Node version (expected a major such as 26): $version" ;;
+  esac
+fi
+if [ "$baseline" -eq 1 ] && [ "$stack" != 'typescript' ]; then
+  die "--baseline is only supported for stack: typescript"
+fi
 if [ -n "$module_path" ]; then
   case "$module_path" in
     /*|*/|*//*|*..*) die "invalid module path: $module_path" ;;
@@ -149,6 +168,18 @@ package_path=$(printf '%s' "$module_path" | tr '.' '/')
 
 project_title=$name
 
+# Build command rendered into package.json. With --baseline the variant's real
+# build runs; configuration-only output has nothing to build yet, so it stays a
+# documented no-op that keeps the local ci graph green.
+build_command="echo 'No sources yet: build starts with the first implementation slice.'"
+if [ "$stack" = 'typescript' ] && [ "$baseline" -eq 1 ]; then
+  case "$variant" in
+    api) build_command='tsc -p tsconfig.build.json' ;;
+    spa) build_command='vite build' ;;
+    monorepo) build_command='turbo run build' ;;
+  esac
+fi
+
 render_value() {
   printf '%s' "$1" | sed \
     -e "s|__PROJECT_NAME__|$name|g" \
@@ -157,7 +188,8 @@ render_value() {
     -e "s|__PACKAGE_PATH__|$package_path|g" \
     -e "s|__MODULE_PATH__|$module_path|g" \
     -e "s|__VERSION__|$version|g" \
-    -e "s|__VARIANT__|$variant|g"
+    -e "s|__VARIANT__|$variant|g" \
+    -e "s|__BUILD_COMMAND__|$build_command|g"
 }
 
 render_file() {
@@ -170,6 +202,7 @@ render_file() {
     -e "s|__MODULE_PATH__|$module_path|g" \
     -e "s|__VERSION__|$version|g" \
     -e "s|__VARIANT__|$variant|g" \
+    -e "s|__BUILD_COMMAND__|$build_command|g" \
     "$_render_source"
 }
 
@@ -231,6 +264,12 @@ while IFS= read -r source; do
     *) die "template outside expected roots: $source" ;;
   esac
   rel=${source#"$base"/}
+  case "$rel" in
+    baseline/*)
+      [ "$baseline" -eq 1 ] || continue
+      rel=${rel#baseline/}
+      ;;
+  esac
   final_rel=$(render_value "$rel")
   case "$final_rel" in
     /*|*'..'*) die "unsafe rendered path: $final_rel" ;;

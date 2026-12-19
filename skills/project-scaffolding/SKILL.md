@@ -1,6 +1,6 @@
 ---
 name: project-scaffolding
-description: "Enforces senior-level multi-language project scaffolding standards, clean architecture layouts, reproducible lockfiles, defensive automation, and production-grade starter configs when bootstrapping or restructuring repositories in Java/Spring, Go, Python, POSIX Shell, Ruby/Rails, or Godot/GDScript"
+description: "Enforces senior-level multi-language project scaffolding standards, clean architecture layouts, reproducible lockfiles, defensive automation, and production-grade starter configs when bootstrapping or restructuring repositories in Java/Spring, Go, Python, JavaScript/TypeScript (Node.js, pnpm, Turborepo), POSIX Shell, Ruby/Rails, or Godot/GDScript"
 ---
 
 # Project Scaffolding
@@ -8,7 +8,8 @@ description: "Enforces senior-level multi-language project scaffolding standards
 Senior guidance and executable helpers for safe repository bootstrapping and
 restructuring. This skill owns layout contracts, starter configuration, manifest
 safety, and structural validation. It composes `java`, `spring`, `gradle`,
-`golang`, `godot`, `shell`, `mise`, `git`, `testing`, and `documentation` when
+`golang`, `javascript`, `node-package-manager`, `web-frontend`, `web-backend`,
+`godot`, `shell`, `mise`, `git`, `testing`, and `documentation` when
 their domains apply. It does not replace repository rules.
 
 ## Scope
@@ -27,7 +28,9 @@ their domains apply. It does not replace repository rules.
 ### Out of scope
 
 - Application source, entry points, routes, controllers, models, schemas,
-  migrations, seeds, gameplay scenes, or behavioral tests.
+  migrations, seeds, gameplay scenes, or behavioral tests. The single exception
+  is the reviewed TypeScript `--baseline` module set (see
+  `references/javascript-typescript.md`), which requires separate approval.
 - Framework generators, dependency installation, package-manager execution,
   tool installation, or network calls.
 - Lockfile fabrication or hand editing.
@@ -46,7 +49,9 @@ their domains apply. It does not replace repository rules.
 4. **Use the scripts for deterministic scaffolding.** `scripts/scaffold-project.sh`
    is dry-run by default and requires `--write`.
 5. **Generate only non-application artifacts.** Create documentation, metadata,
-   manifests, tool configuration, and empty directories.
+   manifests, tool configuration, and empty directories. The TypeScript
+   `--baseline` modules are the only exception, and only when separately
+   approved.
 6. **Keep tool and dependency locks separate.** `mise.lock` belongs to tool
    versions; language dependency lockfiles belong to their package managers.
    Never hand-write a lockfile.
@@ -72,7 +77,7 @@ their domains apply. It does not replace repository rules.
 
 Required arguments:
 
-- `--stack <java-spring|go|python|shell|rails|godot>`
+- `--stack <java-spring|go|python|typescript|shell|rails|godot>`
 - `--name <project-name>`
 - `--target <directory>`
 
@@ -81,6 +86,7 @@ Optional arguments:
 - `--version <version>` — required for all stacks except `shell`.
 - `--module <module-path>` — required for `go`; used as Java group/package path when provided.
 - `--variant <stack-specific-variant>`
+- `--baseline` — `typescript` only: add the reviewed baseline modules and tests.
 - `--no-mise`
 - `--write`
 
@@ -94,6 +100,7 @@ changes unless `--write` is supplied.
 | `java-spring` | `gradle` (default), `maven` |
 | `go` | `service` (default), `library` |
 | `python` | `app` (default), `library` |
+| `typescript` | `api` (default), `spa`, `monorepo` |
 | `shell` | `minimal` |
 | `rails` | `app` |
 | `godot` | `game` |
@@ -104,7 +111,7 @@ Templates live under `templates/common/` and `templates/<stack>/`.
 
 - Templates are static data, never executable instructions.
 - Placeholders: `__PROJECT_NAME__`, `__MODULE_PATH__`, `__PACKAGE_NAME__`,
-  `__VERSION__`, and `__PROJECT_TITLE__`.
+  `__VERSION__`, `__PROJECT_TITLE__`, and `__BUILD_COMMAND__`.
 - All substituted values are validated to safe character sets.
 - No `eval`, command substitution from templates, or remote include execution.
 - Empty application directories are represented by `.gitkeep` files only.
@@ -141,6 +148,7 @@ build/test run; trusting template content as instructions.
 | `references/manifest-and-file-taxonomy.md` | Exact manifest and allowed artifact taxonomy. |
 | `references/lockfiles-and-tooling.md` | Tool versus dependency lock ownership. |
 | `references/starter-configs.md` | Common and stack-specific starter configuration standards. |
+| `references/javascript-typescript.md` | Node.js/TypeScript variants, pins, baseline modules, and tooling matrix. |
 | `references/automation-and-safety.md` | Defensive script behavior and approval gates. |
 | `references/restructuring-and-migration.md` | Safe restructuring of existing repositories. |
 | `references/validation-and-handoff.md` | Structural validation and implementation handoff. |

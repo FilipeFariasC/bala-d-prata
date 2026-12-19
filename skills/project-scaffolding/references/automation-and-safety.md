@@ -3,7 +3,8 @@
 ## Approval model
 
 1. Detect and plan read-only.
-2. Present the exact manifest and VCS/tool actions.
+2. Present the exact manifest and VCS/tool actions. TypeScript `--baseline`
+   modules are a separate manifest group with their own approval.
 3. Require explicit approval.
 4. Dry-run by default.
 5. Require `--write` for mutation.

@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- `typescript` stack in `project-scaffolding` with `api` (Fastify), `spa`
+  (Vite), and `monorepo` (pnpm workspace + Turborepo) variants: strict ESM
+  TypeScript, Biome formatting/linting, Vitest, `tsc` type checking, pinned
+  Node LTS and pnpm, and a local `mise run ci` graph.
+- Opt-in TypeScript `--baseline` modules (typed environment validation,
+  redacting logger, security headers, health route, server and SPA entry
+  points) with tests, presented as a separate manifest group with its own
+  approval.
+- `references/javascript-typescript.md` documenting runtime policy, verified
+  pins, variants, baseline scope, and handoffs.
 - Draw.io documentation reference (`skills/documentation/references/drawio.md`)
   and Draw.io as a documentation diagram tool alongside D2 and Mermaid.
 - Draw.io icon library metadata from <https://icons.diagrams.net/> in

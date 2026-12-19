@@ -98,6 +98,21 @@ Do not invent versions.
 - Ignore `.godot/` and export output.
 - Do not generate scenes or gameplay scripts.
 
+### JavaScript/TypeScript (Node.js)
+
+- ESM only: `"type": "module"`, `module: NodeNext` for Node targets, `Bundler`
+  resolution for Vite apps.
+- pnpm pinned in `packageManager` and `mise.toml`; `pnpm-workspace.yaml` for
+  workspaces; Turborepo for the task graph.
+- `tsconfig` keeps `strict`, `noUncheckedIndexedAccess`,
+  `exactOptionalPropertyTypes`, `verbatimModuleSyntax`, and `isolatedModules`.
+- Biome owns formatting and linting; Vitest owns tests; `tsc --noEmit` owns type
+  checking.
+- `mise.toml` tasks: `fmt`, `lint`, `typecheck`, `test`, `build`, `ci`.
+- Default output has no source. `--baseline` adds the reviewed modules; see
+  `javascript-typescript.md`.
+- Never commit `.env`, `node_modules/`, `dist/`, or coverage output.
+
 ## Secrets
 
 - `.env.example` uses placeholders only.

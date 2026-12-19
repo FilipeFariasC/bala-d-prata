@@ -1,0 +1,22 @@
+{
+  "name": "@__PACKAGE_NAME__/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.build.json",
+    "ci": "pnpm run typecheck && pnpm run test"
+  },
+  "dependencies": {
+    "fastify": "5.12.10",
+    "pino": "10.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}

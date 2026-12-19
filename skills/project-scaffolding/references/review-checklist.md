@@ -19,6 +19,7 @@ Use during implementation and PR review. Apply relevant items only.
 - [ ] Empty architecture directories intentional.
 - [ ] No real `.env`, credentials, or secrets.
 - [ ] `.env.example` placeholder-only.
+- [ ] TypeScript: pnpm pinned, Node pinned, ESM, strict tsconfig, baseline group approved separately.
 
 ## Tooling and lockfiles
 
