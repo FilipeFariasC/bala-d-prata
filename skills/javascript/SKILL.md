@@ -41,6 +41,9 @@ belongs to `html`/`css`; browser UX policy to `web-frontend`; backend policy to
    `postMessage`, storage, or third-party data.
 10. **Test behavior.** Unit tests for logic; browser tests for DOM; record what
     was not tested.
+11. **Stdlib first.** Prefer language and runtime built-ins (`fetch`,
+    `node:test`, `crypto.randomUUID`, `structuredClone`) over packages; reuse
+    existing dependencies; justify each new third-party library in one line.
 
 ## Language fundamentals
 

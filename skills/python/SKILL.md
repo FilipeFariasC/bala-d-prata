@@ -124,6 +124,8 @@ Versions and configuration details: `references/tooling-and-packaging.md`.
 - **Security:** validate input, no `shell=True`, no `eval` or `pickle` on
   untrusted data, `secrets` for tokens, parameterized SQL.
 - **Testing:** deterministic, isolated, offline; fakes at boundaries.
+- **Stdlib first:** prefer built-ins and the standard library; reuse existing
+  dependencies; justify each new third-party library in one line.
 - **Tooling:** one formatter per repository; existing toolchains win; mypy is
   the type gate.
 - **Performance:** profile first, stream large data, reuse clients.

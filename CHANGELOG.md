@@ -34,6 +34,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- `project-discipline` dependency hygiene now states the stdlib-first policy:
+  prefer language built-ins and the standard library, reuse existing
+  dependencies, and use a third-party library only for the four documented
+  exceptions, never at the cost of existing rules, tests, or security
+  constraints. The `javascript` and `python` skills state the same rule.
 - `config/diagram-icons.json` schema 2.0.0: `topics` replaces `concepts` and
   maps each topic to an ordered candidate list; the first accessible candidate
   is the one used.

@@ -53,10 +53,17 @@ development good practices live in `core-design-values` and `engineering-practic
 - **Verify the change.** Run checks/tests and review the final diff before
   integrating. No silent changes. Document why; record non-obvious decisions; no
   speculative changes.
-- **Dependency hygiene.** Prefer no new dependency; check existing code/std lib
-  first. Evaluate need, maturity, maintenance, license, security posture, size,
-  and transitive deps. Pin versions; commit lockfile; audit/scan; remove
-  unused/duplicate deps.
+- **Dependency hygiene (stdlib first).** Never break existing rules, tests, or
+  security constraints to take fewer dependencies. Otherwise prefer language
+  built-ins and the standard library over external packages, and reuse
+  existing dependencies before adding new ones. Use a third-party library only
+  when: (1) a higher-priority rule, lockfile, compatibility target, or user
+  request requires it; (2) the built-in is insecure or removed in the target
+  version (prefer another supported built-in first); (3) a specific third-party
+  feature is genuinely needed; or (4) existing code already standardizes on
+  it. State a one-line reason when choosing a third-party library. Evaluate
+  need, maturity, maintenance, license, security posture, size, and transitive
+  deps. Pin versions; commit lockfile; audit/scan; remove unused/duplicate deps.
 - **Cost discipline (FinOps).** Estimate and measure; right-size; clean up
   unused/idle/orphaned resources; tag/own resources; watch unit economics; avoid
   over-provisioning; set budgets/alerts.

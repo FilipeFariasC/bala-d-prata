@@ -768,6 +768,21 @@ pass "python skill scripts"
 grep -Fq '.opencode/skills/python|skills/python' "$SETUP_SH" || fail "python skill not registered in setup"
 grep -Fq '`python`' "$REPO_DIR/agents/dev/dev.md" || fail "dev agent does not route python"
 
+# --- stdlib-first dependency policy ---
+stdlib_policy="$REPO_DIR/instructions/project-discipline/AGENTS.md"
+for token in \
+  'stdlib first' \
+  'higher-priority rule' \
+  'insecure or removed in the target' \
+  'genuinely needed' \
+  'existing code already standardizes on' \
+  'one-line reason' \
+  'Never break existing rules, tests, or'
+do
+  grep -Fq -- "$token" "$stdlib_policy" || fail "stdlib-first policy missing: $token"
+done
+pass "stdlib-first dependency policy"
+
 # --- openrpc scripts ---
 sh "$REPO_DIR/skills/openrpc/scripts/test-openrpc-scripts.sh" >/dev/null || fail "openrpc script tests"
 pass "openrpc scripts"
