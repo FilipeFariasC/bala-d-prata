@@ -5,7 +5,7 @@ description: "Design, review, and optimize production RPC and gRPC services, Pro
 
 # RPC / gRPC
 
-Senior guidance for designing, reviewing, and optimizing RPC services. This skill complements repository rules; it does not replace them. Apply `core-design-values`, `engineering-practices`, `project-discipline`, `quality-assurance`, `local-first`, and `docs`.
+Senior guidance for designing, reviewing, and optimizing RPC services. This skill complements repository rules; it does not replace them. Apply `core-design-values`, `engineering-practices`, `project-discipline`, `quality-assurance`, `local-first`, and `docs`. Security controls belong to `security`; this skill owns transport resilience and deadline semantics.
 
 ## Operating contract
 

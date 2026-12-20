@@ -6,8 +6,9 @@ description: "Secure CI/CD guidance for GitLab CI, runners, pipeline hardening, 
 # CI/CD Security
 
 Senior guidance for secure delivery pipelines, with GitLab CI as the primary
-example. Apply `devsecops` for cross-cutting policy, `containers` for image
-builds, `infrastructure-as-code` for IaC plan/apply, and `cloud-security` for
+example. This skill implements pipeline controls; control intent and threat
+modeling belong to `security`. Apply `containers` for image builds,
+`infrastructure-as-code` for IaC plan/apply, and `cloud-security` for
 cloud identity.
 
 ## Operating contract

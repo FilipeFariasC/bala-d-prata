@@ -1,0 +1,327 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-12-20",
+  "description": "Boundary contract for registered skills: what each skill owns, delegates, and must not own. Validated by scripts/check-skill-boundaries.sh; routing tables in agents/ and skills/ must agree with this file.",
+  "skills": {
+    "ama": {
+      "owns": ["read-only codebase questions and explanations"],
+      "delegates": [],
+      "does_not_own": ["edits", "review verdicts"]
+    },
+    "git": {
+      "owns": ["GitLab Flow workflow", "remotes and commit conventions", "safe pull/push"],
+      "delegates": ["agent-vcs-isolation"],
+      "does_not_own": ["workspace isolation mechanics", "CI pipelines"]
+    },
+    "agent-vcs-isolation": {
+      "owns": ["worktree/workspace isolation for parallel mutating agents", "ownership and handoff contracts"],
+      "delegates": ["git"],
+      "does_not_own": ["commit conventions", "CI pipelines"]
+    },
+    "java": {
+      "owns": ["vanilla Java/JDK idioms", "concurrency primitives", "JVM diagnostics"],
+      "delegates": ["spring", "gradle", "security", "testing"],
+      "does_not_own": ["framework specifics", "build tooling"]
+    },
+    "spring": {
+      "owns": ["Spring Framework/Boot modules and subframeworks"],
+      "delegates": ["java", "security", "identity-auth-architect", "dba", "testing"],
+      "does_not_own": ["vanilla JVM diagnostics", "build tooling"]
+    },
+    "gradle": {
+      "owns": ["Gradle build engineering", "dependency governance"],
+      "delegates": ["java", "ci-cd-security"],
+      "does_not_own": ["application code", "artifact security intent"]
+    },
+    "mise": {
+      "owns": ["mise.toml toolchains, tasks, and local CI"],
+      "delegates": ["node-package-manager", "project-scaffolding"],
+      "does_not_own": ["CI/CD platform security", "cloud infrastructure"]
+    },
+    "node-package-manager": {
+      "owns": ["pnpm/Yarn/npm selection", "lockfiles and workspaces", "reproducible installs"],
+      "delegates": ["javascript", "ci-cd-security", "security"],
+      "does_not_own": ["application code", "pipeline design"]
+    },
+    "varlock": {
+      "owns": ["Varlock env schemas", "dotenv migration", "leak prevention"],
+      "delegates": ["security", "devsecops"],
+      "does_not_own": ["secret manager selection", "application code"]
+    },
+    "openrpc": {
+      "owns": ["OpenRPC/JSON-RPC contracts", "protocol bridging", "typed client/server generation"],
+      "delegates": ["rpc", "http", "versioning", "security"],
+      "does_not_own": ["gRPC transport tuning", "REST resource design"]
+    },
+    "project-scaffolding": {
+      "owns": ["repository bootstrap and layout", "scaffold manifests", "starter configs"],
+      "delegates": ["java", "golang", "python", "javascript", "node-package-manager", "mise", "testing", "documentation", "versioning"],
+      "does_not_own": ["application logic", "CI/CD security controls", "running scaffolds against production"]
+    },
+    "bimi": {
+      "owns": ["BIMI/DMARC email branding", "SVG Tiny PS logos", "VMC/CMC evidence"],
+      "delegates": ["documentation", "network"],
+      "does_not_own": ["general email security design", "identity flows"]
+    },
+    "design-patterns": {
+      "owns": ["pattern selection and over-engineering audit"],
+      "delegates": [],
+      "does_not_own": ["framework specifics", "infrastructure"]
+    },
+    "consortium": {
+      "owns": ["standards selection and interpretation", "conformance evidence"],
+      "delegates": ["http", "rest", "i18n", "versioning"],
+      "does_not_own": ["implementation detail", "domain-specific guidance"]
+    },
+    "rest": {
+      "owns": ["REST resource modeling", "URI hierarchy", "contract audit"],
+      "delegates": ["http", "versioning", "security", "testing"],
+      "does_not_own": ["transport semantics", "framework code"]
+    },
+    "graphql": {
+      "owns": ["GraphQL schema/resolver design", "query cost limits", "GraphQL audit"],
+      "delegates": ["http", "security", "privacy", "dba", "testing"],
+      "does_not_own": ["transport semantics", "REST resources"]
+    },
+    "realtime-streams": {
+      "owns": ["WebSocket/SSE/streaming endpoints", "backpressure and resume"],
+      "delegates": ["http", "security", "privacy", "testing"],
+      "does_not_own": ["RPC contracts", "message broker infrastructure"]
+    },
+    "soap-xml": {
+      "owns": ["SOAP/WSDL/XSD contracts", "WS-Security basics", "XXE-safe parsing"],
+      "delegates": ["http", "security", "versioning"],
+      "does_not_own": ["REST design", "modern RPC contracts"]
+    },
+    "http": {
+      "owns": ["HTTP semantics, headers, caching, cookies", "transport resilience", "transport security headers"],
+      "delegates": ["rest", "security", "privacy", "testing"],
+      "does_not_own": ["API resource design", "framework choices", "threat modeling"]
+    },
+    "devsecops": {
+      "owns": ["secure SDLC process", "risk governance and acceptance", "control evidence and compliance mapping", "routing across security skills"],
+      "delegates": ["security", "privacy", "identity-auth-architect", "ci-cd-security", "cloud-security", "containers", "kubernetes", "infrastructure-as-code", "zero-trust-access", "incident"],
+      "does_not_own": ["detailed control design owned by focused skills", "IAM flows", "personal data policy"]
+    },
+    "security": {
+      "owns": ["threat modeling content", "application hardening", "cryptographic control intent", "secrets management", "runtime defense and tamper-evident audit", "vulnerability triage"],
+      "delegates": ["identity-auth-architect", "privacy", "ci-cd-security", "cloud-security", "containers", "kubernetes", "infrastructure-as-code", "zero-trust-access", "incident"],
+      "does_not_own": ["IAM policy design", "personal data governance", "provider-specific infrastructure", "compliance sign-off"]
+    },
+    "privacy": {
+      "owns": ["data inventory and classification", "minimization and consent", "retention and automated erasure", "data-subject rights", "de-identification", "residency and isolation", "PII redaction in observability", "vendor and AI data boundaries"],
+      "delegates": ["security", "identity-auth-architect", "dba", "multitenant", "testing", "documentation"],
+      "does_not_own": ["encryption mechanics", "authentication/authorization flows", "legal conclusions"]
+    },
+    "containers": {
+      "owns": ["container build/runtime/registry mechanics", "Compose and Swarm"],
+      "delegates": ["security", "kubernetes", "ci-cd-security"],
+      "does_not_own": ["cluster-wide policy", "application code"]
+    },
+    "kubernetes": {
+      "owns": ["cluster and workload security implementation", "RBAC/network policy/admission", "GitOps"],
+      "delegates": ["security", "containers", "cloud-security", "infrastructure-as-code"],
+      "does_not_own": ["cloud account identity", "application code"]
+    },
+    "infrastructure-as-code": {
+      "owns": ["OpenTofu/Terraform authoring", "state and drift", "IaC policy checks"],
+      "delegates": ["cloud-security", "aws", "gcp", "digitalocean", "network", "ci-cd-security"],
+      "does_not_own": ["provider service design", "application code"]
+    },
+    "cloud-security": {
+      "owns": ["cross-provider cloud security baseline", "cloud IAM/network/logging/WAF intent", "cloud secrets posture"],
+      "delegates": ["aws", "cloudflare", "gcp", "digitalocean", "network", "kubernetes", "zero-trust-access"],
+      "does_not_own": ["application hardening", "IAM product flows", "network topology design"]
+    },
+    "aws": {
+      "owns": ["AWS architecture and services", "Well-Architected review"],
+      "delegates": ["cloud-security", "network", "infrastructure-as-code", "security", "privacy"],
+      "does_not_own": ["cross-provider baseline", "other providers"]
+    },
+    "cloudflare": {
+      "owns": ["Cloudflare edge architecture and services"],
+      "delegates": ["cloud-security", "network", "infrastructure-as-code", "security", "privacy"],
+      "does_not_own": ["cross-provider baseline", "other providers"]
+    },
+    "gcp": {
+      "owns": ["GCP architecture and services", "Architecture Framework review"],
+      "delegates": ["cloud-security", "network", "infrastructure-as-code", "security", "privacy"],
+      "does_not_own": ["cross-provider baseline", "other providers"]
+    },
+    "digitalocean": {
+      "owns": ["DigitalOcean architecture and services"],
+      "delegates": ["cloud-security", "network", "infrastructure-as-code", "security", "privacy"],
+      "does_not_own": ["cross-provider baseline", "other providers"]
+    },
+    "ci-cd-security": {
+      "owns": ["pipeline and runner hardening", "artifact integrity and SBOM/signing implementation", "SAST/DAST/SCA/secret scanning operation"],
+      "delegates": ["security", "containers", "kubernetes", "infrastructure-as-code"],
+      "does_not_own": ["control intent and threat modeling", "application code"]
+    },
+    "zero-trust-access": {
+      "owns": ["Teleport access implementation", "session recording and machine access"],
+      "delegates": ["identity-auth-architect", "cloud-security", "security"],
+      "does_not_own": ["OIDC/OAuth/SAML flows", "network topology"]
+    },
+    "web-frontend": {
+      "owns": ["frontend composition policy", "a11y/CWV/SEO budgets", "frontend CI"],
+      "delegates": ["html", "css", "javascript", "angular", "vue", "svelte", "tailwind", "i18n", "web-components", "pwa", "brand-identity", "security", "privacy", "testing"],
+      "does_not_own": ["framework internals", "backend policy"]
+    },
+    "web-backend": {
+      "owns": ["server application policy", "validation and data-access boundaries", "session/CSRF plumbing", "SSR"],
+      "delegates": ["http", "rest", "graphql", "rpc", "nestjs", "rails", "dba", "identity-auth-architect", "security", "privacy", "testing"],
+      "does_not_own": ["protocol design details", "framework internals", "database schema"]
+    },
+    "brand-identity": {
+      "owns": ["brand spec package", "design tokens", "UI/UX consistency"],
+      "delegates": ["html", "css", "documentation"],
+      "does_not_own": ["application architecture"]
+    },
+    "html": {
+      "owns": ["HTML semantics, forms, media, embedding"],
+      "delegates": ["web-frontend", "web-backend", "security", "testing"],
+      "does_not_own": ["CSS presentation", "JS behavior"]
+    },
+    "css": {
+      "owns": ["cascade, layout, responsive design, theming"],
+      "delegates": ["web-frontend", "tailwind", "testing"],
+      "does_not_own": ["markup semantics", "JS behavior"]
+    },
+    "javascript": {
+      "owns": ["ECMAScript semantics", "browser/Node runtime behavior"],
+      "delegates": ["web-frontend", "web-backend", "node-package-manager", "security", "testing"],
+      "does_not_own": ["framework specifics", "CSS"]
+    },
+    "i18n": {
+      "owns": ["locale negotiation", "message catalogs", "Unicode/CLDR formatting", "RTL/bidi"],
+      "delegates": ["web-frontend", "web-backend", "consortium", "testing"],
+      "does_not_own": ["UI framework internals"]
+    },
+    "angular": {
+      "owns": ["Angular components, DI, routing, forms, SSR"],
+      "delegates": ["web-frontend", "javascript", "testing"],
+      "does_not_own": ["backend policy"]
+    },
+    "vue": {
+      "owns": ["Vue/Nuxt composition, reactivity, routing"],
+      "delegates": ["web-frontend", "javascript", "testing"],
+      "does_not_own": ["backend policy"]
+    },
+    "svelte": {
+      "owns": ["Svelte/SvelteKit runes, routing, adapters"],
+      "delegates": ["web-frontend", "javascript", "testing"],
+      "does_not_own": ["backend policy"]
+    },
+    "tailwind": {
+      "owns": ["Tailwind configuration and utility usage"],
+      "delegates": ["css", "web-frontend"],
+      "does_not_own": ["non-Tailwind CSS"]
+    },
+    "web-components": {
+      "owns": ["custom elements, Shadow DOM, design-system components"],
+      "delegates": ["javascript", "web-frontend", "testing"],
+      "does_not_own": ["framework-specific components"]
+    },
+    "pwa": {
+      "owns": ["service worker, manifest, installability, push, background sync"],
+      "delegates": ["web-frontend", "web-backend", "security", "testing"],
+      "does_not_own": ["native app packaging"]
+    },
+    "nestjs": {
+      "owns": ["NestJS modules, DI, guards, interceptors"],
+      "delegates": ["web-backend", "javascript", "security", "testing"],
+      "does_not_own": ["transport protocol design"]
+    },
+    "ruby": {
+      "owns": ["Ruby language, gems, Bundler, RSpec/Minitest"],
+      "delegates": ["rails", "security", "testing"],
+      "does_not_own": ["Rails framework specifics"]
+    },
+    "rails": {
+      "owns": ["Rails MVC, Active Record, jobs, mailers, Cable"],
+      "delegates": ["ruby", "web-backend", "identity-auth-architect", "dba", "security", "testing"],
+      "does_not_own": ["vanilla Ruby gems"]
+    },
+    "testing": {
+      "owns": ["test strategy and levels", "isolation and anti-flakiness", "acceptance criteria"],
+      "delegates": ["security", "privacy", "dba"],
+      "does_not_own": ["implementation domains", "test framework internals"]
+    },
+    "documentation": {
+      "owns": ["documentation structures", "diagrams", "postmortem and runbook formats"],
+      "delegates": ["incident", "versioning"],
+      "does_not_own": ["application code"]
+    },
+    "versioning": {
+      "owns": ["SemVer/CalVer", "compatibility and deprecation policy", "release lifecycle"],
+      "delegates": ["rest", "http", "openrpc"],
+      "does_not_own": ["release tooling", "CI pipelines"]
+    },
+    "dba": {
+      "owns": ["schema and migration mechanics", "query plans and indexes", "RLS/grants", "DB operations health"],
+      "delegates": ["privacy", "identity-auth-architect", "multitenant", "testing"],
+      "does_not_own": ["data governance policy", "application authorization design"]
+    },
+    "incident": {
+      "owns": ["operational incident analysis", "recovery and evidence", "postmortems"],
+      "delegates": ["security", "cloud-security", "kubernetes", "containers", "shell"],
+      "does_not_own": ["control design", "application code"]
+    },
+    "project-todo": {
+      "owns": ["task file format and lifecycle"],
+      "delegates": [],
+      "does_not_own": ["external backlog tools"]
+    },
+    "shell": {
+      "owns": ["POSIX shell authoring", "OS diagnostics"],
+      "delegates": ["incident", "security"],
+      "does_not_own": ["application code", "container orchestration"]
+    },
+    "multitenant": {
+      "owns": ["tenant architecture and isolation models", "partitioning and routing", "noisy neighbor"],
+      "delegates": ["identity-auth-architect", "privacy", "dba", "kubernetes"],
+      "does_not_own": ["authentication flows", "personal data policy"]
+    },
+    "reactive": {
+      "owns": ["reactive streams patterns", "backpressure and schedulers"],
+      "delegates": ["spring", "javascript", "testing"],
+      "does_not_own": ["framework internals", "infrastructure"]
+    },
+    "rpc": {
+      "owns": ["gRPC/Protobuf transport", "deadline and resilience policies"],
+      "delegates": ["openrpc", "http", "security", "testing"],
+      "does_not_own": ["REST resources", "schema standards beyond protobuf"]
+    },
+    "network": {
+      "owns": ["topology, routing, segmentation", "DNS and load balancing", "hybrid connectivity"],
+      "delegates": ["security", "cloud-security", "infrastructure-as-code"],
+      "does_not_own": ["threat modeling", "application-layer controls"]
+    },
+    "golang": {
+      "owns": ["Go language idioms and services"],
+      "delegates": ["security", "testing", "project-scaffolding"],
+      "does_not_own": ["infrastructure", "other languages"]
+    },
+    "python": {
+      "owns": ["Python 3 typing, architecture, concurrency, toolchain"],
+      "delegates": ["security", "privacy", "testing", "project-scaffolding"],
+      "does_not_own": ["infrastructure", "other languages"]
+    },
+    "godot": {
+      "owns": ["Godot 4.x scenes, GDScript, game architecture"],
+      "delegates": ["security", "testing", "project-scaffolding"],
+      "does_not_own": ["server infrastructure"]
+    },
+    "identity-auth-architect": {
+      "owns": ["authentication and authorization design", "federation and SSO", "tokens, sessions, and workload identity", "IAM flows and lifecycle"],
+      "delegates": ["security", "privacy", "cloud-security", "multitenant"],
+      "does_not_own": ["cryptographic mechanics", "personal data governance", "application hardening"]
+    },
+    "openspec-setup": {
+      "owns": ["OpenSpec CLI integration and validation"],
+      "delegates": ["testing", "documentation"],
+      "does_not_own": ["application code", "review verdicts"]
+    }
+  }
+}

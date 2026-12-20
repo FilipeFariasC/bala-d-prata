@@ -7,7 +7,8 @@ description: "Architects, specifies, migrates, and validates production-grade RP
 
 Senior guidance for production-grade RPC contract design, service boundaries,
 protocol selection, migration, and validation. Composes the `rpc` skill for
-gRPC/protobuf service mechanics and repository rules; does not replace them.
+gRPC/protobuf service mechanics, `security` for transport and API security
+controls, and repository rules; does not replace them.
 
 ## Operating contract
 

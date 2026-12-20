@@ -140,6 +140,8 @@ repository rules; it does not replace them. Apply `core-design-values`,
 | HTTP protocol details | `http` |
 | REST API design | `rest` |
 | Rails full-stack Hotwire/Turbo/Stimulus | `rails` + `web-frontend` |
+| Security controls (authz, injection, headers, secrets) | `security` |
+| Personal data in responses, logs, and retention | `privacy` |
 
 This skill owns cross-cutting backend policy. Framework and platform skills
 own their mechanics; do not duplicate their rules here.

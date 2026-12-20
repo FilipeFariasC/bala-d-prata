@@ -14,7 +14,8 @@ representation, and compatibility policy, not transport mechanics.
   `web-backend` implementation guidance. Load those for headers, caching,
   cookies, TLS, timeouts, retries, connection reuse, compression, and SSRF.
 - Applies repository rules: `core-design-values`, `engineering-practices`,
-  `project-discipline`, `quality-assurance`, `docs`, `versioning`, `testing`.
+  `project-discipline`, `quality-assurance`, `docs`, `versioning`, `testing`,
+  `security`, `privacy`.
 - This skill does not specify framework code, database schema, or auth
   infrastructure. It defines the public API contract and audit criteria.
 - Treat the API as a product: stable contract, named owner, testable behavior,

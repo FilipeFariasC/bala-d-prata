@@ -5,7 +5,7 @@ description: "Senior database administrator (DBA) guidance for reviewing and har
 
 # DBA
 
-Senior database administration guidance for reviewing and hardening database changes. This skill complements repository rules; it does not replace them. Apply `core-design-values`, `engineering-practices`, `project-discipline`, `quality-assurance`, `local-first`, and `docs`.
+Senior database administration guidance for reviewing and hardening database changes. This skill complements repository rules; it does not replace them. Apply `core-design-values`, `engineering-practices`, `project-discipline`, `quality-assurance`, `local-first`, and `docs`. Personal-data governance belongs to `privacy`; authorization semantics design belongs to `identity-auth-architect`; this skill owns database mechanics.
 
 ## Operating contract
 

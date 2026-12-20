@@ -6,8 +6,8 @@ description: "Secure container build, runtime, registry, Compose, and Swarm guid
 # Containers
 
 Senior guidance for secure container lifecycle management. This skill
-complements repository rules; apply `devsecops` for cross-cutting security
-policy and `engineering-practices` for baseline controls.
+complements repository rules; apply `security` for control design, `devsecops`
+for SDLC process, and `engineering-practices` for baseline controls.
 
 ## Operating contract
 

@@ -5,7 +5,7 @@ description: "Use when designing, implementing, or reviewing authentication, aut
 
 # Identity and Auth Architect
 
-Senior guidance for designing, implementing, and reviewing identity, authentication, authorization, and SSO systems. This skill complements repository rules; it does not replace them. Apply `core-design-values`, `engineering-practices`, `project-discipline`, `quality-assurance`, `local-first`, and `docs`.
+Senior guidance for designing, implementing, and reviewing identity, authentication, authorization, and SSO systems. This skill complements repository rules; it does not replace them. Apply `core-design-values`, `engineering-practices`, `project-discipline`, `quality-assurance`, `local-first`, and `docs`. Cryptographic mechanics and application hardening belong to `security`; personal-data governance belongs to `privacy`. The boundary contract is `config/skill-boundaries.json`.
 
 ## Operating contract
 

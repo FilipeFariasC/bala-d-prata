@@ -148,6 +148,8 @@ repository rules; it does not replace them. Apply `core-design-values`,
 | Rails Hotwire/Turbo/Stimulus | `rails` + this skill |
 | Custom elements, Shadow DOM, Web Components | `web-components` |
 | PWA, service worker, offline, installability, push, background sync | `pwa` |
+| Security controls (XSS, CSP, supply chain, secrets) | `security` |
+| Personal data in UI state, analytics, consent UI | `privacy` |
 | Express/NestJS/Rails server | `web-backend` (+ `nestjs`/`rails`) |
 
 This skill owns cross-cutting frontend policy. Framework and platform skills

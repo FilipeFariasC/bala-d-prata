@@ -12,7 +12,7 @@ belongs to `rest`; GraphQL/SOAP semantics belong to their own skills.
 ## Scope and boundaries
 
 - Complements `web-backend`, `rest`, `graphql`, `soap-xml`, `versioning`,
-  `testing`, `devsecops`, and `network`.
+  `testing`, `security`, `privacy`, `devsecops`, and `network`.
 - Apply repository rules: `core-design-values`, `engineering-practices`,
   `project-discipline`, `quality-assurance`, `docs`, `local-first`.
 - Treat HTTP as a contract: status codes, headers, caching, and failure behavior

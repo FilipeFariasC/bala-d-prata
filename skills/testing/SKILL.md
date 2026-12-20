@@ -5,7 +5,7 @@ description: "Guidance for writing and running automated acceptance and end-to-e
 
 # Testing
 
-Guidance for automated acceptance and end-to-end tests derived from acceptance criteria. Complements `quality-assurance`, `local-first`, `engineering-practices`, and `docs`; does not replace them.
+Guidance for automated acceptance and end-to-end tests derived from acceptance criteria. Complements `quality-assurance`, `local-first`, `engineering-practices`, and `docs`; does not replace them. Security and privacy test scenarios are co-designed with `security` and `privacy`.
 
 ## Operating contract
 

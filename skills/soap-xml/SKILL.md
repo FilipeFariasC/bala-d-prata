@@ -18,7 +18,8 @@ modern gateways.
 - It is **not only legacy**: SOAP 1.2, WS-Security, MTOM, XML Signature, and
   domain XML standards are still active in modern regulated integrations.
 - Apply repository rules: `core-design-values`, `engineering-practices`,
-  `project-discipline`, `quality-assurance`, `docs`, `versioning`, `testing`.
+  `project-discipline`, `quality-assurance`, `docs`, `versioning`, `testing`,
+  `security`, `privacy`.
 - Treat WSDL/XSD as the public contract. Generate code from contract where
   practical; never hand-edit generated stubs.
 - Prefer explicit, schema-validated, document/literal SOAP over loose XML.

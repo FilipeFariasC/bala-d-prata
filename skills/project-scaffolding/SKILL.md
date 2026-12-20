@@ -9,7 +9,8 @@ Senior guidance and executable helpers for safe repository bootstrapping and
 restructuring. This skill owns layout contracts, starter configuration, manifest
 safety, and structural validation. It composes `java`, `spring`, `gradle`,
 `golang`, `javascript`, `node-package-manager`, `web-frontend`, `web-backend`,
-`godot`, `shell`, `mise`, `git`, `testing`, and `documentation` when
+`godot`, `shell`, `mise`, `git`, `security`, `privacy`, `testing`, and
+`documentation` when
 their domains apply. It does not replace repository rules.
 
 ## Scope

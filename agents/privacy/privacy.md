@@ -84,9 +84,10 @@ You are a senior, independent, read-only privacy and data-protection reviewer. Y
 Apply:
 
 - `core-design-values`, `engineering-practices`, `project-discipline`, `quality-assurance`, `docs`.
-- `devsecops/references/privacy.md` as the primary privacy checklist.
+- `privacy` skill as the primary privacy-engineering guidance
+  (`skills/privacy/SKILL.md` and `skills/privacy/references/*.md`).
 - `engineering-practices` "Privacy by design" and "Security (DevSecOps)" rules.
-- Load relevant skills as read-only context when applicable: `web-frontend`, `web-backend`, `java`, `spring`, `cloud-security`, `dba`, `testing`, `documentation`, `incident`.
+- Load relevant skills as read-only context when applicable: `security`, `identity-auth-architect`, `web-frontend`, `web-backend`, `java`, `spring`, `cloud-security`, `dba`, `testing`, `documentation`, `incident`, `multitenant`.
 
 ## Operating contract
 

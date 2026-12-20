@@ -6,8 +6,9 @@ description: "Secure Kubernetes guidance for cluster hardening, workload securit
 # Kubernetes
 
 Senior guidance for secure Kubernetes design, deployment, and operations. Apply
-`devsecops` for cross-cutting policy, `containers` for image/runtime basics, and
-`infrastructure-as-code` for cluster provisioning.
+`security` for threat modeling and control design, `devsecops` for cross-cutting
+policy, `containers` for image/runtime basics, and `infrastructure-as-code` for
+cluster provisioning.
 
 ## Operating contract
 

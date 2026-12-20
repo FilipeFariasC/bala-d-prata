@@ -5,7 +5,7 @@ description: "Senior multi-tenant SaaS architecture guidance. Use when designing
 
 # Multitenant SaaS
 
-Senior guidance for designing, reviewing, and implementing multi-tenant SaaS systems. This skill complements repository rules; it does not replace them. Apply `core-design-values`, `engineering-practices`, `project-discipline`, `quality-assurance`, `local-first`, and `docs`.
+Senior guidance for designing, reviewing, and implementing multi-tenant SaaS systems. This skill complements repository rules; it does not replace them. Apply `core-design-values`, `engineering-practices`, `project-discipline`, `quality-assurance`, `local-first`, and `docs`. Tenant authorization design belongs to `identity-auth-architect`; personal-data governance belongs to `privacy`; this skill owns tenant architecture.
 
 ## Operating contract
 

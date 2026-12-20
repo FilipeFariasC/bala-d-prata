@@ -115,6 +115,8 @@ pairs='
 .opencode/skills/python|skills/python
 .opencode/skills/godot|skills/godot
 .opencode/skills/identity-auth-architect|skills/identity-auth-architect
+.opencode/skills/security|skills/security
+.opencode/skills/privacy|skills/privacy
 .opencode/skills/openspec-setup|skills/openspec-setup
 .opencode/commands/ama.md|commands/ama/ama.md
 .opencode/commands/arch.md|commands/arch/arch.md

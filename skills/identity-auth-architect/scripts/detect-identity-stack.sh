@@ -65,7 +65,7 @@ for pat in 'cognito' 'Cognito' 'keycloak' 'Keycloak' 'okta' 'Okta' 'auth0' 'Auth
 done
 
 echo "== risk signals (review manually) =="
-for pat in 'implicit' 'password_grant' 'grant_type=password' 'alg.*none' 'jwt.decode(' 'localStorage' 'sessionStorage' 'Insecure' 'skip.*verify' 'verify=False' 'verify: false'; do
+for pat in 'implicit' 'password_grant' 'grant_type=password' 'alg.*none' 'jwt\.decode\(' 'localStorage' 'sessionStorage' 'Insecure' 'skip.*verify' 'verify=False' 'verify: false'; do
   count=$(grep -RInE --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=dist --exclude-dir=build --exclude-dir=vendor --exclude-dir=.venv -- "$pat" . 2>/dev/null | wc -l | tr -d '[:space:]')
   if [ "$count" != "0" ]; then
     echo "signal: $pat=$count"

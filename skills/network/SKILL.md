@@ -5,7 +5,7 @@ description: "Use when analyzing, designing, implementing, or reviewing cloud an
 
 # Network
 
-Senior guidance for analyzing, designing, implementing, and reviewing cloud and on-premises network architectures. This skill complements repository rules; it does not replace them. Apply `core-design-values`, `engineering-practices`, `project-discipline`, `quality-assurance`, `local-first`, and `docs`.
+Senior guidance for analyzing, designing, implementing, and reviewing cloud and on-premises network architectures. This skill complements repository rules; it does not replace them. Apply `core-design-values`, `engineering-practices`, `project-discipline`, `quality-assurance`, `local-first`, and `docs`. Threat models and control requirements belong to `security`; cross-cloud baselines to `cloud-security`; this skill owns topology, routing, and connectivity mechanics.
 
 ## Operating contract
 

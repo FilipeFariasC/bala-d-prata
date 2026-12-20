@@ -159,7 +159,9 @@ writing agents; `dev`, `sysadmin`, and `dba` are separate, later handoffs.
 
 | Skill | Focus |
 |---|---|
-| `devsecops` | Secure SDLC, threat modeling, supply chain, secrets, compliance. |
+| `devsecops` | Secure SDLC process, risk governance, control evidence, routing across security skills. |
+| `security` | Threat modeling, hardening, cryptography, secrets, runtime defense, vulnerability triage. |
+| `privacy` | Personal data governance: classification, minimization, consent, retention/erasure, DSRs, PII redaction. |
 | `identity-auth-architect` | OAuth/OIDC/SAML, SSO, JWT, passkeys/WebAuthn, IdPs. |
 
 ### Languages, frameworks, and application architecture

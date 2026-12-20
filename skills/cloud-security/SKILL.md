@@ -5,9 +5,13 @@ description: "Cloud security guidance for AWS, Cloudflare, and DigitalOcean. Use
 
 # Cloud Security
 
-Senior guidance for securing AWS, Cloudflare, and DigitalOcean workloads. Apply
-`devsecops` for cross-cutting policy, `infrastructure-as-code` for provisioning,
-and `ci-cd-security` for pipeline identity and scanning.
+Senior guidance for securing AWS, Cloudflare, and DigitalOcean workloads. This
+skill owns the cross-provider security baseline: cloud identity, network
+controls, encryption intent, logging, WAF/CDN, and secrets posture. Apply
+`security` for threat modeling and application-layer control design,
+`infrastructure-as-code` for provisioning, and `ci-cd-security` for pipeline
+identity and scanning; provider-specific design belongs to `aws`,
+`cloudflare`, `gcp`, and `digitalocean`.
 
 ## Operating contract
 

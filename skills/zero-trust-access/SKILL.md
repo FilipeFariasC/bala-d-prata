@@ -6,8 +6,10 @@ description: "Zero-trust access guidance with Teleport. Use when designing, revi
 # Zero Trust Access
 
 Senior guidance for zero-trust access, with Teleport as the primary
-implementation example. Apply `devsecops` for cross-cutting policy and
-`cloud-security`/`kubernetes` for target-environment controls.
+implementation example. Apply `identity-auth-architect` for authentication,
+authorization, and IAM concepts, `security` for control design, `devsecops`
+for SDLC process, and `cloud-security`/`kubernetes` for target-environment
+controls.
 
 ## Operating contract
 

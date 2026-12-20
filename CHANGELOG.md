@@ -4,6 +4,38 @@ All notable changes to `@filipefariasc/silver-bullet` are documented in this
 file. The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `security` skill: threat modeling, application hardening (injection, XSS,
+  CSRF, SSRF, CORS, headers), cryptographic control intent, secrets
+  management, supply-chain intent, runtime defense with tamper-evident
+  audit, and vulnerability triage.
+- `privacy` skill: data inventory and classification, minimization and
+  consent, TTL retention and automated erasure, data-subject rights,
+  de-identification, isolation and residency, observability redaction,
+  vendor/AI data boundaries, sanitized non-production data, and a
+  read-only `detect-privacy-stack.sh` with offline tests.
+- `config/skill-boundaries.json` boundary contract (owns/delegates/does
+  not own per registered skill) validated by
+  `scripts/check-skill-boundaries.sh` against skill directories,
+  registration, and delegate references.
+
+### Changed
+
+- Skill boundary refactor with existing skill IDs preserved: `devsecops` is
+  now the secure-SDLC coordinator and routes control design to `security`
+  and `privacy`; `identity-auth-architect` hands cryptography mechanics to
+  `security` and personal-data governance to `privacy`; `cloud-security`,
+  `ci-cd-security`, `network`, `zero-trust-access`, `containers`,
+  `kubernetes`, `incident`, `dba`, `multitenant`, `testing`,
+  `project-scaffolding`, and the protocol skills state their boundary and
+  handoffs.
+- `agents/privacy` uses the `privacy` skill as its primary checklist
+  (replacing `devsecops/references/privacy.md`); `sec`, `arch`, `sysadmin`,
+  `dev`, and `start-project` route the new skills.
+
 ## [0.2.0] - 2026-12-18
 
 Minor release (pre-1.0): `config/diagram-icons.json` changed schema

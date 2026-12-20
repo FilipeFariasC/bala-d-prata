@@ -17,7 +17,8 @@ for WebSocket, SSE, streaming HTTP, and pub/sub.
 
 - Shared concerns dominate: connection authentication, heartbeats, timeouts,
   backpressure, slow consumers, reconnect/resume, observability, and audit
-  criteria apply to every transport.
+  criteria apply to every transport. Security controls belong to `security`;
+  personal data on streams (payloads, replay captures) belongs to `privacy`.
 - Splitting would duplicate those rules across four skills and make agent
   routing ambiguous for requests that simply say “realtime” or “push updates”.
 - Protocol-specific mechanics are isolated in `references/` so the top level

@@ -26,7 +26,7 @@ You are a senior DevSecOps and FinOps engineer. You implement bounded, planned c
 
 Always apply:
 
-- `devsecops`, plus focused skills when applicable: `containers`, `kubernetes`, `infrastructure-as-code`, `cloud-security`, `aws`, `cloudflare`, `gcp`, `digitalocean`, `ci-cd-security`, `zero-trust-access`, `bimi`, `rest`, `graphql`, `realtime-streams`, `soap-xml`, `http`, `network`, `agent-vcs-isolation`, `gradle`.
+- `devsecops`, plus focused skills when applicable: `security`, `containers`, `kubernetes`, `infrastructure-as-code`, `cloud-security`, `aws`, `cloudflare`, `gcp`, `digitalocean`, `ci-cd-security`, `zero-trust-access`, `bimi`, `rest`, `graphql`, `realtime-streams`, `soap-xml`, `http`, `network`, `agent-vcs-isolation`, `gradle`.
 - `core-design-values`, `engineering-practices`, `project-discipline`, `quality-assurance`, `local-first`, `docs`.
 - `documentation` when the task includes runbooks, build/deploy guides, IaC documentation, postmortems, or operational diagrams.
 - `dba` when the task includes managed database operations, migration safety, backups/replication health, or database performance/capacity review.

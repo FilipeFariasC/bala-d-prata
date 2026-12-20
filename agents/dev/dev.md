@@ -97,7 +97,9 @@ Load applicable skills when the task matches:
 | CI/CD security, GitLab runners, SAST/DAST/SCA/SBOM | `ci-cd-security` |
 | Teleport, zero-trust access | `zero-trust-access` |
 | OAuth 2.0/2.1, OIDC, SAML 2.0, SSO, JWT validation, passkeys/WebAuthn, Cognito/Keycloak/Okta/Auth0/Entra ID | `identity-auth-architect` |
-| Cross-cutting security/SDLC/threat modeling | `devsecops` |
+| Threat modeling, app hardening, crypto, secrets, runtime/audit controls, vulnerability triage | `security` |
+| Personal data classification/minimization/consent, retention/erasure, DSRs, de-identification, PII redaction, vendor/AI data boundaries | `privacy` |
+| Secure SDLC process, risk governance, control evidence, cross-skill security coordination | `devsecops` |
 | Acceptance criteria, E2E/acceptance tests, test levels, flakiness, test data isolation | `testing` |
 | Schema, migrations, query plans, indexing, locking/concurrency, ORM queries, DB operations/health, RLS/grants | `dba` (use `Mode: review` for independent audit; `Mode: develop` for local-only implementation) |
 | Outage, RCA, production failure, logs/metrics/traces, Linux perf/network, AWS, Docker, Kubernetes incident triage | `incident` |

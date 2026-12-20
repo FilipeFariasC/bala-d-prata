@@ -162,7 +162,9 @@ posteriores.
 
 | Skill | Foco |
 |---|---|
-| `devsecops` | SDLC seguro, modelagem de ameaças, supply chain, segredos, conformidade. |
+| `devsecops` | Processo de SDLC seguro, governança de risco, evidência de controles, roteamento entre skills de segurança. |
+| `security` | Modelagem de ameaças, hardening, criptografia, segredos, defesa de runtime, triagem de vulnerabilidades. |
+| `privacy` | Governança de dados pessoais: classificação, minimização, consentimento, retenção/erasão, DSRs, redação de PII. |
 | `identity-auth-architect` | OAuth/OIDC/SAML, SSO, JWT, passkeys/WebAuthn, IdPs. |
 
 ### Linguagens, frameworks e arquitetura de aplicação

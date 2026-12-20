@@ -38,6 +38,8 @@ nestjs
 ruby
 rails
 openspec-setup
+security
+privacy
 '
 for name in $split_skills; do
   [ -f "$ROOT_DIR/skills/$name/SKILL.md" ] || fail "missing split skill: $name"

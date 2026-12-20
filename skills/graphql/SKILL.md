@@ -12,7 +12,7 @@ interface or a replacement for authorization.
 ## Scope and boundaries
 
 - Complements `web-backend`, `http`/HTTP standards guidance when available,
-  `versioning`, `testing`, and `devsecops`.
+  `versioning`, `testing`, `security`, `privacy`, and `devsecops`.
 - Transport concerns (TLS, caching headers, cookies, CORS, compression, timeouts,
   retries) belong to HTTP standards guidance; this skill defines GraphQL
   semantics, execution controls, and client contract behavior.

@@ -5,7 +5,7 @@ description: "Senior-level site reliability and infrastructure incident analyst 
 
 # Incident
 
-Senior SRE and infrastructure incident analysis. This skill complements repository rules; it does not replace them. Apply `core-design-values`, `engineering-practices`, `project-discipline`, `quality-assurance`, `local-first`, and `docs`.
+Senior SRE and infrastructure incident analysis. This skill complements repository rules; it does not replace them. Apply `core-design-values`, `engineering-practices`, `project-discipline`, `quality-assurance`, `local-first`, and `docs`. Compromise-specific containment, evidence integrity, and security controls belong to `security`; operational recovery and postmortems stay here.
 
 ## Operating contract
 
