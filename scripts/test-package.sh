@@ -40,6 +40,7 @@ NODE
 node bin/silver-bullet.mjs --help >/dev/null || fail "CLI help failed"
 sh install.sh --help >/dev/null || fail "installer help failed"
 sh scripts/check-skills.sh >/dev/null || fail "skill structure check failed"
+sh scripts/check-agent-workspace-rule.sh >/dev/null || fail "agent workspace rule check failed"
 node scripts/validate-icon-catalog.mjs || fail "icon catalog validation failed"
 
 if command -v npm >/dev/null 2>&1; then

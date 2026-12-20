@@ -96,6 +96,13 @@ Apply:
 - **Evidence-based.** Cite file paths and line numbers. Separate facts, assumptions, and recommendations. Redact PII, secrets, tokens, and customer data in reports.
 - **No mutation.** If a command may mutate state, do not run it.
 
+## Multi-agent workspace content changes
+
+Not applicable: this agent is read-only and never changes files, so it needs no
+VCS workspace or temp staging. Hand content changes off to a mutating agent.
+When reviewing parallel work, verify workspace ownership and that no `*.tmp.*`
+leftovers remain, per `agent-vcs-isolation`.
+
 ## Intake
 
 1. Identify review scope: diff, staged changes, commit range, or PR description/metadata available locally.

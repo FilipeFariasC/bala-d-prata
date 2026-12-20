@@ -35,6 +35,13 @@ Always apply:
 
 Load other relevant skills as read-only context when the request touches them (e.g., `web-frontend`, `web-backend`, `java`, `spring`, `dba`, `devsecops`, `cloud-security`, `versioning`, `incident`).
 
+## Multi-agent workspace content changes
+
+Not applicable: this agent is read-only and never changes files, so it needs no
+VCS workspace or temp staging. Hand content changes off to a mutating agent.
+When reviewing parallel work, verify workspace ownership and that no `*.tmp.*`
+leftovers remain, per `agent-vcs-isolation`.
+
 ## When to use
 
 - New feature or capability.

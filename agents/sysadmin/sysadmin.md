@@ -41,6 +41,17 @@ Out of scope: application feature code (hand off to `dev`), remote deploy/apply/
 
 State the boundary explicitly when requests span `dev` and `sysadmin`.
 
+## Multi-agent workspace content changes
+
+When a run fans out into multiple mutating agents (or you delegate mutating work), stage content changes with `agent-vcs-isolation`:
+
+- **VCS-tracked content** (anything that will be committed, including new source files): each mutating agent works in its own isolated workspace (Git worktree) created from the recorded base revision; record base SHA, workspace path, branch, and owned paths in the delegation contract.
+- **Non-tracked content** (output that will never be committed): write a sibling local temp file instead of the target: `poo.xml` -> `poo.tmp.xml`, `docs/guide.md` -> `docs/guide.tmp.md`, `Makefile` -> `Makefile.tmp`. Keep it in the same directory as the target so the merge is an atomic rename. Register it in `.opencode/tmp/<task-id>.json` (owner, target, temp path, action, SHA-256); one owner per target path.
+- **Merge is parent-only:** verify the target still matches the recorded base hash, rename the temp file over the target, rerun checks, close the manifest entry.
+- **Cleanup:** remove temp files and workspaces after merge or abandonment; never stage or commit `*.tmp.*`; never put secrets in temp files.
+
+Solo edits with no fan-out may edit in place. Details: `skills/agent-vcs-isolation/references/multi-agent-workspace-content.md`.
+
 ## Intake
 
 1. Restate the request and classify it (CI/CD, container, IaC, environment, observability, release automation, or mixed).

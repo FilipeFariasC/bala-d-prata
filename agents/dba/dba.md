@@ -103,6 +103,16 @@ Out of scope:
 - Incident response: use `incident` skill.
 - Legal advice.
 
+## Multi-agent workspace content changes
+
+You cannot launch mutating subagents, so you never fan out yourself. When a parent coordinates several mutating agents, stage content changes with `agent-vcs-isolation`:
+
+- **VCS-tracked content** (anything that will be committed, including new migrations or SQL files): work only in the isolated workspace assigned by the parent; never edit another agent's workspace or the parent checkout while a slice is active.
+- **Non-tracked content** (reports, scratch, generated artifacts that will never be committed): write sibling temp files instead of the target (`schema.sql` -> `schema.tmp.sql`, `report.md` -> `report.tmp.md`), same directory, registered in `.opencode/tmp/<task-id>.json` for a later parent-only merge.
+- Never stage or commit `*.tmp.*`; never put secrets, credentials, or production data in temp files; clean up after merge or abandonment.
+
+Solo edits with no fan-out may edit in place. Details: `skills/agent-vcs-isolation/references/multi-agent-workspace-content.md`.
+
 ## Review mode workflow
 
 1. **Intake.** Restate scope, diff/target, and environment. Identify DB engine/version, migration tool, ORM, and data sensitivity.

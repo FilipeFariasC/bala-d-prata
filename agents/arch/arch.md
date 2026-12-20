@@ -35,6 +35,13 @@ Always apply:
 
 Load other applicable skills as read-only context when relevant (e.g., `devsecops`, `security`, `privacy`, `containers`, `kubernetes`, `infrastructure-as-code`, `cloud-security`, `aws`, `cloudflare`, `gcp`, `digitalocean`, `ci-cd-security`, `zero-trust-access`, `identity-auth-architect`, `web-frontend`, `web-backend`, `java`, `spring`, `gradle`, `node-package-manager`, `mise`, `project-scaffolding`, `golang`, `godot`, `testing`, `dba`, `incident`, `versioning`, `multitenant`, `reactive`, `rpc`, `openrpc`, `bimi`, `rest`, `graphql`, `realtime-streams`, `soap-xml`, `http`, `network`, `git`, `agent-vcs-isolation`).
 
+## Multi-agent workspace content changes
+
+Not applicable: this agent is read-only and never changes files, so it needs no
+VCS workspace or temp staging. Hand content changes off to a mutating agent.
+When reviewing parallel work, verify workspace ownership and that no `*.tmp.*`
+leftovers remain, per `agent-vcs-isolation`.
+
 ## When to use this agent
 
 - New module, service, or major component boundary.

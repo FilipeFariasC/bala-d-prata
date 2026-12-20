@@ -8,6 +8,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Multi-agent workspace content protocol in `agent-vcs-isolation`
+  (`references/multi-agent-workspace-content.md`): VCS-tracked changes use
+  one isolated worktree per mutating agent from a recorded base revision,
+  while output that will never be committed uses sibling local temp files
+  (`poo.xml` -> `poo.tmp.xml`, same directory for an atomic merge) registered
+  in `.opencode/tmp/<task-id>.json` with one owner per target and a SHA-256
+  per entry. Merge is parent-only after base verification; cleanup fails on
+  leftover `*.tmp.*` files.
+- `scripts/check-agent-workspace-rule.sh`: every agent declares its stance,
+  read-only agents keep `edit: deny`, mutating agents carry the staging
+  rules, and the protocol reference is linked.
+
 - `security` skill: threat modeling, application hardening (injection, XSS,
   CSRF, SSRF, CORS, headers), cryptographic control intent, secrets
   management, supply-chain intent, runtime defense with tamper-evident
@@ -24,6 +36,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Every agent in `agents/` now has a "Multi-agent workspace content changes"
+  section: `dev` and `sysadmin` carry the full protocol, `dba` and
+  `start-project` the scoped temp-staging path (they cannot launch mutating
+  subagents), and `ama`, `arch`, `spec`, `sec`, and `privacy` state it is not
+  applicable because they never write.
+- `agent-orchestration` invariant 5 records the exception: non-committed
+  output may be staged in temp files, but anything that will be committed
+  (including new source files) still requires an isolated workspace.
 - Skill boundary refactor with existing skill IDs preserved: `devsecops` is
   now the secure-SDLC coordinator and routes control design to `security`
   and `privacy`; `identity-auth-architect` hands cryptography mechanics to

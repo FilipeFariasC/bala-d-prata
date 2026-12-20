@@ -232,6 +232,10 @@ assert_not_link "$t/.opencode/opencode.jsonc"
 grep -q '.opencode/bala-d-prata/instructions/' "$t/.opencode/opencode.jsonc" || fail "config not rewritten"
 grep -q '"instructions/core-design-values/AGENTS.md"' "$t/.opencode/opencode.jsonc" && fail "config still has old path"
 assert_file "$t/.opencode/.bala-d-prata.manifest"
+grep -Fq '## Multi-agent workspace content changes' "$t/.opencode/agents/dev.md" ||
+  fail "installed dev agent missing workspace content rule"
+grep -Fq '## Multi-agent workspace content changes' "$t/.opencode/agents/privacy.md" ||
+  fail "installed privacy agent missing workspace content rule"
 pass "project symlink install"
 
 # --- idempotent rerun ---

@@ -1,6 +1,6 @@
 ---
 name: agent-vcs-isolation
-description: "VCS workspace isolation for parallel mutating agents: one isolated workspace per subagent (Git worktree, jj workspace), shared base revision, setup/cleanup logic, naming and .gitignore standards, integration patterns, and hygiene/anti-pattern guidance. Trigger when running parallel subagents that mutate a repository, creating or removing Git worktrees or jj workspaces, or defining multi-agent isolation conventions."
+description: "VCS workspace isolation for parallel mutating agents: one isolated workspace per subagent (Git worktree, jj workspace), shared base revision, tracked vs non-tracked content staging (sibling .tmp files with a merge manifest for output that is never committed), setup/cleanup logic, naming and .gitignore standards, integration patterns, and hygiene/anti-pattern guidance. Trigger when running parallel subagents that mutate a repository, staging content changes across agents, creating or removing Git worktrees or jj workspaces, or defining multi-agent isolation conventions."
 ---
 
 # Agent VCS Isolation
@@ -37,6 +37,11 @@ primitive. Do not simulate isolation by copying repository metadata.
    background processes after integration or abandonment.
 10. **Document the isolation contract.** Record base, workspace path, branch,
     integration method, and cleanup evidence.
+11. **Stage by change intent.** Tracked content (anything that will be
+    committed, including new source files) goes through an isolated workspace;
+    output that will never be committed uses sibling `.tmp` files registered in
+    a merge manifest. Details:
+    `references/multi-agent-workspace-content.md`.
 
 ## Workflow
 
@@ -98,6 +103,7 @@ checklist are defined in `references/good-practices.md`.
 |---|---|
 | `references/setup-core-logic.md` | Commands/mechanics for Git worktree and jj workspace setup, integration, cleanup, and the helper script. |
 | `references/standards.md` | Naming, workspace locations, `.gitignore`, ownership, base/branch identity, handoff fields. |
+| `references/multi-agent-workspace-content.md` | Tracked vs non-tracked content staging: worktrees for committed work, sibling `.tmp` files with a merge manifest for output never committed. |
 | `references/patterns.md` | Isolation model, parent-integrates, read-only sharing, delegation, sequential integration. |
 | `references/good-practices.md` | Hygiene, cleanup, dependency isolation, anti-patterns, review checklist. |
 | `scripts/agent-workspace.sh` | POSIX helper: `create`, `list`, `remove` for Git worktree isolation. |

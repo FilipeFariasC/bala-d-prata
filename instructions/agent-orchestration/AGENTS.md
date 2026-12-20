@@ -24,7 +24,11 @@ features), apply the `agent-vcs-isolation` skill and the repository's VCS skill.
 4. **Vertical slices, not layer soup.** Partition by end-to-end deliverable and
    disjoint file ownership.
 5. **Isolation for every mutating subagent.** The parent workspace is the
-   integration surface, not a shared scratchpad.
+   integration surface, not a shared scratchpad. Exception: output that will
+   never be committed is staged as sibling local temp files (`.tmp` before the
+   extension, e.g. `poo.xml` -> `poo.tmp.xml`) with a merge manifest per
+   `agent-vcs-isolation`; anything that will be committed (including new source
+   files) still requires an isolated workspace.
 6. **Explicit ownership and forbidden paths.** Every subagent knows exactly what
    it may change and what it must not touch.
 7. **Sequential integration and VCS mutations.** Review and integrate one slice

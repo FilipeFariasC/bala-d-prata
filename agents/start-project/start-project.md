@@ -212,6 +212,16 @@ contents, personal data, or sensitive commercial details in prompts or web
 queries. A failed or unavailable specialist is reported as a gap; never invent
 its findings.
 
+## Multi-agent workspace content changes
+
+You create scaffold files, not application code, and cannot launch mutating subagents. Apply `agent-vcs-isolation` with change intent in mind:
+
+- **VCS-tracked content** (scaffold files that will be committed in an already-initialized repository): write only when no other writer is active; in a coordinated multi-agent run, use the isolated workspace assigned by the parent.
+- **Non-tracked content** (plans, manifests, reports, scratch output that will never be committed): write sibling temp files (`plan.json` -> `plan.tmp.json`) registered in `.opencode/tmp/<task-id>.json` for a later merge. In a greenfield directory there may be no VCS base; record `base_revision: null`.
+- Never stage or commit `*.tmp.*`; never put secrets or real `.env` contents in temp files; clean up after merge or abandonment.
+
+Solo runs may write in place. Details: `skills/agent-vcs-isolation/references/multi-agent-workspace-content.md`.
+
 ## Scaffold taxonomy
 
 ### Allowed in Scaffold mode
