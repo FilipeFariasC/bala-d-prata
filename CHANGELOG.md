@@ -4,7 +4,11 @@ All notable changes to `@filipefariasc/silver-bullet` are documented in this
 file. The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.3.0] - 2026-12-20
+
+Minor release (pre-1.0): adds the `security` and `privacy` skills with a
+boundary contract, and stages multi-agent content changes. Existing skill IDs
+and paths are preserved, so there is no migration required.
 
 ### Added
 
